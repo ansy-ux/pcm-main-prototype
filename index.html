@@ -310,7 +310,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remov
 $('stats').innerHTML=STATS.map(s=>`<div class="stat rv"><div class="num"><b data-to="${s[0]}">${s[0]}</b><i>${s[1]}</i></div><p>${s[2]}</p></div>`).join('');
 
 // business
-$('bizList').innerHTML=BIZ.map((b,i)=>`<section class="biz"><div class="biz-img"><img src="assets/biz-${i+1}.jpg" alt="${b[3]}" loading="lazy"></div><div class="biz-txt"><div><p class="eyebrow tl">${b[0]}</p><h2 class="tl">${b[1]}</h2><p class="desc rv">${b[2]}</p></div><a class="more rv" href="#">자세히 보기<span><img src="assets/ic-arrow.svg" alt=""></span></a></div></section>`).join('');
+$('bizList').innerHTML=BIZ.map((b,i)=>`<section class="biz"><div class="biz-img"><img src="assets/biz-${i+1}.jpg?v=2" alt="${b[3]}" loading="lazy"></div><div class="biz-txt"><div><p class="eyebrow tl">${b[0]}</p><h2 class="tl">${b[1]}</h2><p class="desc rv">${b[2]}</p></div><a class="more rv" href="#">자세히 보기<span><img src="assets/ic-arrow.svg" alt=""></span></a></div></section>`).join('');
 
 // logo belts (duplicated for seamless loop)
 const card=([f,w,h,c,svg])=>{

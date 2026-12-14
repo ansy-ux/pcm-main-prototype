@@ -126,15 +126,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .copy{margin-top:4px;font-size:14px;color:#999}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+/* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
 .rv.in{opacity:1;transform:none}
+.tl .ln{display:block;overflow:hidden}
+.tl .ln>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease-out)}
+.tl.in .ln>span{transform:none}
 
 @media(max-width:1100px){
   .gnb{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .biz{flex-direction:column;height:auto;gap:40px;padding-bottom:80px}.biz-img{height:50vw;flex:none}.biz-txt{padding:0 var(--px)}
   .sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kv-wrap{height:56vw}.fam{display:none}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
 </style>
 </head>
 <body>
@@ -164,13 +169,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 <main id="top">
   <section class="hero">
-    <h1 class="rv">비즈니스의 품격을 높이는<br>프리미엄 카드 마케팅</h1>
+    <h1 class="tl">비즈니스의 품격을 높이는<br>프리미엄 카드 마케팅</h1>
     <p class="lead rv">동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로<br>비즈니스의 가치를 극대화합니다.</p>
     <div class="kv-wrap" id="kvWrap"><div class="kv" id="kv" role="img" aria-label="호텔 라운지 메인 비주얼"></div></div>
   </section>
 
   <section class="intro">
-    <h2 class="rv"><em>고객사의 니즈를 충족</em>시키는<br>통합 솔루션을 제공합니다.</h2>
+    <h2 class="tl"><em>고객사의 니즈를 충족</em>시키는<br>통합 솔루션을 제공합니다.</h2>
     <p class="lead rv">PCM은 지속적인 상품 개발과 전문가들의 체계적인 프로세싱을 통한<br>전산 시스템 개발 및 가맹점 관리를 보장하는 비즈니스 파트너입니다.</p>
     <div class="stats" id="stats"></div>
   </section>
@@ -178,9 +183,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <div id="bizList"></div>
 
   <section class="ptn">
-    <div class="ptn-hd rv">
-      <p class="eyebrow">PARTNERS</p>
-      <h2>신뢰로 연결된 파트너십</h2>
+    <div class="ptn-hd">
+      <p class="eyebrow tl">PARTNERS</p>
+      <h2 class="tl">신뢰로 연결된 파트너십</h2>
     </div>
     <div class="ptn-grp">
       <p class="row-tit">주요 고객사</p>
@@ -285,7 +290,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remov
 $('stats').innerHTML=STATS.map(s=>`<div class="stat rv"><div class="num"><b data-to="${s[0]}">${s[0]}</b><i>${s[1]}</i></div><p>${s[2]}</p></div>`).join('');
 
 // business
-$('bizList').innerHTML=BIZ.map(b=>`<section class="biz"><div class="biz-img"></div><div class="biz-txt rv"><div><p class="eyebrow">${b[0]}</p><h2>${b[1]}</h2><p class="desc">${b[2]}</p></div><a class="more" href="#">자세히 보기<span><img src="assets/ic-arrow.svg" alt=""></span></a></div></section>`).join('');
+$('bizList').innerHTML=BIZ.map(b=>`<section class="biz"><div class="biz-img"></div><div class="biz-txt"><div><p class="eyebrow tl">${b[0]}</p><h2 class="tl">${b[1]}</h2><p class="desc rv">${b[2]}</p></div><a class="more rv" href="#">자세히 보기<span><img src="assets/ic-arrow.svg" alt=""></span></a></div></section>`).join('');
 
 // logo belts (duplicated for seamless loop)
 const card=([f,w,h,c,svg])=>{
@@ -305,7 +310,11 @@ const count=el=>{
   el.textContent='0';requestAnimationFrame(step);
 };
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(e.target)}}),{threshold:.2});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// titles: wrap each <br>-separated line in a mask, stagger 0.12s per line
+document.querySelectorAll('.tl').forEach(el=>{
+  el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
+});
+document.querySelectorAll('.rv,.tl').forEach(el=>io.observe(el));
 
 // main visual expands to full width while scrolling
 const kv=$('kv'),wrap=$('kvWrap');

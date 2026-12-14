@@ -32,13 +32,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .gnb>li.on .d1::after,.d1:hover::after{transform:scaleX(1)}
 .util{width:183px;display:flex;justify-content:flex-end}
 .util button{width:44px;height:44px;display:grid;place-items:center;margin-right:-7px}
-.mega{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;background:#fff;border-bottom:1px solid transparent}
+.mega{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;background:#fff;border-bottom:0 solid var(--line)}
 .mega>div{overflow:hidden}
 .mega-in{display:flex;justify-content:center;gap:20px;padding:20px var(--px) 40px}
 .mega ul{width:140px;display:flex;flex-direction:column;gap:12px;text-align:center}
 .mega a{font-size:16px;font-weight:500;transition:color .2s}
 .mega a:hover{color:var(--pri)}
-.hd.open .mega{border-bottom-color:var(--line)}
+.hd.open .mega{border-bottom-width:1px}
 .hd.open .mega{grid-template-rows:1fr}
 .dim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
 .dim.on{opacity:1}

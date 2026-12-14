@@ -9,9 +9,11 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light;--pri:#00aff1;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#111}
+@property --sub{syntax:"<color>";inherits:true;initial-value:#444}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+body{margin:0;background:var(--bg,#fff);transition:background-color .7s ease;color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
 a{color:inherit;text-decoration:none}
 p,h1,h2,h3,ul{margin:0;padding:0}
 ul{list-style:none}
@@ -21,12 +23,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* header */
 .hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background-color .3s}
 .hd.open{background:#fff}
+main{color:var(--ink);transition:--ink .7s ease,--sub .7s ease}
+html.dark{--bg:#000}
+html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
+.logo img,.util img{transition:filter .7s ease}
+html.dark .hd:not(.open){background:rgba(0,0,0,.2)}
+html.dark .hd:not(.open) .logo img,html.dark .hd:not(.open) .util img{filter:invert(1)}
+html.dark .hd:not(.open) .d1:not(:hover){color:#fff}
 .hd-bar{height:80px;display:flex;align-items:center;justify-content:space-between;padding:10px var(--px)}
 .logo{width:183px;flex:none;display:flex}
 .logo img{width:183px;height:18px;display:block}
 .gnb{display:flex;gap:20px}
 .gnb>li{width:140px;display:flex;justify-content:center}
-.d1{position:relative;font-size:18px;font-weight:600;padding:4px 0;transition:color .2s;display:block}
+.d1{position:relative;font-size:18px;font-weight:600;padding:4px 0;transition:color .3s;display:block}
 .d1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--pri);transform:scaleX(0);transform-origin:center;transition:transform .3s ease}
 .gnb>li.on .d1,.d1:hover{color:var(--pri)}
 .gnb>li.on .d1::after,.d1:hover::after{transform:scaleX(1)}
@@ -84,6 +93,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 
 /* business */
 .biz{display:flex;gap:80px;align-items:stretch;height:min(920px,47.92vw);min-height:600px}
+.biz-wrap{padding:200px 0}
 .biz+.biz{margin-top:120px}
 .biz-img{flex:1;background:#d9d9d9}
 .biz:nth-of-type(2) .biz-img{background:#ebebeb}
@@ -93,22 +103,22 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .biz .desc{margin-top:16px;font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub);line-height:1.5}
 .more{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:500;line-height:1.5;align-self:flex-start}
 .more span{display:flex;padding:6px;border-radius:14px;background:var(--ink);transition:background .2s,transform .2s}
-.more img{width:16px;height:16px;display:block}
+.more img{width:16px;height:16px;display:block;transition:filter .7s ease}
+html.dark main .more span:not(:hover) img{filter:invert(1)}
 .more:hover span{background:var(--pri);transform:translateX(4px)}
 
 /* partners */
-.ptn{position:relative;padding:200px 0}
+.ptn{padding:200px 0;display:flex;flex-direction:column;gap:40px}
 .ptn-rows{display:flex;flex-direction:column;gap:20px}
-/* white fade over the upper rows so the centered title reads on top */
-.ptn-fade{position:absolute;left:0;right:0;top:200px;bottom:200px;pointer-events:none;background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.896) 30%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 70%)}
-.ptn-hd{position:absolute;top:200px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;white-space:nowrap;line-height:1.5}
+.ptn-hd{padding:0 var(--pw);display:flex;flex-direction:column;gap:16px;line-height:1.5}
 .ptn-hd h2{font-size:clamp(28px,2.08vw,40px);font-weight:700;color:var(--ink)}
 .ptn-hd .desc{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub)}
 .track{overflow:hidden}
-.belt{--gap:20px;display:flex;gap:var(--gap);width:max-content;animation:flow var(--dur) linear infinite}
-.belt.rev{animation-direction:reverse}
-.track:hover .belt{animation-play-state:paused}
-@keyframes flow{to{transform:translateX(calc(-50% - var(--gap) / 2))}}
+/* belts are moved by JS: auto-flow + drag */
+.track{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.track.drag{cursor:grabbing}
+.track img{-webkit-user-drag:none;pointer-events:none}
+.belt{--gap:20px;display:flex;gap:var(--gap);width:max-content;will-change:transform}
 .card{position:relative;flex:none;width:190px;height:95px;padding:6.79px 13.57px;border-radius:13.57px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .card::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.03)}
 .lg{position:relative;flex:none}
@@ -117,16 +127,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .lg .crop img{position:absolute;max-width:none;display:block}
 
 /* footer */
-.ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--pw);display:flex;flex-direction:column;align-items:center;gap:30px;line-height:1.5;text-align:center}
-.ft>div{display:flex;flex-direction:column;align-items:center}
+.ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--pw);display:flex;flex-direction:column;gap:30px;line-height:1.5}
 .ft-logo{width:204px;height:20px;display:block}
-.ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--ink)}
-.ft-info{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:var(--ter)}
-.ft-info div,.ft-links{display:flex;flex-wrap:wrap;justify-content:center;column-gap:24px;row-gap:4px}
-.ft-links{font-size:14px;color:var(--ter)}
+.ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--sub)}
+.ft-info{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ter)}
+.ft-info div,.ft-links{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:4px}
+.ft-links{font-size:13px;color:var(--ter)}
 .ft-links a:nth-child(2){color:var(--sub);font-weight:600}
 .ft-links a:hover{text-decoration:underline}
-.copy{margin-top:4px;font-size:14px;color:var(--qua)}
+.copy{margin-top:4px;font-size:12px;color:var(--qua)}
 
 /* reveal */
 /* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
@@ -183,20 +192,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
     <div class="stats" id="stats"></div>
   </section>
 
-  <div id="bizList"></div>
+  <div class="biz-wrap" id="bizList"></div>
 
   <section class="ptn">
-    <div class="ptn-rows">
-      <div class="track"><div class="belt" id="beltC" style="--dur:60s"></div></div>
-      <div class="track"><div class="belt rev" id="beltP" style="--dur:100s;--gap:13.57px"></div></div>
-      <div class="track"><div class="belt" id="beltC2" style="--dur:60s;animation-delay:-30s"></div></div>
-      <div class="track"><div class="belt rev" id="beltP2" style="--dur:100s;--gap:13.57px;animation-delay:-50s"></div></div>
-    </div>
-    <div class="ptn-fade" aria-hidden="true"></div>
     <div class="ptn-hd">
       <p class="eyebrow tl">PARTNERS</p>
       <h2 class="tl">신뢰로 연결된 파트너십</h2>
       <p class="desc rv">PCM은 카드사와 프리미엄 제휴처를 잇는 가교로서<br>고객에게 차별화된 서비스를 제공합니다.</p>
+    </div>
+    <div class="ptn-rows">
+      <div class="track"><div class="belt" id="beltC" data-dir="-1"></div></div>
+      <div class="track"><div class="belt" id="beltP" data-dir="1" style="--gap:13.57px"></div></div>
     </div>
   </section>
 </main>
@@ -301,8 +307,7 @@ const card=([f,w,h,c,svg])=>{
   return `<div class="card"><div class="lg" style="width:${(w*s).toFixed(2)}px;height:${(h*s).toFixed(2)}px">${inner}</div></div>`;
 };
 const belt=(el,list)=>{const h=list.map(card).join('');el.innerHTML=h+h;el.querySelectorAll('.card').forEach((c,i)=>{if(i>=list.length)c.setAttribute('aria-hidden','true')})};
-belt($('beltC'),CLIENTS);belt($('beltP'),PARTNERS);belt($('beltC2'),CLIENTS);belt($('beltP2'),PARTNERS);
-$('beltC2').closest('.track').setAttribute('aria-hidden','true');$('beltP2').closest('.track').setAttribute('aria-hidden','true');
+belt($('beltC'),CLIENTS);belt($('beltP'),PARTNERS);
 
 // reveal + count-up
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -318,6 +323,31 @@ document.querySelectorAll('.tl').forEach(el=>{
   el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
 });
 document.querySelectorAll('.rv,.tl').forEach(el=>io.observe(el));
+
+// white <-> black background while the business sections hold the middle of the viewport
+const bizWrap=$('bizList');
+const theme=()=>{const r=bizWrap.getBoundingClientRect(),m=innerHeight*.5;document.documentElement.classList.toggle('dark',r.top<m&&r.bottom>m)};
+addEventListener('scroll',theme,{passive:true});addEventListener('resize',theme);theme();
+
+// logo belts: slow auto-flow, drag to move left/right (no hover pause)
+const SPEED=34; // px per second
+const belts=[...document.querySelectorAll('.belt')].map(el=>({el,track:el.parentElement,dir:+el.dataset.dir||-1,x:0,half:0}));
+const measure=()=>belts.forEach(b=>{const gap=parseFloat(getComputedStyle(b.el).columnGap)||0;b.half=b.el.scrollWidth/2+gap/2});
+const wrapX=b=>{if(!b.half)return;b.x%=b.half;if(b.x>0)b.x-=b.half};
+belts.forEach(b=>{
+  let px=0,drag=false;
+  b.track.addEventListener('pointerdown',e=>{drag=true;px=e.clientX;b.drag=true;b.track.classList.add('drag');b.track.setPointerCapture(e.pointerId)});
+  b.track.addEventListener('pointermove',e=>{if(!drag)return;b.x+=e.clientX-px;px=e.clientX;wrapX(b);b.el.style.transform=`translate3d(${b.x}px,0,0)`});
+  const up=()=>{drag=false;b.drag=false;b.track.classList.remove('drag')};
+  b.track.addEventListener('pointerup',up);b.track.addEventListener('pointercancel',up);
+});
+measure();addEventListener('resize',measure);addEventListener('load',measure);
+belts.forEach(b=>{if(b.dir>0)b.x=-b.half/2;wrapX(b);b.el.style.transform=`translate3d(${b.x}px,0,0)`});
+let last=performance.now();
+const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!reduce)belts.forEach(b=>{if(b.drag)return;b.x+=b.dir*SPEED*dt;wrapX(b);b.el.style.transform=`translate3d(${b.x}px,0,0)`});
+  requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
 
 // main visual expands to full width while scrolling
 const kv=$('kv'),wrap=$('kvWrap');

@@ -64,14 +64,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .fam-list a:hover{background:#f5fbfe;color:var(--pri)}
 
 /* hero */
-.hero{padding:clamp(120px,10.42vw,200px) var(--px) 120px}
+.hero{padding:clamp(120px,10.42vw,200px) var(--px) clamp(120px,10.42vw,200px)}
 .hero h1{font-size:clamp(40px,3.75vw,72px);font-weight:700;line-height:1.4}
 .hero .lead{margin-top:24px;font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub)}
 .kv-wrap{margin:60px calc(var(--px) * -1) 0;height:760px}
 .kv{width:100%;height:100%;background:url(assets/main-visual.jpg) center/cover;clip-path:inset(0 var(--px) 0 var(--px));will-change:clip-path}
 
 /* intro + stats */
-.intro{padding:120px var(--px) 240px}
+.intro{padding:0 var(--px) 200px}
 .intro h2{font-size:clamp(32px,2.92vw,56px);font-weight:700;line-height:1.4}
 .intro h2 em{font-style:normal;color:var(--pri)}
 .intro .lead{margin-top:24px;font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub)}
@@ -83,7 +83,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .stat p{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub);line-height:1.5}
 
 /* business */
-.biz{display:flex;gap:80px;align-items:stretch;height:min(1080px,56.25vw);min-height:640px}
+.biz{display:flex;gap:80px;align-items:stretch;height:min(920px,47.92vw);min-height:600px}
+.biz+.biz{margin-top:120px}
 .biz-img{flex:1;background:#d9d9d9}
 .biz:nth-of-type(2) .biz-img{background:#ebebeb}
 .biz-txt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:60px;padding-right:var(--pw)}
@@ -96,18 +97,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .more:hover span{background:var(--pri);transform:translateX(4px)}
 
 /* partners */
-.ptn{padding:180px 0;display:flex;flex-direction:column;gap:40px}
-.ptn-hd{padding:0 var(--pw)}
-.ptn-hd h2{margin-top:16px;font-size:clamp(28px,2.08vw,40px);font-weight:700;line-height:1.5}
-.row-tit{padding:0 var(--pw);font-size:20px;font-weight:600;line-height:1.5}
-.ptn-grp{display:flex;flex-direction:column;gap:20px}
-.ptn-hd+.ptn-grp{margin-top:0}
+.ptn{position:relative;padding:200px 0}
+.ptn-rows{display:flex;flex-direction:column;gap:20px}
+/* white fade over the upper rows so the centered title reads on top */
+.ptn-fade{position:absolute;left:0;right:0;top:200px;bottom:200px;pointer-events:none;background:linear-gradient(to bottom,#fff 0%,rgba(255,255,255,.896) 30%,rgba(255,255,255,.8) 50%,rgba(255,255,255,0) 70%)}
+.ptn-hd{position:absolute;top:200px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;white-space:nowrap;line-height:1.5}
+.ptn-hd h2{font-size:clamp(28px,2.08vw,40px);font-weight:700;color:var(--ink)}
+.ptn-hd .desc{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub)}
 .track{overflow:hidden}
-.belt{display:flex;gap:20px;width:max-content;animation:flow var(--dur) linear infinite}
+.belt{--gap:20px;display:flex;gap:var(--gap);width:max-content;animation:flow var(--dur) linear infinite}
 .belt.rev{animation-direction:reverse}
 .track:hover .belt{animation-play-state:paused}
-@keyframes flow{to{transform:translateX(calc(-50% - 10px))}}
-.card{position:relative;flex:none;width:184px;height:92px;padding:7px 13px;border-radius:13px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+@keyframes flow{to{transform:translateX(calc(-50% - var(--gap) / 2))}}
+.card{position:relative;flex:none;width:190px;height:95px;padding:6.79px 13.57px;border-radius:13.57px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .card::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.03)}
 .lg{position:relative;flex:none}
 .lg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -115,15 +117,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .lg .crop img{position:absolute;max-width:none;display:block}
 
 /* footer */
-.ft{background:#111;padding:60px var(--pw);display:flex;flex-direction:column;gap:30px;line-height:1.5}
+.ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--pw);display:flex;flex-direction:column;align-items:center;gap:30px;line-height:1.5;text-align:center}
+.ft>div{display:flex;flex-direction:column;align-items:center}
 .ft-logo{width:204px;height:20px;display:block}
-.ft-co{margin-top:24px;font-size:16px;font-weight:600;color:#fff}
-.ft-info{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:14px;color:#ccc}
-.ft-info div,.ft-links{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:4px}
-.ft-links{font-size:14px;color:#ccc}
-.ft-links a:nth-child(2){color:#fff;font-weight:600}
+.ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--ink)}
+.ft-info{margin-top:8px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;color:#767676}
+.ft-info div,.ft-links{display:flex;flex-wrap:wrap;justify-content:center;column-gap:24px;row-gap:4px}
+.ft-links{font-size:14px;color:#767676}
+.ft-links a:nth-child(2){color:var(--sub);font-weight:600}
 .ft-links a:hover{text-decoration:underline}
-.copy{margin-top:4px;font-size:14px;color:#999}
+.copy{margin-top:4px;font-size:14px;color:#aaa}
 
 /* reveal */
 /* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
@@ -183,29 +186,28 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   <div id="bizList"></div>
 
   <section class="ptn">
+    <div class="ptn-rows">
+      <div class="track"><div class="belt" id="beltC" style="--dur:60s"></div></div>
+      <div class="track"><div class="belt rev" id="beltP" style="--dur:100s;--gap:13.57px"></div></div>
+      <div class="track"><div class="belt" id="beltC2" style="--dur:60s;animation-delay:-30s"></div></div>
+      <div class="track"><div class="belt rev" id="beltP2" style="--dur:100s;--gap:13.57px;animation-delay:-50s"></div></div>
+    </div>
+    <div class="ptn-fade" aria-hidden="true"></div>
     <div class="ptn-hd">
       <p class="eyebrow tl">PARTNERS</p>
       <h2 class="tl">신뢰로 연결된 파트너십</h2>
-    </div>
-    <div class="ptn-grp">
-      <p class="row-tit">주요 고객사</p>
-      <div class="track"><div class="belt" id="beltC" style="--dur:60s"></div></div>
-    </div>
-    <div class="ptn-grp">
-      <p class="row-tit">제휴 협력사</p>
-      <div class="track"><div class="belt rev" id="beltP" style="--dur:100s"></div></div>
+      <p class="desc rv">PCM은 카드사와 프리미엄 제휴처를 잇는 가교로서<br>고객에게 차별화된 서비스를 제공합니다.</p>
     </div>
   </section>
 </main>
 
 <footer class="ft">
   <div>
-    <img class="ft-logo" src="assets/logo-pcmkorea-white.svg" alt="PCM KOREA">
+    <img class="ft-logo" src="assets/logo-pcmkorea.svg" alt="PCM KOREA">
     <p class="ft-co">한국프리미엄카드마케팅(주)</p>
     <div class="ft-info">
-      <p>서울시 중구 정동길 14 오송빌딩 3층</p>
-      <div><span>대표자 : 박상만</span><span>사업자등록번호 : 106-86-70069</span><span>대표번호 : 070-8832-6303</span><span>FAX : 02-3789-6307</span></div>
-      <p>EMAIL : 25manhun@cardmarketingkorea.com</p>
+      <div><span>주소 : 서울시 중구 정동길 14 오송빌딩 3층</span><span>대표자 : 박상만</span><span>사업자등록번호 : 106-86-70069</span></div>
+      <div><span>대표번호 : 070-8832-6303</span><span>FAX : 02-3789-6307</span><span>EMAIL : 25manhun@cardmarketingkorea.com</span></div>
     </div>
   </div>
   <div>
@@ -295,11 +297,12 @@ $('bizList').innerHTML=BIZ.map(b=>`<section class="biz"><div class="biz-img"></d
 // logo belts (duplicated for seamless loop)
 const card=([f,w,h,c,svg])=>{
   const inner=c?`<div class="crop"><img src="assets/${f}" alt="" style="width:${c[0]}%;height:${c[1]}%;left:${c[2]}%;top:${c[3]}%"></div>`:`<img src="assets/${f}" alt=""${svg?' style="object-fit:fill"':''}>`;
-  const s=92/140; // cards scaled from 280x140 to 184x92, logos keep their proportions
+  const s=95/140; // cards scaled from 280x140 to 190x95, logos keep their proportions
   return `<div class="card"><div class="lg" style="width:${(w*s).toFixed(2)}px;height:${(h*s).toFixed(2)}px">${inner}</div></div>`;
 };
 const belt=(el,list)=>{const h=list.map(card).join('');el.innerHTML=h+h;el.querySelectorAll('.card').forEach((c,i)=>{if(i>=list.length)c.setAttribute('aria-hidden','true')})};
-belt($('beltC'),CLIENTS);belt($('beltP'),PARTNERS);
+belt($('beltC'),CLIENTS);belt($('beltP'),PARTNERS);belt($('beltC2'),CLIENTS);belt($('beltP2'),PARTNERS);
+$('beltC2').closest('.track').setAttribute('aria-hidden','true');$('beltP2').closest('.track').setAttribute('aria-hidden','true');
 
 // reveal + count-up
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

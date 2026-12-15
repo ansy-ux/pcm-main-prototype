@@ -261,17 +261,10 @@ addEventListener('scroll',grow,{passive:true});addEventListener('resize',grow);a
 
 // title line mask reveal (same as the main page)
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
-// years get the same line-mask reveal as the title (class added by JS, so years stay visible without it)
-const yrs=[...document.querySelectorAll('.yr h2')];
-yrs.forEach(h=>h.classList.add('tl'));
 document.querySelectorAll('.tl').forEach(el=>{
   el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
   io.observe(el);
 });
-// a jump (TOP button, fast scroll) can skip a year without it ever intersecting: show the ones already passed
-let yrLeft=yrs;
-const yrPassed=()=>{yrLeft=yrLeft.filter(h=>{if(h.getBoundingClientRect().top<innerHeight){h.classList.add('in');io.unobserve(h);return false}return true});if(!yrLeft.length)removeEventListener('scroll',yrPassed)};
-addEventListener('scroll',yrPassed,{passive:true});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // top button
 const toTop=$('toTop');

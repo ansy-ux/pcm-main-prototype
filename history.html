@@ -125,6 +125,10 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
   .hist-img{height:auto;aspect-ratio:16/9}.hist-img img{position:static;width:100%;transform:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
+/* subpages: the 1920 design stops growing; wider screens get side margins */
+.hist,.pt{max-width:1920px;margin-inline:auto}
+.hd-bar{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
+.ft{padding-inline:max(var(--pw),calc((100% - 1920px) / 2 + var(--pw)))}
 </style>
 </head>
 <body>

@@ -116,7 +116,6 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .yr{display:flex;flex-direction:column;gap:20px}
 .yr h2{font-size:clamp(44px,3.75vw,72px);font-weight:700;line-height:1.4;color:var(--ink)}
 .yr ul{display:flex;flex-direction:column;gap:8px}
-.yr ul.rv{transition-delay:.15s} /* the list follows its year when both come in together */
 .yr li{display:flex;gap:12px;font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub);overflow-wrap:break-word}
 .yr li::before{content:"";flex:none;width:4px;height:4px;margin-top:calc(.75em - 2px);background:#ddd}
 
@@ -262,16 +261,17 @@ addEventListener('scroll',grow,{passive:true});addEventListener('resize',grow);a
 
 // title line mask reveal (same as the main page)
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+// years get the same line-mask reveal as the title (class added by JS, so years stay visible without it)
+const yrs=[...document.querySelectorAll('.yr h2')];
+yrs.forEach(h=>h.classList.add('tl'));
 document.querySelectorAll('.tl').forEach(el=>{
   el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
   io.observe(el);
 });
-// years and their lists fade up separately as each comes into view (classes added by JS, so the list stays visible without it)
-// anything already scrolled past is shown too, so a jump (TOP button, fast scroll) never leaves blanks
-let aos=[...document.querySelectorAll('.yr h2,.yr ul')];
-aos.forEach(el=>el.classList.add('rv'));
-const aosCheck=()=>{const line=innerHeight*.88;aos=aos.filter(el=>{if(el.getBoundingClientRect().top<line){el.classList.add('in');return false}return true});if(!aos.length)removeEventListener('scroll',aosCheck)};
-addEventListener('scroll',aosCheck,{passive:true});addEventListener('resize',aosCheck);aosCheck();
+// a jump (TOP button, fast scroll) can skip a year without it ever intersecting: show the ones already passed
+let yrLeft=yrs;
+const yrPassed=()=>{yrLeft=yrLeft.filter(h=>{if(h.getBoundingClientRect().top<innerHeight){h.classList.add('in');io.unobserve(h);return false}return true});if(!yrLeft.length)removeEventListener('scroll',yrPassed)};
+addEventListener('scroll',yrPassed,{passive:true});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // top button
 const toTop=$('toTop');

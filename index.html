@@ -243,6 +243,8 @@ const MENU=[
   ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
   ['컨시어지',['VVIP 컨시어지']]
 ];
+const LINKS={'연혁':'history.html'};
+const href=s=>LINKS[s]||'#';
 const FAMILY=[
   ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
   ['다이닝 바우처','https://hoteldining.co.kr/dining'],
@@ -281,7 +283,7 @@ const hd=$('hd'),dim=$('dim');
 
 // GNB + mega menu
 $('gnb').innerHTML=MENU.map((m,i)=>`<li data-i="${i}"><a class="d1" href="#">${m[0]}</a></li>`).join('');
-$('mega').innerHTML=MENU.map((m,i)=>`<ul data-i="${i}">${m[1].map(s=>`<li><a href="#">${s}</a></li>`).join('')}</ul>`).join('');
+$('mega').innerHTML=MENU.map((m,i)=>`<ul data-i="${i}">${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul>`).join('');
 const lis=[...$('gnb').children];
 const setOn=i=>lis.forEach((l,k)=>l.classList.toggle('on',k===i));
 const open=()=>{hd.classList.add('open');dim.classList.add('on')};
@@ -293,12 +295,12 @@ hd.addEventListener('focusout',e=>{if(!hd.contains(e.relatedTarget))close()});
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 
 // sitemap
-$('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="#">${s}</a></li>`).join('')}</ul></div>`).join('');
+$('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
 const sm=$('sm');
 $('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
 const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
 $('smClose').onclick=smClose;
-sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();smClose()}));
+sm.querySelectorAll('.sm-grid a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();smClose()}));
 
 // family site
 $('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');

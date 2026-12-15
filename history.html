@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>연혁 | PCM KOREA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--pri:#00aff1;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#111}
+@property --sub{syntax:"<color>";inherits:true;initial-value:#444}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg,#fff);transition:background-color .7s ease;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,ul{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff}
+.hd.open{background:#fff}
+main{color:var(--ink);transition:--ink .7s ease,--sub .7s ease}
+html.dark{--bg:#000}
+html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
+.hd-bar{height:80px;display:flex;align-items:center;justify-content:space-between;padding:10px var(--px)}
+.logo{width:183px;flex:none;display:flex}
+.logo img{width:183px;height:18px;display:block}
+.gnb{display:flex;gap:20px}
+.gnb>li{width:140px;display:flex;justify-content:center}
+.d1{position:relative;font-size:18px;font-weight:600;padding:4px 0;transition:color .2s;display:block}
+.d1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--pri);transform:scaleX(0);transform-origin:center;transition:transform .3s ease}
+.gnb>li.on .d1,.d1:hover{color:var(--pri)}
+.gnb>li.on .d1::after,.d1:hover::after{transform:scaleX(1)}
+.util{width:183px;display:flex;justify-content:flex-end}
+.util button{width:44px;height:44px;display:grid;place-items:center;margin-right:-7px}
+.mega{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;background:#fff;border-bottom:0 solid var(--line)}
+.mega>div{overflow:hidden}
+.mega-in{display:flex;justify-content:center;gap:20px;padding:20px var(--px) 40px}
+.mega ul{width:140px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.mega a{font-size:16px;font-weight:500;transition:color .2s}
+.mega a:hover{color:var(--pri)}
+.hd.open .mega{border-bottom-width:1px}
+.hd.open .mega{grid-template-rows:1fr}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.dim.on{opacity:1}
+
+/* sitemap */
+.sm{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sm.on{opacity:1;visibility:visible}
+.sm-grid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;padding:clamp(80px,10.42vw,200px) clamp(20px,18.75vw,360px);align-content:start;text-align:center}
+.sm h3{font-size:clamp(24px,2.084vw,40px);font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:clamp(32px,3.125vw,60px)}
+.sm ul{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,1.77vw,34px)}
+.sm li a{display:inline-block;font-size:clamp(16px,1.05vw,20px);font-weight:500;line-height:1.5;color:var(--sub);transition:color .2s}
+.sm li a:hover{color:var(--pri)}
+
+/* family site */
+
+/* top button: hidden at the very top, fades in after scrolling */
+.fam{position:fixed;right:30px;top:calc(50% - 74.5px);z-index:30;display:flex;align-items:stretch;border-radius:27px;overflow:hidden;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background-color .3s,box-shadow .3s}
+.fam.on{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.fam-list{position:relative;width:0;overflow:hidden;transition:width .4s var(--ease-out)}
+.fam.on .fam-list{width:184px}
+.fam-in{position:absolute;top:0;right:0;bottom:0;width:184px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px 20px;white-space:nowrap;font-size:14px;font-weight:500;line-height:1.5;color:var(--sub)}
+.fam-in a{transition:color .2s}.fam-in a:hover{color:var(--pri)}
+.fam-btn{flex:none;width:53px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:149px;padding:28px 16px;transition:background-color .3s,min-height .4s var(--ease-out)}
+.fam.on .fam-btn{background:#f8f8f8;min-height:156px}
+.fam-btn span{writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.fam-btn i{width:15px;height:15px;display:grid;place-items:center}
+.fam-btn img{width:10px;height:10px;display:block;grid-area:1/1;transition:opacity .2s,transform .3s}
+.fam-btn .mi{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .pl{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .mi{opacity:1;transform:none}
+.to-top{position:fixed;right:30px;bottom:40px;z-index:30;width:53px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 28px;border-radius:27px;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s,box-shadow .3s}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top i{width:15px;height:15px;display:grid;place-items:center}
+.to-top img{width:10px;height:10px;display:block;transition:transform .2s}
+.to-top span{height:28px;text-align:center;writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.to-top:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+
+/* footer */
+.ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--pw);display:flex;flex-direction:column;gap:30px;line-height:1.5}
+.ft-logo{width:204px;height:20px;display:block}
+.ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--sub)}
+.ft-info{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ter)}
+.ft-info div,.ft-links{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:4px}
+.ft-links{font-size:13px;color:var(--ter)}
+.ft-links a:nth-child(2){color:var(--sub);font-weight:600}
+.ft-links a:hover{text-decoration:underline}
+.copy{margin-top:4px;font-size:12px;color:var(--qua)}
+
+/* reveal */
+/* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.tl .ln{display:block;overflow:hidden}
+.tl .ln>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease-out)}
+.tl.in .ln>span{transform:none}
+
+
+/* history */
+.hist{padding:clamp(120px,10.42vw,200px) var(--px)}
+.hist-in{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);column-gap:80px}
+.hist-aside{position:sticky;top:120px;align-self:start;display:flex;flex-direction:column;gap:52px}
+.hist-img{position:relative;height:300px;overflow:hidden;background:#f3f3f3}
+.hist-img img{position:absolute;left:-14.88%;top:50%;width:115%;height:auto;aspect-ratio:16/9;transform:translateY(-50%);display:block}
+.hist h1{font-size:clamp(32px,2.92vw,56px);font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:break-word}
+.hist-line{position:relative;background:var(--line)}
+.hist-bar{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--ink);transform-origin:top;transform:scaleY(0);will-change:transform}
+.hist-list{display:flex;flex-direction:column;gap:52px}
+.yr{display:flex;flex-direction:column;gap:20px}
+.yr h2{font-size:clamp(44px,3.75vw,72px);font-weight:700;line-height:1.4;color:var(--ink)}
+.yr ul{display:flex;flex-direction:column;gap:8px}
+.yr li{display:flex;gap:12px;font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub);overflow-wrap:break-word}
+.yr li::before{content:"";flex:none;width:4px;height:4px;margin-top:calc(.75em - 2px);background:#ddd}
+
+@media(max-width:1100px){
+  .gnb{display:none}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
+  .hist-in{grid-template-columns:minmax(0,1fr);row-gap:60px}.hist-aside{position:static;gap:32px}.hist-line{display:none}
+  .hist-img{height:auto;aspect-ratio:16/9}.hist-img img{position:static;width:100%;transform:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="hd-bar">
+    <a class="logo" href="index.html" aria-label="PCM KOREA 홈"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <ul class="gnb" id="gnb"></ul>
+    <div class="util"><button id="smOpen" aria-label="사이트맵 열기"><img src="assets/ic-sitemap.svg" width="30" height="30" alt=""></button></div>
+  </div>
+  <div class="mega"><div><div class="mega-in" id="mega"></div></div></div>
+</header>
+<div class="dim" id="dim"></div>
+
+<div class="sm" id="sm" aria-hidden="true">
+  <div class="hd-bar">
+    <a class="logo" href="index.html"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <div class="util"><button id="smClose" aria-label="사이트맵 닫기"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  </div>
+  <div class="sm-grid" id="smGrid"></div>
+</div>
+
+<div class="fam" id="fam">
+  <div class="fam-list"><div class="fam-in" id="famList"></div></div>
+  <button class="fam-btn" id="famBtn" aria-expanded="false" aria-label="패밀리 사이트"><span>Family Site</span><i><img class="pl" src="assets/ic-plus.svg" alt=""><img class="mi" src="assets/ic-minus.svg" alt=""></i></button>
+</div>
+
+<button class="to-top" id="toTop" aria-label="맨 위로"><i><img src="assets/ic-top.svg" alt=""></i><span>TOP</span></button>
+
+<main id="top">
+  <section class="hist">
+    <div class="hist-in">
+      <div class="hist-aside">
+        <div class="hist-img"><img src="assets/history-lounge.jpg" alt="창가로 햇살이 드는 공항 라운지와 야자수 화분" width="1600" height="900"></div>
+        <h1 class="tl">혜택이 있는 모든 곳에서<br>PCM이 함께 합니다</h1>
+      </div>
+      <div class="hist-line" id="histLine" aria-hidden="true"><div class="hist-bar" id="histBar"></div></div>
+      <div class="hist-list">
+      <section class="yr"><h2>2026</h2><ul><li>신한카드 ‘더 에이스 엘리트’ 호텔케이크·호텔뷔페 서비스 출시</li><li>신한카드 ‘클래식 에어’ 호텔라운지 서비스 출시</li><li>주차 쿠폰 ‘금액권’ 및 ‘1일 주차 쿠폰’ 서비스 출시</li><li>현대카드 고메 위크 서비스 운영 대행 개시</li><li>현대카드 프리미엄 발레파킹 서비스 운영 대행</li><li>AMEX 팀홀튼 커피 서비스</li><li>BMW/벤츠 멤버십 서비스 확대</li><li>호텔상품권 및 다이닝바우처 기업 복지몰(현대이지웰, 베네피아, LG CNS) 입점</li><li>하나카드 JADE 카드 연회비 상품 서비스 운영 대행</li><li>프리미아 자체 앱 서비스 오픈</li></ul></section>
+      <section class="yr"><h2>2025</h2><ul><li>디지털상품권 시스템 구축 (외부 고객사 직접 발송·인증 지원 플랫폼)</li><li>호텔스파 통합상품권 개발 및 제휴처 확대</li><li>주요 B2E 폐쇄몰 직연동 기반 제휴 계약 체결 및 서비스 운영</li><li>전자금융업 인가 취득을 위한 제도·시스템 기반 구축 및 심사 신청</li><li>전북은행 카드 다이닝 제휴사 확대 및 서비스 고도화</li><li>프리미엄호텔 통합상품권 해외 호텔·리조트 예약 가능 제휴 확대</li><li>AMEX 호텔, 가맹점, 등 인바운드 고객 대상 프로모션 확대</li><li>하나카드 JADE 라인 프리미엄 서비스 신규카드 추가 런칭 (MG Black+, G-DRAGON Centum by JADE)</li><li>하나카드 MG Black+ 호텔 통합 상품권 비자 프로모션 진행</li><li>국민카드 프라임 등급 고객 공항커피 프로모션 진행</li></ul></section>
+      <section class="yr"><h2>2024</h2><ul><li>하나카드 JADE 특급호텔 숙박, 호텔 다이닝 할인, 무료 주차 서비스 등 프리미엄 서비스 개발 및 운영</li><li>우리카드 우리연금증카드 공항서비스 개발 및 운영</li><li>발레파킹, 라운지, 주차 등 모바일 인증 서비스 구축</li><li>애플페이 인증 단말기 개발 및 확대</li><li>토스뱅크 공항카페 프로모션 진행</li><li>모바일 쿠폰, 인증 플랫폼 구축</li><li>프리미엄호텔 통합상품권 개발 및 제휴처 확대 (KB증권 프리미어 서비스 탑재)</li><li>다이닝 바우처 개발 및 가맹점 확장</li></ul></section>
+      <section class="yr"><h2>2023</h2><ul><li>삼성카드 The iD 골프서비스 개발 및 운영</li><li>KB국민카드 HERITAGE 골프부킹, 호텔멤버십 서비스 개발 및 운영</li><li>신한카드 메리어트본보이 더클래식카드 호텔 다이닝 프로모션 진행</li><li>NH농협카드 위카드 3종 서비스 개발 및 운영</li><li>MFG Korea(매드포갈릭) 다이닝 서비스 제휴 개발 및 운영</li></ul></section>
+      <section class="yr"><h2>2022</h2><ul><li>AMEX 현대 MR 바우처 서비스 시행</li><li>카드사 호텔/레스토랑 다이닝 할인 제휴 개발 및 운영</li><li>진모빌리티 하이블랙 서비스 제휴 개발 및 운영</li><li>NH농협카드 위카드 3종 제휴 개발 및 운영</li><li>SL&amp;C(Chai 797, 정육점) 다이닝 서비스 개발 및 운영</li><li>백미당 전국지점 무료커피 서비스 개발 및 운영</li><li>신라면세점인터넷점 온라인 멤버십 제공 서비스 개발 및 운영</li><li>MFG Korea(매드포갈릭) 다이닝 서비스 제휴 개발 및 운영</li><li>삼성카드 The iD 골프서비스 개발 및 운영</li></ul></section>
+      <section class="yr"><h2>2021</h2><ul><li>신한카드 Marriott Bonvoy The Best 호텔 조식 할인 서비스 개발 운영</li><li>신한카드 Marriott Bonvoy The Classic 호텔 라운지 무료 음료 서비스 개발 운영</li><li>신한카드 The Lady Best 카드 파인 다이닝 할인 서비스 개발 운영</li><li>AMEX, 현대 프리미엄 카드 출시 관련 서비스 개발</li><li>AMEX, 신한 WEVERSE 카드 출시 관련 서비스 개발</li><li>호텔 쿠폰 서비스 개발 운영</li><li>주차 쿠폰 서비스 개발 운영</li><li>카카오 T 주차, 호텔/도심 발레파킹 서비스 개발 참여</li></ul></section>
+      <section class="yr"><h2>2020</h2><ul><li>롯데 LOLA카드, W카드 호텔 및 팝바셋 무료 커피 서비스 개발 운영</li><li>KB증권 Premier 멤버십 고객 대상 호텔 바우처 서비스 개발 운영</li><li>삼성카드 라움 바우처 쇼핑 서비스 인증 대행</li><li>삼성카드 라움 바우처 인증 방식 변경 개발 (지류 → 카드 승인)</li><li>삼성카드 The Benefit Surprise 스파·호텔 프로모션 개발 및 운영</li><li>QR코드 및 모바일 쿠폰 인증 프로세스 개발</li><li>BMW Vantage 멤버십 제휴 서비스 개발 및 런칭</li></ul></section>
+      <section class="yr"><h2>2017~2019</h2><ul><li>신한 The ACE BLUE LABEL 카드 호텔 서비스 개발 및 운영</li><li>신한카드 플래닛 무료 음료 서비스 POS인증 기반 시스템 개발 및 운영</li><li>골프 서비스 개발 및 운영 _ 그린피 &amp; 카트비 바우처 (2인/4인), 골프공 무료 제공</li><li>AMEX _ BC 부산/경남은행 프리미엄 카드 출시 관련 서비스 개발 진행</li><li>인천공항 마티나 라운지 무인 키오스크 시스템 개발 진행</li><li>KB증권 신규 서비스 개발 및 운영 _ 프리미엄 리무진, 셀트리온 피부진단 서비스 등</li><li>KTX 무료주차 서비스 무인정산 시스템 개발 및 적용</li><li>서울시 공공 자전거 서비스 “따릉이” 일일권 무료 제공 서비스 개발</li><li>해외 픽업 센딩 서비스 개발</li><li>세종문화회관 제휴 진행</li><li>그린카 / 쏘카 제휴 진행</li><li>SC제일은행 PB고객 대상 바우처 서비스 개발 및 운영</li><li>서울 시티투어 리무진 서비스 개발 및 운영</li><li>광주은행 KJ Honors 카드 호텔 서비스 개발 및 운영 _ 사우나, 라운지</li><li>삼성카드 호텔 스파 1+1 프로모션 개발 및 운영</li><li>인천공항 제 2여객터미널 무료음료/라운지/공항철도/KAL리무진 서비스 개발</li><li>BC카드 young 플랫폼 개발 및 운영</li><li>공항 발레파킹 서비스 마케팅 대행사 선정 운영</li><li>BMW Vantage 멤버십 운영사 선정 및 제휴 가맹점 개발</li><li>KB증권 멤버십 대상 공연 서비스 개발</li><li>버버리 코리아 국내 마케팅 컨설팅</li><li>주차/세차/공항 발레파킹 쿠폰 서비스 개발 운영</li></ul></section>
+      <section class="yr"><h2>2012~2016</h2><ul><li>아티제/폴바셋 1+1 커피서비스 제공</li><li>마스터카드 인천공항 발레파킹 서비스 제공</li><li>현대백화점 자스민 VVIP 서비스 제공</li><li>프리미엄 무료 세차장 서비스 _ 스낵스</li><li>주유소 무료 세차장 서비스 _ SK / GS</li><li>오디오 가이드 / 오페라 클래스 서비스 개발</li><li>KTX 카트 무료 커피 / 특송 서비스 개발</li><li>유카 / 그린카 1시간 무료 서비스 개발</li><li>한국 문화재 보호 재단 할인 서비스</li><li>차량 장기 렌탈 제휴 진행</li><li>SK엔카 제휴 진행</li><li>파파존스 제휴 진행</li><li>명품 전략전 할인 제휴</li><li>예술의 전당 제휴 진행</li><li>롯데렌터카 주차 / 세차 / 발레 / 스파 서비스</li><li>중국 하나은행 은련 카드회원용 위한 국내 플랫폼서비스 개발/운영</li><li>공항라운지서비스 제공 (아시아나/스카이허브/마티나/동방항공/에어라운지)</li><li>아이포터 &amp; 비드바이 배대지 &amp; 구매대행 어플 플랫폼서비스 개발</li><li>한강공원 전체 무료 주차 서비스</li><li>중국 AMEX 카드 대상 프로모션</li><li>SC제일은행 PB고객 대상 호텔 바우처 서비스</li><li>삼성카드 THE TASTE 프로모션 가맹점 개발 및 운영</li><li>KB국민은행 PRIME MVP 고객 바우처 서비스 _ 공항, 호텔, 리무진 등</li><li>KB국민카드 국내전용카드 호텔 발레 서비스 운영</li><li>CITY카드 프리미엄 회원 바우처 서비스 _ 카드 인증 기반 프로세스 개발</li></ul></section>
+      <section class="yr"><h2>2011</h2><ul><li>교보생명 노블리에 회원 컨시어지 서비스 제공 (골프/항공/숙박/해외여행 등)</li><li>신한카드 몰 라운지 서비스 개발</li><li>AMEX ultra 서비스 개발</li><li>삼성 AMEX 플래티넘카드 상품개발 대행</li><li>비씨 프리미엄카드 VVIP서비스 상품개발 대행</li><li>국민 TEZE/NOVL카드 상품개발 및 운영 대행</li><li>공항리무진/공항철도 무료서비스 운영대행</li><li>인천공항 35개 사업장 공항커피 무료서비스 제공 (신한/AMEX)</li><li>KTX 역사 무료주차서비스 운영 (신한/현대카드) _ 코레일네트웍스</li><li>AMEX 플래티넘 서비스 개발 및 운영 (아메리칸익스프레스 인터내셔널)</li><li>삼성 VVIP카드 라움/시그니처 호텔서비스 개발 운영</li><li>카드사 VVIP 회원 공항리무진/KAL리무진 무료이용서비스 개발</li><li>카드사 VVIP 회원 공항철도 무료이용서비스 개발 _ 코레일공항철도</li><li>JCB플래티넘 프리미엄서비스 개발 및 운영</li></ul></section>
+      <section class="yr"><h2>2010</h2><ul><li>공항철도 역사 무료주차서비스 제공 _ 하이파킹</li><li>현대카드 주말 무료주차장 서비스 제공 중 (전국 20여개 중심 상권 및 국제공항 _ 공항공사)</li><li>BC VVIP카드 주차장서비스 및 호텔 발레파킹서비스 사업자 선정 및 구축</li><li>골프장 할인/부킹서비스/브런치/무료 주차 서비스/클럽가이드 무료/프리미엄 등</li><li>현대자동차 Blue Membership 발레 서비스 계약 및 운영</li><li>시티카드/현대카드 인천공항 발레파킹서비스 운영 대행 계약</li><li>공항라운지서비스 운영</li><li>HSBC 프리미엄회원 VVIP 서비스 개발 및 운영</li><li>인천공항 발레파킹 서비스 온라인서비스 운영사업자 계약 (프로에스콤)</li><li>AMEX 셀렉츠 프로그램 개발 및 운영</li><li>삼성 라움카드 특급호텔 제휴 및 발레 서비스 개발운영</li><li>신한 프리미엄 특급호텔 제휴서비스 개발 및 운영 (전국 50개 특급호텔)</li><li>신한카드 호텔라운지서비스 개발, 운영 및 정산업무 계약체결</li><li>신한 THE ACE카드 호텔사우나 무료이용개발 및 운영</li><li>Visa Premium 호텔/골프장 발레파킹 운영 및 정산서비스 계약체결 (외환/국민/신한/삼성/시티/현대/롯데/하나/수협/광주/제주 및 28개 호텔)</li><li>LIG손해보험주식회사 VVIP 멤버십카드회원 마케팅 대행</li><li>현대해상보험주식회사 VVIP 회원 마케팅 대행</li><li>골프장 부킹 및 할인서비스 개발제휴</li><li>대한생명 VIP 회원 컨시어지 서비스 제휴</li></ul></section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div>
+    <img class="ft-logo" src="assets/logo-pcmkorea.svg" alt="PCM KOREA">
+    <p class="ft-co">한국프리미엄카드마케팅(주)</p>
+    <div class="ft-info">
+      <div><span>주소 : 서울시 중구 정동길 14 오송빌딩 3층</span><span>대표자 : 박상만</span><span>사업자등록번호 : 106-86-70069</span></div>
+      <div><span>대표번호 : 070-8832-6303</span><span>FAX : 02-3789-6307</span><span>EMAIL : 25manhun@cardmarketingkorea.com</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="ft-links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">이메일주소 무단수집 거부</a></div>
+    <p class="copy">Copyright ⓒ PCM All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+{
+const MENU=[
+  ['회사 소개',['사업 개요','연혁','주요 고객사','제휴 협력사','오시는 길']],
+  ['마케팅',['운영 사례','제휴처 카테고리']],
+  ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
+  ['컨시어지',['VVIP 컨시어지']]
+];
+const LINKS={'연혁':'history.html'};
+const href=s=>LINKS[s]||'#';
+const FAMILY=[
+  ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
+  ['다이닝 바우처','https://hoteldining.co.kr/dining'],
+  ['스파 상품권','https://hoteldining.co.kr/spa'],
+  ['프리미아 주차상품권','https://parkingvoucher.primia.co.kr/']
+];
+const STATS=[['000','개 +','파트너사'],['000','개 +','제휴처'],['000','만원 +','거래 금액'],['17','년','업계 운영 경력']];
+const BIZ=[
+  ['PREMIUM MARKETING','차별화된 프리미엄 마케팅 및<br>서비스 운영 대행','특급 호텔, 고급 레스토랑, 일반 가맹점 등 프리미엄 제휴 상품을<br>기획 및 개발하여 차별화된 마케팅 서비스를 제공합니다.','호텔 다이닝 테이블과 노을 지는 도시 전망'],
+  ['IT SOLUTION','시스템 개발부터<br>가맹점 관리까지 체계적 운영','클라이언트가 원하는 결제 인증 시스템 및 바우처 개발과<br>체계적인 운영으로 신속한 유지관리 서비스를 제공합니다.','결제 인증 시스템을 함께 개발하는 두 사람의 책상'],
+  ['VVIP CONCIERGE','VVIP 고객만을 위한<br>컨시어지 팀 운영','VVIP 고객을 위한 위한 서비스 예약과<br>신속한 문의 접수 및 응대 등 다양한 업무를 지원합니다.','VIP 라운지 테이블 위의 예약 카드']
+];
+const $=id=>document.getElementById(id);
+const hd=$('hd'),dim=$('dim');
+
+// GNB + mega menu
+$('gnb').innerHTML=MENU.map((m,i)=>`<li data-i="${i}"><a class="d1" href="#">${m[0]}</a></li>`).join('');
+$('mega').innerHTML=MENU.map((m,i)=>`<ul data-i="${i}">${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul>`).join('');
+const lis=[...$('gnb').children];
+const setOn=i=>lis.forEach((l,k)=>l.classList.toggle('on',k===i));
+const open=()=>{hd.classList.add('open');dim.classList.add('on')};
+const close=()=>{hd.classList.remove('open');dim.classList.remove('on');setOn(-1)};
+lis.forEach((l,i)=>{l.addEventListener('mouseenter',()=>{open();setOn(i)});l.addEventListener('focusin',()=>{open();setOn(i)})});
+[...$('mega').children].forEach((u,i)=>u.addEventListener('mouseenter',()=>setOn(i)));
+hd.addEventListener('mouseleave',close);
+hd.addEventListener('focusout',e=>{if(!hd.contains(e.relatedTarget))close()});
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+// sitemap
+$('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
+const sm=$('sm');
+$('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
+const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+$('smClose').onclick=smClose;
+sm.querySelectorAll('.sm-grid a[href="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();smClose()}));
+
+// family site
+$('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
+const fam=$('fam');
+$('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
+
+
+// history: the bar starts at 50px and grows to the full line as the page scrolls to the end of the list
+const line=$('histLine'),bar=$('histBar');
+const MIN=50;
+const grow=()=>{const H=line.offsetHeight;if(!H)return;
+  const top=line.getBoundingClientRect().top+scrollY;
+  const end=Math.max(1,top+H-innerHeight);
+  const p=Math.min(1,Math.max(0,scrollY/end));
+  bar.style.transform=`scaleY(${((MIN+(H-MIN)*p)/H).toFixed(5)})`};
+addEventListener('scroll',grow,{passive:true});addEventListener('resize',grow);addEventListener('load',grow);grow();
+
+// title line mask reveal (same as the main page)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.tl').forEach(el=>{
+  el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
+  io.observe(el);
+});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// top button
+const toTop=$('toTop');
+const topBtn=()=>toTop.classList.toggle('on',scrollY>200);
+addEventListener('scroll',topBtn,{passive:true});topBtn();
+toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+}
+</script>
+</body>
+</html>

@@ -119,15 +119,21 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .tab:hover{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
 .grid[hidden]{display:none}
-.grid .card{width:auto;height:140px;padding:10px 20px;border-radius:20px}
+.grid .card{--ch:120px;width:auto;height:140px;padding:10px 20px;border-radius:20px}
+/* logos shrink to fit their card (width and height), never clipped */
+.grid .lg{width:min(var(--w),100%,calc(var(--ch) * var(--r)));height:auto;aspect-ratio:var(--r)}
+@media(max-width:1500px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 @media(max-width:1100px){
   .gnb{display:none}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.pt{gap:48px}
 }
+@media(max-width:820px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:640px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid .card{height:100px;padding:8px 12px;border-radius:14px}
-  .grid .lg{transform:scale(.48)}.tabs{gap:28px}.tab{font-size:18px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid .card{--ch:84px;height:100px;padding:8px 12px;border-radius:14px}
+  .tabs{gap:28px}.tab{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
 </style>
@@ -265,7 +271,7 @@ const CNAMES=['AMEX','신한카드','삼성카드','마스터카드','BC카드',
 const tile=([f,w,h,c,svg],alt)=>{
   const a=`alt="${alt||''}"`;
   const inner=c?`<div class="crop"><img src="assets/${f}" ${a} style="width:${c[0]}%;height:${c[1]}%;left:${c[2]}%;top:${c[3]}%"></div>`:`<img src="assets/${f}" ${a}${svg?' style="object-fit:fill"':''}>`;
-  return `<li class="card"><div class="lg" style="width:${w}px;height:${h}px">${inner}</div></li>`;
+  return `<li class="card"><div class="lg" style="--w:${w}px;--r:${(w/h).toFixed(4)}">${inner}</div></li>`;
 };
 $('gridC').innerHTML=CLIENTS.map((l,i)=>tile(l,CNAMES[i])).join('');
 $('gridP').innerHTML=PARTNERS.map(l=>tile(l)).join('');

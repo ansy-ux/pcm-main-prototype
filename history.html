@@ -104,11 +104,13 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 /* history */
 .hist{padding:clamp(120px,10.42vw,200px) var(--px)}
 .hist-in{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);column-gap:80px}
-.hist-aside{position:sticky;top:80px;align-self:start;display:flex;flex-direction:column;gap:52px}
+.hist{--stick:180px} /* 80px header + 100px gap */
+.hist-aside{position:sticky;top:var(--stick);align-self:start;display:flex;flex-direction:column;gap:52px}
 .hist-img{position:relative;height:300px;overflow:hidden;background:#f3f3f3}
 .hist-img img{position:absolute;left:-14.88%;top:50%;width:115%;height:auto;aspect-ratio:16/9;transform:translateY(-50%);display:block}
 .hist h1{font-size:clamp(32px,2.92vw,56px);font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:break-word}
-.hist-line{position:relative;background:var(--line)}
+.hist-line{position:relative}
+.hist-track{position:sticky;top:var(--stick);height:calc(100vh - var(--stick) - 100px);background:var(--line)}
 .hist-bar{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--ink);transform-origin:top;transform:scaleY(0);will-change:transform}
 .hist-list{display:flex;flex-direction:column;gap:52px}
 .yr{display:flex;flex-direction:column;gap:20px}
@@ -159,7 +161,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
         <div class="hist-img"><img src="assets/history-lounge.jpg" alt="창가로 햇살이 드는 공항 라운지와 야자수 화분" width="1600" height="900"></div>
         <h1 class="tl">혜택이 있는 모든 곳에서<br>PCM이 함께 합니다</h1>
       </div>
-      <div class="hist-line" id="histLine" aria-hidden="true"><div class="hist-bar" id="histBar"></div></div>
+      <div class="hist-line" aria-hidden="true"><div class="hist-track" id="histTrack"><div class="hist-bar" id="histBar"></div></div></div>
       <div class="hist-list">
       <section class="yr"><h2>2026</h2><ul><li>신한카드 ‘더 에이스 엘리트’ 호텔케이크·호텔뷔페 서비스 출시</li><li>신한카드 ‘클래식 에어’ 호텔라운지 서비스 출시</li><li>주차 쿠폰 ‘금액권’ 및 ‘1일 주차 쿠폰’ 서비스 출시</li><li>현대카드 고메 위크 서비스 운영 대행 개시</li><li>현대카드 프리미엄 발레파킹 서비스 운영 대행</li><li>AMEX 팀홀튼 커피 서비스</li><li>BMW/벤츠 멤버십 서비스 확대</li><li>호텔상품권 및 다이닝바우처 기업 복지몰(현대이지웰, 베네피아, LG CNS) 입점</li><li>하나카드 JADE 카드 연회비 상품 서비스 운영 대행</li><li>프리미아 자체 앱 서비스 오픈</li></ul></section>
       <section class="yr"><h2>2025</h2><ul><li>디지털상품권 시스템 구축 (외부 고객사 직접 발송·인증 지원 플랫폼)</li><li>호텔스파 통합상품권 개발 및 제휴처 확대</li><li>주요 B2E 폐쇄몰 직연동 기반 제휴 계약 체결 및 서비스 운영</li><li>전자금융업 인가 취득을 위한 제도·시스템 기반 구축 및 심사 신청</li><li>전북은행 카드 다이닝 제휴사 확대 및 서비스 고도화</li><li>프리미엄호텔 통합상품권 해외 호텔·리조트 예약 가능 제휴 확대</li><li>AMEX 호텔, 가맹점, 등 인바운드 고객 대상 프로모션 확대</li><li>하나카드 JADE 라인 프리미엄 서비스 신규카드 추가 런칭 (MG Black+, G-DRAGON Centum by JADE)</li><li>하나카드 MG Black+ 호텔 통합 상품권 비자 프로모션 진행</li><li>국민카드 프라임 등급 고객 공항커피 프로모션 진행</li></ul></section>
@@ -246,12 +248,13 @@ document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.r
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
 
 
-// history: the bar starts at 50px and grows to the full line as the page scrolls to the end of the list
-const line=$('histLine'),bar=$('histBar');
+// history
+const track=$('histTrack'),list=document.querySelector('.hist-list'),bar=$('histBar');
 const MIN=50;
-const grow=()=>{const H=line.offsetHeight;if(!H)return;
-  const top=line.getBoundingClientRect().top+scrollY;
-  const end=Math.max(1,top+H-innerHeight);
+// the line stays pinned; its bar runs from 50px to the full line while the list scrolls past
+const grow=()=>{const H=track.offsetHeight;if(!H)return;
+  const top=list.getBoundingClientRect().top+scrollY;
+  const end=Math.max(1,top+list.offsetHeight-innerHeight);
   const p=Math.min(1,Math.max(0,scrollY/end));
   bar.style.transform=`scaleY(${((MIN+(H-MIN)*p)/H).toFixed(5)})`};
 addEventListener('scroll',grow,{passive:true});addEventListener('resize',grow);addEventListener('load',grow);grow();

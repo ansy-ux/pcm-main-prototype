@@ -250,7 +250,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remov
 
 // history
 const track=$('histTrack'),list=document.querySelector('.hist-list'),bar=$('histBar');
-const MIN=50;
+const MIN=0;
 // the line stays pinned; its bar runs from 50px to the full line while the list scrolls past
 const grow=()=>{const H=track.offsetHeight;if(!H)return;
   const top=list.getBoundingClientRect().top+scrollY;

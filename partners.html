@@ -117,12 +117,13 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .tab[aria-selected="true"]{color:var(--ink)}
 .tab[aria-selected="true"]::after{transform:scaleX(1)}
 .tab:hover{color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
 .grid[hidden]{display:none}
 .grid .card{--ch:120px;width:auto;height:140px;padding:10px 20px;border-radius:20px}
 /* logos shrink to fit their card (width and height), never clipped */
 .grid .lg{width:min(var(--w),100%,calc(var(--ch) * var(--r)));height:auto;aspect-ratio:var(--r)}
-@media(max-width:1500px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1300px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 @media(max-width:1100px){
   .gnb{display:none}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}

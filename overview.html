@@ -117,21 +117,47 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 
 
 /* overview page */
-.ov{max-width:1920px;margin-inline:auto;padding:clamp(120px,10.42vw,200px) var(--px);display:flex;flex-direction:column;gap:80px}
-.ov-top{display:flex;flex-direction:column;gap:52px}
-.ov h1{font-size:clamp(32px,2.92vw,56px);font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:break-word}
-.ov-img{height:clamp(140px,13.2vw,250px);overflow:hidden}
+.ov{max-width:1920px;margin-inline:auto;padding:clamp(120px,10.42vw,200px) var(--px);display:flex;flex-direction:column;gap:clamp(120px,10.42vw,200px)}
+.ov p,.ov h1,.ov h2,.ov h3,.ov ul{margin:0}
+.ov h2{font-size:clamp(30px,2.92vw,56px);font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:break-word;min-width:0}
+.ov-t{font-size:clamp(20px,1.46vw,28px);font-weight:600;line-height:1.5;color:var(--ink);overflow-wrap:break-word}
+.ov-d{font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub);overflow-wrap:break-word}
+/* intro */
+.ov-intro{display:flex;flex-direction:column;gap:clamp(48px,4.17vw,80px)}
+.ov-top{display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
+.ov-head{display:flex;flex-direction:column;gap:clamp(40px,4.17vw,80px)}
+.ov h1{font-size:clamp(40px,3.75vw,72px);font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:break-word;min-width:0}
+.ov-txt{display:flex;flex-direction:column;gap:20px}
+.ov-lead{font-size:clamp(24px,2.08vw,40px);font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:break-word}
+.ov-img{height:clamp(160px,15.63vw,300px);overflow:hidden}
 .ov-img img{width:100%;height:100%;object-fit:cover;display:block}
-.ov-txt{display:flex;flex-direction:column;gap:20px;line-height:1.5}
-.ov-txt p{margin:0}
-.ov-lead{font-size:clamp(20px,1.46vw,28px);font-weight:600;color:var(--ink);overflow-wrap:break-word}
-.ov-body{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub);overflow-wrap:break-word}
+.ov-stats{display:flex;gap:clamp(32px,4.17vw,80px)}
+.ov-stats>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
+.ov-stats>i{flex:none;width:1px;background:var(--ink)}
+/* services */
+.ov-svc{display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
+.ov-list{list-style:none;padding:0;display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
+.ov-row{display:grid;grid-template-columns:minmax(0,600fr) minmax(0,1060fr);gap:20px;align-items:start}
+.ov-row img{width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;display:block}
+.ov-row>div{display:flex;flex-direction:column;gap:20px;padding-top:20px;min-width:0}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:#f8f8f8;border-radius:8px;padding:4px 16px;font-size:clamp(15px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub)}
+/* one-stop */
+.ov-one{display:flex;flex-direction:column;gap:clamp(48px,4.17vw,80px)}
+.ov-circ{display:flex;align-items:center;justify-content:center}
+.ov-circ>i{flex:0 0 clamp(40px,8.33vw,160px);height:1px;background:var(--ink)}
+.ov-circ>div{flex:1 1 0;min-width:0;aspect-ratio:1;border:1px solid #000;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 clamp(24px,4.17vw,80px);text-align:center}
 
 @media(max-width:1100px){
   .gnb{display:none}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
-  .ov{gap:48px}.ov-top{gap:32px}
+  .ov-circ>i{display:none}
 }
-@media(max-width:640px){.ov-txt br{display:none}}
+@media(max-width:900px){
+  .ov-stats{flex-direction:column}.ov-stats>i{width:auto;height:1px}
+  .ov-row{grid-template-columns:minmax(0,1fr)}.ov-row>div{padding-top:0}
+  .ov-circ{flex-direction:column}.ov-circ>div{flex:none;width:min(100%,360px)}.ov-circ>div+div{margin-top:-1px}
+}
+@media(max-width:640px){.ov br{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
 /* subpages: the 1920 design stops growing; wider screens get side margins */
 .hd-bar{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
@@ -166,16 +192,72 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 <button class="to-top" id="toTop" aria-label="맨 위로"><i><img src="assets/ic-top.svg" alt=""></i><span>TOP</span></button>
 
 <main id="top">
-  <section class="ov">
+  <div class="ov">
+  <section class="ov-intro">
     <div class="ov-top">
-      <h1 class="tl">프리미엄 마케팅<br>PCM이 기획하고 운영합니다</h1>
-      <div class="ov-img"><img src="assets/overview-lounge.jpg" alt="창가로 햇살이 드는 공항 라운지와 야자수 화분" width="2365" height="352"></div>
+      <div class="ov-head">
+        <h1 class="tl">We're The Best Partner</h1>
+        <div class="ov-txt">
+          <p class="ov-lead">PCM KOREA는 국내 최초 신용카드 전문가로 구성된 <br>프리미엄 카드 마케팅 대행사입니다.</p>
+          <p class="ov-d">동종업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 기반으로 고객사의 니즈를 충족시키기 위한 지속적인 상품 개발과 <br>전문가들의 체계적인 프로세싱을 통한 전산 시스템 개발 및 가맹점 관리를 보장하는 비즈니스 파트너입니다.</p>
+        </div>
+      </div>
+      <div class="ov-img rv"><img src="assets/ov-banner.jpg" alt="창가로 햇살이 드는 공항 라운지와 야자수 화분" width="2556" height="456"></div>
     </div>
-    <div class="ov-txt">
-      <p class="ov-lead">PCM KOREA는 국내 최초 신용카드 전문가로 구성된 <br>프리미엄 카드 마케팅 대행사입니다.</p>
-      <p class="ov-body">동종업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 기반으로 <br>고객사의 니즈를 충족시키기 위한 지속적인 상품 개발과 전문가들의 체계적인 프로세싱을 통한 <br>전산 시스템 개발 및 가맹점 관리를 보장하는 비즈니스 파트너입니다.</p>
+    <div class="ov-stats rv">
+      <div><h3 class="ov-t">동종 업계 최대규모의 <br>프리미엄 카드 파트너십</h3><p class="ov-d">국내 메이저 카드사들과 동종 업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 10년 이상 유지하고 있습니다.</p></div>
+      <i aria-hidden="true"></i>
+      <div><h3 class="ov-t">국내·외 100여개의 <br>특급 호텔 제휴</h3><p class="ov-d">국내·외 프리미엄 호텔 브랜드와 다양한 호텔 서비스 제휴를 기반으로 시즌별 호텔과 카드사 프로모션을 기획합니다.</p></div>
+      <i aria-hidden="true"></i>
+      <div><h3 class="ov-t">다양한 범주의 <br>마케팅 상품 개발 및 운영</h3><p class="ov-d">프리미엄 라이프 스타일에 걸맞은 마케팅 상품 개발 및 운영과 동시에 체계적인 시장 조사와 신규 제휴처를 확보하고 있습니다.</p></div>
     </div>
   </section>
+
+  <section class="ov-svc">
+    <h2 class="tl">PCM이 제공하는<br>프리미엄 마케팅 서비스</h2>
+    <ul class="ov-list">
+      <li class="ov-row rv">
+        <img src="assets/ov-hotel.jpg" alt="야경이 보이는 호텔 객실" width="1200" height="400" loading="lazy">
+        <div><h3 class="ov-t">Hotel</h3><ul class="chips"><li>특급 호텔 발레파킹</li><li>호텔 라운지 무료 음료 서비스</li><li>호텔 스파 및 사우나 바우처</li><li>호텔 클럽라운지 업그레이드</li></ul></div>
+      </li>
+      <li class="ov-row rv">
+        <img src="assets/ov-dining.jpg" alt="호텔 레스토랑의 파인다이닝 테이블" width="1200" height="400" loading="lazy">
+        <div><h3 class="ov-t">Dining</h3><ul class="chips"><li>호텔 뷔페 식사권</li><li>호텔 브런치 및 애프터눈티 이용권</li><li>브랜드 커피 1+1</li><li>BE MY GUEST 서비스</li></ul></div>
+      </li>
+      <li class="ov-row rv">
+        <img src="assets/ov-airport.jpg" alt="활주로가 보이는 공항 라운지" width="1200" height="400" loading="lazy">
+        <div><h3 class="ov-t">Airport</h3><ul class="chips"><li>공항 라운지</li><li>공항 발레파킹</li><li>공항 내 무료 커피 서비스</li><li>코트룸 서비스</li></ul></div>
+      </li>
+      <li class="ov-row rv">
+        <img src="assets/ov-mobility.jpg" alt="호텔 입구에 세워진 세단" width="1200" height="400" loading="lazy">
+        <div><h3 class="ov-t">Mobility</h3><ul class="chips"><li>주차 서비스</li><li>프리미엄 방문 세차 서비스</li><li>렌터카 할인 서비스</li><li>차량 관리 서비스</li></ul></div>
+      </li>
+      <li class="ov-row rv">
+        <img src="assets/ov-culture.jpg" alt="붉은 좌석이 있는 공연장" width="1200" height="400" loading="lazy">
+        <div><h3 class="ov-t">Culture</h3><ul class="chips"><li>공연 바우처 제공</li><li>CGV 시네드쉐프 패키지 이용권</li><li>AI 홈트레이닝 바우처</li><li>온라인 교육 &amp; 자기 개발 할인권</li></ul></div>
+      </li>
+      <li class="ov-row rv">
+        <img src="assets/ov-shopping.jpg" alt="가방과 화장품이 진열된 부티크" width="1200" height="400" loading="lazy">
+        <div><h3 class="ov-t">Shopping</h3><ul class="chips"><li>면세점 바우처</li><li>쇼핑몰 무료 음료 서비스</li><li>화장품 브랜드 바우처</li><li>명품 브랜드 바우처</li><li>프리미엄 아울렛 할인 쿠폰 서비스</li></ul></div>
+      </li>
+      <li class="ov-row rv">
+        <img src="assets/ov-golf.jpg" alt="안개 낀 아침의 골프장" width="1200" height="400" loading="lazy">
+        <div><h3 class="ov-t">Golf</h3><ul class="chips"><li>골프 부킹 서비스</li><li>스크린 골프 멤버십 이용권</li><li>클럽라운지 무료 커피 서비스</li><li>골프공 제공 서비스</li></ul></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="ov-one">
+    <h2 class="tl">상품 관리 및 배송, 플랫폼 구축,<br>CS 까지 원스톱 관리</h2>
+    <div class="ov-circ rv">
+      <i aria-hidden="true"></i>
+      <div><h3 class="ov-t">고객사의 니즈에 맞춘 <br>시스템 개발</h3><p class="ov-d">VAN/PG 전문가들이 고객사 맞춤형 <br>전산 시스템을 구축합니다.</p></div>
+      <div><h3 class="ov-t">개발부터 관리까지 <br>원스톱 운영</h3><p class="ov-d">개발부터 관리까지 원스톱 운영으로 <br>개발 프로세스를 간소화했습니다.</p></div>
+      <div><h3 class="ov-t">통합 솔루션으로 <br>최적의 VIP 서비스 제공</h3><p class="ov-d">프리미엄 마케팅을 위한 <br>최적의 VIP 서비스를 제공합니다.</p></div>
+      <i aria-hidden="true"></i>
+    </div>
+  </section>
+  </div>
 </main>
 
 <footer class="ft">
@@ -254,6 +336,8 @@ document.querySelectorAll('.tl').forEach(el=>{
   io.observe(el);
 });
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
 // top button
 const toTop=$('toTop');
 const topBtn=()=>toTop.classList.toggle('on',scrollY>200);

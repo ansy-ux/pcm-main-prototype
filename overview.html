@@ -136,7 +136,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .ov-stats>i{flex:none;width:1px;background:var(--ink)}
 /* services */
 .ov-svc{position:relative}
-.ov-pin{position:sticky;top:80px;min-height:calc(100vh - 80px);min-height:calc(100svh - 80px);display:flex;flex-direction:column;justify-content:center;gap:clamp(48px,4.17vw,80px);padding-block:40px;box-sizing:border-box}
+.ov-pin{position:sticky;top:80px;display:flex;flex-direction:column;gap:clamp(48px,4.17vw,80px)}
 .ov-svc h2,.ov-one h2{text-align:center}
 .ov-list{list-style:none;padding:0;display:flex;align-items:flex-start;gap:clamp(20px,1.67vw,32px);width:max-content;will-change:transform}
 .ov-row{flex:0 0 clamp(280px,25vw,480px);display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -172,7 +172,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 }
 @media(max-width:640px){.ov br{display:none}}
 /* touch / small screens and reduced motion: native horizontal swipe instead of the scroll-linked pin */
-.ov-svc.static .ov-pin{position:static;min-height:0;padding-block:0}
+.ov-svc.static .ov-pin{position:static}
 .ov-svc.static .ov-list{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--px) * -1);padding-inline:var(--px);scroll-padding-inline:var(--px);scrollbar-width:none;transform:none!important}
 .ov-svc.static .ov-list::-webkit-scrollbar{display:none}
 .ov-svc.static .ov-row{scroll-snap-align:start}
@@ -369,18 +369,21 @@ const circW=()=>circ.querySelectorAll('div').forEach(d=>{const c=d.querySelector
 circW();addEventListener('resize',circW);
 // services: vertical scroll drives the card track sideways while the block is pinned
 const svc=$('svc'),track=$('svcTrack'),pin=svc.querySelector('.ov-pin');
-let dist=0,ticking=false;
+let dist=0,pinTop=80,ticking=false;
 const useStatic=()=>reduce||matchMedia('(max-width: 900px)').matches;
 function layoutSvc(){
-  if(useStatic()){svc.classList.add('static');svc.style.height='';track.style.transform='';return}
+  if(useStatic()){svc.classList.add('static');svc.style.height='';pin.style.top='';track.style.transform='';return}
   svc.classList.remove('static');
   dist=Math.max(0,track.scrollWidth-svc.clientWidth);
+  // pin the block vertically centred under the 80px header (never above it)
+  pinTop=Math.max(80,Math.round(80+(innerHeight-80-pin.offsetHeight)/2));
+  pin.style.top=pinTop+'px';
   svc.style.height=(pin.offsetHeight+dist)+'px';
   moveSvc();
 }
 function moveSvc(){
   ticking=false;if(svc.classList.contains('static'))return;
-  const top=svc.getBoundingClientRect().top-80;
+  const top=svc.getBoundingClientRect().top-pinTop;
   const p=Math.min(1,Math.max(0,-top/(svc.offsetHeight-pin.offsetHeight||1)));
   track.style.transform=`translate3d(${(-p*dist).toFixed(1)}px,0,0)`;
 }

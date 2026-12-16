@@ -264,7 +264,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remov
 
 
 // parallax (ref. hanwharobotics intro-con03), two layers scrubbed by scroll:
-// 1) each column drifts up at its own speed, the right one much faster, so the columns slide past each other;
+// 1) each column drifts up at its own speed, the left one much faster, so the columns slide past each other;
 //    at the top of the page both sit exactly where the design puts them
 // 2) inside each card the photo slides against the frame (up to 12% of the frame height either way)
 const cards=[...document.querySelectorAll('.cat-card')];
@@ -275,7 +275,7 @@ const para=()=>{ticking=false;
   const vh=innerHeight;
   cards.forEach((c,i)=>{
     if(still.matches){c.style.transform=pics[i].style.transform='';return}
-    c.style.transform=`translate3d(0,${(-scrollY*(i%2?.32:.1)).toFixed(1)}px,0)`;
+    c.style.transform=`translate3d(0,${(-scrollY*(i%2?.1:.32)).toFixed(1)}px,0)`;
     const f=c.firstElementChild.getBoundingClientRect();
     if(f.bottom<0||f.top>vh)return;
     const p=Math.max(-1,Math.min(1,((f.top+f.height/2)-vh/2)/(vh/2+f.height/2))); // -1 leaving at the top, 1 entering at the bottom

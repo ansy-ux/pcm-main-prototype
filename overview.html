@@ -375,9 +375,9 @@ function layoutSvc(){
   if(useStatic()){svc.classList.add('static');svc.style.height='';pin.style.top='';track.style.transform='';return}
   svc.classList.remove('static');
   dist=Math.max(0,track.scrollWidth-svc.clientWidth);
-  // pin so the section gap (200px at 1920) stays visible under the cards; never under the 80px header
-  const gapB=parseFloat(getComputedStyle(svc.parentNode).rowGap)||200;
-  pinTop=Math.round(Math.max(80,innerHeight-gapB-pin.offsetHeight));
+  // pin the block in the vertical middle of the screen area below the sticky header; never under the header
+  const hdH=$('hd').offsetHeight||80;
+  pinTop=Math.round(Math.max(hdH,hdH+(innerHeight-hdH-pin.offsetHeight)/2));
   pin.style.top=pinTop+'px';
   svc.style.height=(pin.offsetHeight+dist)+'px';
   moveSvc();

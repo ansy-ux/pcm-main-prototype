@@ -116,7 +116,8 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .loc-info a:hover{color:var(--pri)}
 .loc-info a:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 .loc-map{height:clamp(320px,32vw,600px);border:1px solid var(--line);overflow:hidden}
-.loc-map iframe{width:100%;height:100%;border:0;display:block}
+.loc-map .root_daum_roughmap{width:100%!important;height:100%}
+.loc-map .root_daum_roughmap .wrap{width:100%!important;height:100%!important}
 
 @media(max-width:1100px){
   .gnb{display:none}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
@@ -168,7 +169,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
         </dl>
       </div>
     </div>
-    <div class="loc-map"><iframe src="https://maps.google.com/maps?q=%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%A0%95%EB%8F%99%EA%B8%B8%2014&hl=ko&z=17&output=embed" title="서울시 중구 정동길 14 오송빌딩 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="loc-map" role="region" aria-label="서울시 중구 정동길 14 오송빌딩 지도"><div id="daumRoughmapContainer1797381748837" class="root_daum_roughmap root_daum_roughmap_landing"></div></div>
   </section>
 </main>
 
@@ -255,6 +256,20 @@ addEventListener('scroll',topBtn,{passive:true});topBtn();
 toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
 }
+</script>
+<script charset="UTF-8" class="daum_roughmap_loader_script" src="https://t1.kakaocdn.net/kakaomapweb/roughmap/loader/prod/roughmapLoader.js"></script>
+<script>
+(function(){
+  var box=document.querySelector('.loc-map'),el=document.getElementById('daumRoughmapContainer1797381748837'),lastW=0,t;
+  function draw(){
+    if(!window.daum||!daum.roughmap)return;
+    var w=Math.round(box.clientWidth),h=Math.round(box.clientHeight);
+    if(!w||w===lastW)return;lastW=w;el.innerHTML='';
+    new daum.roughmap.Lander({timestamp:'1797381748837',key:'6scmfggs5n4',mapWidth:String(w),mapHeight:String(h)}).render();
+  }
+  draw();
+  window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,250)});
+})();
 </script>
 </body>
 </html>

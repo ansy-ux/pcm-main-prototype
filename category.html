@@ -121,12 +121,15 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .cat-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6.25vw,120px)}
 .cat-aside{position:sticky;top:180px;align-self:start} /* 80px header + 100px gap */
 .cat h1{margin:0;font-size:clamp(32px,2.92vw,56px);font-weight:700;line-height:1.4;color:var(--ink)}
-/* two staggered columns: every second card sits 320px lower (relative top keeps the grid rows untouched) */
+/* two staggered columns: right-hand cards sit lower by their Figma offset (--o, px at 1920 wide);
+   relative top keeps the grid rows untouched */
 .cat-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4.17vw,80px);row-gap:clamp(64px,6.25vw,120px);margin:0;padding:0;list-style:none}
-.cat-list>li:nth-child(even){position:relative;top:clamp(80px,16.67vw,320px)}
+.cat-list>li:nth-child(even){position:relative;top:min(calc(var(--o) * 1px),calc(var(--o) * 100vw / 1920))}
+/* parallax: JS moves each card a little faster than the page; the fade-up stays on the li */
+.cat-card{will-change:transform}
 .cat-card{display:flex;flex-direction:column;gap:20px}
 .cat-card img{display:block;width:100%;height:auto;aspect-ratio:7/9;object-fit:cover;background:#f3f3f3}
-.cat-card h2{margin:0;font-size:clamp(28px,2.08vw,40px);font-weight:600;line-height:1.5;color:var(--ink)}
+.cat-card h2{margin:0;font-size:clamp(28px,2.08vw,40px);font-weight:700;line-height:1.5;color:var(--ink)}
 .cat-card ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .cat-card li{display:flex;gap:12px;font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub);overflow-wrap:break-word}
 .cat-card li::before{content:"";flex:none;width:3px;height:3px;margin-top:calc(.75em - 1.5px);background:#ddd}
@@ -179,11 +182,11 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
       <div class="cat-aside"><h1 class="tl">제휴처 카테고리</h1></div>
       <ul class="cat-list">
         <li class="rv"><article class="cat-card"><img src="assets/cat-hotel.jpg" alt="야경이 보이는 호텔 객실" width="700" height="900"><div><h2>Hotel</h2><ul><li>특급 호텔 발레파킹</li><li>호텔 라운지 무료 음료 서비스</li><li>호텔 스파 및 사우나 바우처</li><li>호텔 클럽라운지 업그레이드</li></ul></div></article></li>
-        <li class="rv"><article class="cat-card"><img src="assets/cat-dining.jpg" alt="호텔 레스토랑의 파인다이닝 테이블" width="700" height="800"><div><h2>Dining</h2><ul><li>호텔 뷔페 식사권</li><li>브랜드 커피 1+1</li><li>BE MY GUEST 서비스</li><li>호텔 브런치 및 애프터눈티 이용권</li></ul></div></article></li>
+        <li class="rv" style="--o:320"><article class="cat-card"><img src="assets/cat-dining.jpg" alt="호텔 레스토랑의 파인다이닝 테이블" width="700" height="900"><div><h2>Dining</h2><ul><li>호텔 뷔페 식사권</li><li>브랜드 커피 1+1</li><li>BE MY GUEST 서비스</li><li>호텔 브런치 및 애프터눈티 이용권</li></ul></div></article></li>
         <li class="rv"><article class="cat-card"><img src="assets/cat-airport.jpg" alt="활주로가 보이는 공항 라운지" width="700" height="900" loading="lazy"><div><h2>Airport</h2><ul><li>공항 라운지</li><li>공항 발레파킹</li><li>코트룸 서비스</li><li>공항 내 무료 커피 서비스</li></ul></div></article></li>
-        <li class="rv"><article class="cat-card"><img src="assets/cat-mobility.jpg" alt="호텔 입구에 세워진 세단" width="700" height="900" loading="lazy"><div><h2>Mobility</h2><ul><li>주차 서비스</li><li>프리미엄 방문 세차 서비스</li><li>렌터카 할인 서비스</li><li>차량 관리 서비스</li></ul></div></article></li>
+        <li class="rv" style="--o:422"><article class="cat-card"><img src="assets/cat-mobility.jpg" alt="호텔 입구에 세워진 세단" width="700" height="900" loading="lazy"><div><h2>Mobility</h2><ul><li>주차 서비스</li><li>프리미엄 방문 세차 서비스</li><li>렌터카 할인 서비스</li><li>차량 관리 서비스</li></ul></div></article></li>
         <li class="rv"><article class="cat-card"><img src="assets/cat-culture.jpg" alt="붉은 좌석이 있는 공연장" width="700" height="900" loading="lazy"><div><h2>Culture</h2><ul><li>공연 바우처 제공</li><li>CGV 시네드쉐프 패키지 이용권</li><li>AI 홈트레이닝 바우처</li><li>온라인 교육 &amp; 자기 개발 할인권</li></ul></div></article></li>
-        <li class="rv"><article class="cat-card"><img src="assets/cat-shopping.jpg" alt="가방과 화장품이 진열된 부티크" width="700" height="900" loading="lazy"><div><h2>Shopping</h2><ul><li>면세점 바우처</li><li>쇼핑몰 무료 음료 서비스</li><li>화장품 브랜드 바우처</li><li>명품 브랜드 바우처</li><li>프리미엄 아울렛 할인 쿠폰 서비스</li></ul></div></article></li>
+        <li class="rv" style="--o:542"><article class="cat-card"><img src="assets/cat-shopping.jpg" alt="가방과 화장품이 진열된 부티크" width="700" height="900" loading="lazy"><div><h2>Shopping</h2><ul><li>면세점 바우처</li><li>쇼핑몰 무료 음료 서비스</li><li>화장품 브랜드 바우처</li><li>명품 브랜드 바우처</li><li>프리미엄 아울렛 할인 쿠폰 서비스</li></ul></div></article></li>
         <li class="rv"><article class="cat-card"><img src="assets/cat-golf.jpg" alt="안개 낀 아침의 골프장" width="700" height="900" loading="lazy"><div><h2>Golf</h2><ul><li>골프 부킹 서비스</li><li>스크린 골프 멤버십 이용권</li><li>클럽라운지 무료 커피 서비스</li><li>골프공 제공 서비스</li></ul></div></article></li>
       </ul>
     </div>
@@ -258,6 +261,19 @@ $('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttr
 document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
 
+
+// parallax (ref. hanwharobotics intro-con03): each column drifts up at its own speed, scrubbed by scroll.
+// the right column runs faster, so the two columns slide past each other; at the top of the page
+// both sit exactly where the design puts them
+const cards=[...document.querySelectorAll('.cat-card')];
+const still=matchMedia('(prefers-reduced-motion: reduce), (max-width:1100px)');
+let ticking=false;
+const para=()=>{ticking=false;
+  cards.forEach((c,i)=>{
+    c.style.transform=still.matches?'':`translate3d(0,${(-scrollY*(i%2?.18:.06)).toFixed(1)}px,0)`;
+  })};
+const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(para)}};
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);still.addEventListener('change',req);para();
 
 // cards fade up as they enter
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.15});

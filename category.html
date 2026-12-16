@@ -121,6 +121,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .cat-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6.25vw,120px)}
 .cat-aside{position:sticky;top:180px;align-self:start} /* 80px header + 100px gap */
 .cat h1{margin:0;font-size:clamp(32px,2.92vw,56px);font-weight:700;line-height:1.4;color:var(--ink)}
+.cat-sub{margin:20px 0 0;font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub)}
 /* two staggered columns: right-hand cards sit lower by their Figma offset (--o, px at 1920 wide);
    relative top keeps the grid rows untouched */
 .cat-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4.17vw,80px);row-gap:clamp(64px,6.25vw,120px);margin:0;padding:0;list-style:none}
@@ -180,7 +181,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 <main id="top">
   <section class="cat">
     <div class="cat-in">
-      <div class="cat-aside"><h1 class="tl">제휴처 카테고리</h1></div>
+      <div class="cat-aside"><h1 class="tl">제휴처 카테고리</h1><p class="cat-sub">엄선한 제휴처와 함께<br>차별화된 고객 혜택을 설계합니다.</p></div>
       <ul class="cat-list">
         <li><article class="cat-card"><div class="cat-pic"><img src="assets/cat-hotel.jpg" alt="야경이 보이는 호텔 객실" width="700" height="900"></div><div><h2>Hotel</h2><ul><li>특급 호텔 발레파킹</li><li>호텔 라운지 무료 음료 서비스</li><li>호텔 스파 및 사우나 바우처</li><li>호텔 클럽라운지 업그레이드</li></ul></div></article></li>
         <li style="--o:320"><article class="cat-card"><div class="cat-pic"><img src="assets/cat-dining.jpg" alt="호텔 레스토랑의 파인다이닝 테이블" width="700" height="900"></div><div><h2>Dining</h2><ul><li>호텔 뷔페 식사권</li><li>브랜드 커피 1+1</li><li>BE MY GUEST 서비스</li><li>호텔 브런치 및 애프터눈티 이용권</li></ul></div></article></li>

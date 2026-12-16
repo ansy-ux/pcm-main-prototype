@@ -135,8 +135,9 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .ov-stats>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
 .ov-stats>i{flex:none;width:1px;background:var(--ink)}
 /* services */
-.ov-svc{position:relative}
-.ov-pin{position:sticky;top:80px;display:flex;flex-direction:column;gap:clamp(48px,4.17vw,80px)}
+.ov-svc{position:relative;margin-top:calc(clamp(48px,4.17vw,80px) - clamp(120px,10.42vw,200px))}
+.ov-pin{position:sticky;top:80px;display:flex;flex-direction:column;gap:clamp(120px,10.42vw,200px)}
+.ov-svc-in{display:flex;flex-direction:column;gap:clamp(48px,4.17vw,80px)}
 .ov-svc h2,.ov-one h2{text-align:center}
 .ov-list{list-style:none;padding:0;display:flex;align-items:flex-start;gap:clamp(20px,1.67vw,32px);width:max-content;will-change:transform}
 .ov-row{flex:0 0 clamp(280px,25vw,480px);display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -222,17 +223,18 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
       </div>
       <div class="ov-img rv"><img src="assets/ov-banner.jpg" alt="창가로 햇살이 드는 공항 라운지와 야자수 화분" width="2556" height="456"></div>
     </div>
-    <div class="ov-stats rv">
+  </section>
+
+  <div class="ov-svc" id="svc">
+    <div class="ov-pin">
+    <div class="ov-stats">
       <div><h3 class="ov-t">동종 업계 최대규모의 <br>프리미엄 카드 파트너십</h3><p class="ov-d">국내 메이저 카드사들과 동종 업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 10년 이상 유지하고 있습니다.</p></div>
       <i aria-hidden="true"></i>
       <div><h3 class="ov-t">국내·외 100여개의 <br>특급 호텔 제휴</h3><p class="ov-d">국내·외 프리미엄 호텔 브랜드와 다양한 호텔 서비스 제휴를 기반으로 시즌별 호텔과 카드사 프로모션을 기획합니다.</p></div>
       <i aria-hidden="true"></i>
       <div><h3 class="ov-t">다양한 범주의 <br>마케팅 상품 개발 및 운영</h3><p class="ov-d">프리미엄 라이프 스타일에 걸맞은 마케팅 상품 개발 및 운영과 동시에 체계적인 시장 조사와 신규 제휴처를 확보하고 있습니다.</p></div>
     </div>
-  </section>
-
-  <section class="ov-svc" id="svc">
-    <div class="ov-pin">
+    <section class="ov-svc-in">
     <h2 class="tl">PCM이 제공하는<br>프리미엄 마케팅 서비스</h2>
     <ul class="ov-list" id="svcTrack">
       <li class="ov-row">
@@ -264,8 +266,9 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
         <div><h3 class="ov-t">Golf</h3><ul class="chips"><li>골프 부킹 서비스</li><li>스크린 골프 멤버십 이용권</li><li>클럽라운지 무료 커피 서비스</li><li>골프공 제공 서비스</li></ul></div>
       </li>
     </ul>
+    </section>
     </div>
-  </section>
+  </div>
 
   <section class="ov-one">
     <h2 class="tl">상품 관리 및 배송, 플랫폼 구축,<br>CS 까지 원스톱 관리</h2>
@@ -375,8 +378,10 @@ function layoutSvc(){
   if(useStatic()){svc.classList.add('static');svc.style.height='';pin.style.top='';track.style.transform='';return}
   svc.classList.remove('static');
   dist=Math.max(0,track.scrollWidth-svc.clientWidth);
-  // pin the block vertically centred under the 80px header (never above it)
-  pinTop=Math.max(80,Math.round(80+(innerHeight-80-pin.offsetHeight)/2));
+  // the pinned group is [3 key points + 200px gap + services], so the gap above the cards stays visible.
+  // centre it under the 80px header when it fits; otherwise anchor its bottom 40px above the screen edge
+  const free=innerHeight-80-pin.offsetHeight;
+  pinTop=Math.round(free>=0?80+free/2:innerHeight-pin.offsetHeight-40);
   pin.style.top=pinTop+'px';
   svc.style.height=(pin.offsetHeight+dist)+'px';
   moveSvc();

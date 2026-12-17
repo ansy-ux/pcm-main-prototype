@@ -268,22 +268,42 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remov
 // 1) each column drifts up at its own speed, the left one much faster, so the columns slide past each other;
 //    at the top of the page both sit exactly where the design puts them
 // 2) inside each card the photo slides against the frame (up to 12% of the frame height either way)
+//    and zooms out from 1.25 to 1 as the card comes in, like the main page business photos
 const cards=[...document.querySelectorAll('.cat-card')];
 const pics=cards.map(c=>c.querySelector('.cat-pic img'));
+const list=document.querySelector('.cat-list');
 const still=matchMedia('(prefers-reduced-motion: reduce), (max-width:1100px)');
+const speed=i=>i%2?.1:.32;
 let ticking=false;
 const para=()=>{ticking=false;
   const vh=innerHeight;
   cards.forEach((c,i)=>{
     if(still.matches){c.style.transform=pics[i].style.transform='';return}
-    c.style.transform=`translate3d(0,${(-scrollY*(i%2?.1:.32)).toFixed(1)}px,0)`;
+    c.style.transform=`translate3d(0,${(-scrollY*speed(i)).toFixed(1)}px,0)`;
     const f=c.firstElementChild.getBoundingClientRect();
     if(f.bottom<0||f.top>vh)return;
     const p=Math.max(-1,Math.min(1,((f.top+f.height/2)-vh/2)/(vh/2+f.height/2))); // -1 leaving at the top, 1 entering at the bottom
-    pics[i].style.transform=`translate3d(0,${(p*f.height*.12).toFixed(1)}px,0)`;
+    const z=Math.min(1,Math.max(0,(vh-f.top)/(vh*.7))); // 0 when the frame top meets the bottom edge, 1 once it is 70% up
+    pics[i].style.transform=`translate3d(0,${(p*f.height*.12).toFixed(1)}px,0) scale(${(1.25-.25*z).toFixed(4)})`;
   })};
+// the columns finish higher than their layout boxes, which left a tall empty band above the footer;
+// pull the list up by that amount so the last cards end one section padding above the footer
+const trim=()=>{
+  list.style.marginBottom='';
+  if(still.matches)return;
+  let m=0;
+  for(let k=0;k<6;k++){
+    para(); // card transforms must match the current scroll before measuring
+    const S=Math.max(0,document.documentElement.scrollHeight-innerHeight);
+    const layoutEnd=Math.max(...cards.map((c,i)=>c.getBoundingClientRect().bottom+scrollY*speed(i)));
+    const shown=Math.max(...cards.map((c,i)=>c.getBoundingClientRect().bottom+scrollY*speed(i)-S*speed(i)));
+    const next=Math.max(0,layoutEnd-shown);
+    if(Math.abs(next-m)<1)break;
+    m=next;list.style.marginBottom=`${-m}px`;
+  }
+  para()};
 const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(para)}};
-addEventListener('scroll',req,{passive:true});addEventListener('resize',req);still.addEventListener('change',req);para();
+addEventListener('scroll',req,{passive:true});addEventListener('resize',trim);addEventListener('load',trim);still.addEventListener('change',trim);trim();
 
 // title line mask reveal (same as the main page)
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});

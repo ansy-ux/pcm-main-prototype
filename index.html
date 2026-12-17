@@ -343,7 +343,7 @@ belt($('beltC'),CLIENTS);belt($('beltP'),PARTNERS);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count=el=>{
   const t=el.dataset.to;if(!/^\d+$/.test(t)||/^0+$/.test(t)||reduce)return;
-  const n=+t,st=performance.now(),d=1400;
+  const n=+t,st=performance.now(),d=700;
   const step=now=>{const p=Math.min(1,(now-st)/d);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};
   el.textContent='0';requestAnimationFrame(step);
 };

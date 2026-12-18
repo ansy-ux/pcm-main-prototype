@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>쿠폰 및 바우처 | PCM KOREA</title>
+<meta name="description" content="동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로 비즈니스의 가치를 극대화합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PCM KOREA">
+<meta property="og:title" content="쿠폰 및 바우처 | PCM KOREA">
+<meta property="og:description" content="동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로 비즈니스의 가치를 극대화합니다.">
+<meta property="og:url" content="https://ansy-ux.github.io/pcm-main-prototype/coupon.html">
+<meta property="og:image" content="https://ansy-ux.github.io/pcm-main-prototype/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PCM KOREA">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--pri:#00aff1;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#111}
+@property --sub{syntax:"<color>";inherits:true;initial-value:#444}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg,#fff);transition:background-color .7s ease;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,ul{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff}
+.hd.open{background:#fff}
+main{color:var(--ink);transition:--ink .7s ease,--sub .7s ease}
+html.dark{--bg:#000}
+html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
+.hd-bar{height:80px;display:flex;align-items:center;justify-content:space-between;padding:10px var(--px)}
+.logo{width:183px;flex:none;display:flex}
+.logo img{width:183px;height:18px;display:block}
+.gnb{display:flex;gap:20px}
+.gnb>li{width:140px;display:flex;justify-content:center}
+.d1{position:relative;font-size:18px;font-weight:600;padding:4px 0;transition:color .2s;display:block}
+.d1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--pri);transform:scaleX(0);transform-origin:center;transition:transform .3s ease}
+.gnb>li.on .d1,.d1:hover{color:var(--pri)}
+.gnb>li.on .d1::after,.d1:hover::after{transform:scaleX(1)}
+.util{width:183px;display:flex;justify-content:flex-end}
+.util button{width:44px;height:44px;display:grid;place-items:center;margin-right:-7px}
+.mega{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;background:#fff;border-bottom:0 solid var(--line)}
+.mega>div{overflow:hidden}
+.mega-in{display:flex;justify-content:center;gap:20px;padding:20px var(--px) 40px}
+.mega ul{width:140px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.mega a{font-size:16px;font-weight:500;transition:color .2s}
+.mega a:hover{color:var(--pri)}
+.hd.open .mega{border-bottom-width:1px}
+.hd.open .mega{grid-template-rows:1fr}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.dim.on{opacity:1}
+
+/* sitemap */
+.sm{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sm.on{opacity:1;visibility:visible}
+.sm-grid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;padding:clamp(80px,10.42vw,200px) clamp(20px,18.75vw,360px);align-content:start;text-align:center}
+.sm h3{font-size:clamp(24px,2.084vw,40px);font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:clamp(32px,3.125vw,60px)}
+.sm ul{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,1.77vw,34px)}
+.sm li a{display:inline-block;font-size:clamp(16px,1.05vw,20px);font-weight:500;line-height:1.5;color:var(--sub);transition:color .2s}
+.sm li a:hover{color:var(--pri)}
+
+/* family site */
+
+/* top button: hidden at the very top, fades in after scrolling */
+.fam{position:fixed;right:30px;top:calc(50% - 74.5px);z-index:30;display:flex;align-items:stretch;border-radius:27px;overflow:hidden;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background-color .3s,box-shadow .3s}
+.fam.on{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.fam-list{position:relative;width:0;overflow:hidden;transition:width .4s var(--ease-out)}
+.fam.on .fam-list{width:184px}
+.fam-in{position:absolute;top:0;right:0;bottom:0;width:184px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px 20px;white-space:nowrap;font-size:14px;font-weight:500;line-height:1.5;color:var(--sub)}
+.fam-in a{transition:color .2s}.fam-in a:hover{color:var(--pri)}
+.fam-btn{flex:none;width:53px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:149px;padding:28px 16px;transition:background-color .3s,min-height .4s var(--ease-out)}
+.fam.on .fam-btn{background:#f8f8f8;min-height:156px}
+.fam-btn span{writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.fam-btn i{width:15px;height:15px;display:grid;place-items:center}
+.fam-btn img{width:10px;height:10px;display:block;grid-area:1/1;transition:opacity .2s,transform .3s}
+.fam-btn .mi{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .pl{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .mi{opacity:1;transform:none}
+.to-top{position:fixed;right:30px;bottom:40px;z-index:30;width:53px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 28px;border-radius:27px;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s,box-shadow .3s}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top i{width:15px;height:15px;display:grid;place-items:center}
+.to-top img{width:10px;height:10px;display:block;transition:transform .2s}
+.to-top span{height:28px;text-align:center;writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.to-top:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+
+/* footer */
+.ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--px);display:flex;flex-direction:column;gap:30px;line-height:1.5}
+.ft-logo{width:204px;height:20px;display:block}
+.ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--sub)}
+.ft-info{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ter)}
+.ft-info div,.ft-links{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:4px}
+.ft-links{font-size:13px;color:var(--ter)}
+.ft-links a:nth-child(2){color:var(--sub);font-weight:600}
+.ft-links a:hover{text-decoration:underline}
+.copy{margin-top:4px;font-size:12px;color:var(--qua)}
+
+/* reveal */
+/* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.tl .ln{display:block;overflow:hidden}
+.tl .ln>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease-out)}
+.tl.in .ln>span{transform:none}
+
+
+/* coupon & voucher page */
+.cp{max-width:1920px;margin-inline:auto}
+.cp h1{font-size:clamp(26px,2.92vw,56px);font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:break-word;min-width:0}
+.cp-intro{padding:clamp(80px,6.25vw,120px) var(--px) clamp(40px,2.71vw,52px);display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
+.cp-txt{display:flex;flex-direction:column;gap:20px}
+.cp-kw{display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(12px,1.04vw,20px);font-size:clamp(18px,2.08vw,40px);font-weight:700;line-height:1.5;color:var(--ink)}
+.cp-kw i{width:6px;height:6px;background:var(--ink);flex:none}
+.cp-d{font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub);overflow-wrap:break-word}
+.cp-list{display:flex;flex-direction:column;gap:clamp(40px,6.25vw,120px);padding:0 var(--px)}
+.cp-card{position:relative;overflow:hidden;min-height:clamp(420px,41.67vw,800px);display:flex;align-items:center;padding:clamp(40px,4vw,80px) clamp(24px,6.25vw,120px);color:#fff}
+.cp-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cp-card::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,var(--dk,.6)),rgba(0,0,0,0))}
+.cp-card>div{position:relative;display:flex;flex-direction:column;gap:20px;min-width:0}
+.cp-card h2{font-size:clamp(30px,2.92vw,56px);font-weight:700;line-height:1.4;color:#fff;overflow-wrap:break-word;min-width:0}
+.cp-card p{font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub-w)}
+.more{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:500;line-height:1.5;align-self:flex-start;color:#fff;transition:gap .25s var(--ease-out)}
+.more span{display:flex;padding:6px;border-radius:14px;background:#fff;transition:background-color .2s}
+.more img{width:16px;height:16px;display:block}
+.more.rv{transition:opacity .9s var(--ease-out),transform .9s var(--ease-out),gap .25s var(--ease-out)}
+.more:hover{gap:12px}
+.more:hover span{background:var(--pri)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media(max-width:1100px){
+  .gnb{display:none}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
+}
+@media(max-width:640px){.cp br{display:none}.cp-card{align-items:flex-end}.cp-card::before{background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,.1))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
+/* subpages: the 1920 design stops growing; wider screens get side margins */
+.hd-bar{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
+.ft{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="hd-bar">
+    <a class="logo" href="index.html" aria-label="PCM KOREA 홈"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <ul class="gnb" id="gnb"></ul>
+    <div class="util"><button id="smOpen" aria-label="사이트맵 열기"><img src="assets/ic-sitemap.svg" width="30" height="30" alt=""></button></div>
+  </div>
+  <div class="mega"><div><div class="mega-in" id="mega"></div></div></div>
+</header>
+<div class="dim" id="dim"></div>
+
+<div class="sm" id="sm" aria-hidden="true">
+  <div class="hd-bar">
+    <a class="logo" href="index.html"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <div class="util"><button id="smClose" aria-label="사이트맵 닫기"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  </div>
+  <div class="sm-grid" id="smGrid"></div>
+</div>
+
+<div class="fam" id="fam">
+  <div class="fam-list"><div class="fam-in" id="famList"></div></div>
+  <button class="fam-btn" id="famBtn" aria-expanded="false" aria-label="패밀리 사이트"><span>Family Site</span><i><img class="pl" src="assets/ic-plus.svg" alt=""><img class="mi" src="assets/ic-minus.svg" alt=""></i></button>
+</div>
+
+<button class="to-top" id="toTop" aria-label="맨 위로"><i><img src="assets/ic-top.svg" alt=""></i><span>TOP</span></button>
+
+<main id="top">
+  <div class="cp">
+  <section class="cp-intro">
+    <h1 class="tl">고객의 라이프스타일에 맞춘 <br>쿠폰과 바우처</h1>
+    <div class="cp-txt">
+      <p class="cp-kw rv"><span>VIP 바우처</span><i aria-hidden="true"></i><span>B2B 쿠폰</span><i aria-hidden="true"></i><span>MMS 발송</span></p>
+      <p class="cp-d rv">기업의 특성과 최신 트렌드를 반영해 고객의 라이프스타일에 맞는 상품을 구성합니다. <br>VIP 고객을 위한 바우처, B2B 전용 혜택 쿠폰(임직원몰, 온라인몰 등)을 기획·제작하고, <br>MMS 발송부터 고객 응대까지 운영하여 만족도 높은 서비스를 제공합니다.</p>
+    </div>
+  </section>
+
+  <div class="cp-list">
+    <section class="cp-card" style="--dk:.5">
+      <img src="assets/cp-hotel.jpg" alt="" width="1680" height="800">
+      <div>
+        <h2 class="tl">프리미엄 호텔 통합 상품권</h2>
+        <p class="rv">국내·외 프리미엄 호텔의 숙박, 레스토랑, 부대시설 등 <br>다양한 서비스를 이용할 수 있는 통합 상품권입니다.</p>
+        <a class="more rv" href="https://hoteldining.co.kr/" target="_blank" rel="noopener">자세히 보기<span class="sr">(새 창)</span><span><img src="assets/ic-arrow-ru.svg" alt=""></span></a>
+      </div>
+    </section>
+    <section class="cp-card">
+      <img src="assets/cp-dining.jpg" alt="" width="1680" height="800" loading="lazy">
+      <div>
+        <h2 class="tl">다이닝 바우처</h2>
+        <p class="rv">국내 프리미엄 호텔 뷔페와 라운지, <br>프리미엄 레스토랑에서 사용하는 통합 이용권입니다.</p>
+        <a class="more rv" href="https://hoteldining.co.kr/dining" target="_blank" rel="noopener">자세히 보기<span class="sr">(새 창)</span><span><img src="assets/ic-arrow-ru.svg" alt=""></span></a>
+      </div>
+    </section>
+    <section class="cp-card">
+      <img src="assets/cp-spa.jpg" alt="" width="1680" height="800" loading="lazy">
+      <div>
+        <h2 class="tl">프리미엄 호텔 스파 바우처</h2>
+        <p class="rv">국내 프리미엄 호텔의 스파 서비스를 <br>이용할 수 있는 상품권입니다.</p>
+        <a class="more rv" href="https://hoteldining.co.kr/spa" target="_blank" rel="noopener">자세히 보기<span class="sr">(새 창)</span><span><img src="assets/ic-arrow-ru.svg" alt=""></span></a>
+      </div>
+    </section>
+  </div>
+  </div>
+</main>
+
+<footer class="ft">
+  <div>
+    <img class="ft-logo" src="assets/logo-pcmkorea.svg" alt="PCM KOREA">
+    <p class="ft-co">한국프리미엄카드마케팅(주)</p>
+    <div class="ft-info">
+      <div><span>주소 : 서울시 중구 정동길 14 오송빌딩 3층</span><span>대표자 : 박상만</span><span>사업자등록번호 : 106-86-70069</span></div>
+      <div><span>대표번호 : 070-8832-6303</span><span>FAX : 02-3789-6307</span><span>EMAIL : 25manhun@cardmarketingkorea.com</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="ft-links"><a href="#">이용약관</a><a href="#">개인정보처리방침</a><a href="#">이메일주소 무단수집 거부</a></div>
+    <p class="copy">Copyright ⓒ PCM All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+{
+const MENU=[
+  ['회사 소개',['사업 개요','연혁','주요 고객사','제휴 협력사','오시는 길']],
+  ['마케팅',['운영 사례','제휴처 카테고리']],
+  ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
+  ['컨시어지',['VVIP 컨시어지']]
+];
+const LINKS={'사업 개요':'overview.html','연혁':'history.html','주요 고객사':'partners.html#clients','제휴 협력사':'partners.html#partners','오시는 길':'location.html','제휴처 카테고리':'category.html','운영 사례':'cases.html','쿠폰 및 바우처':'coupon.html'};
+const href=s=>LINKS[s]||'#';
+const FAMILY=[
+  ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
+  ['다이닝 바우처','https://hoteldining.co.kr/dining'],
+  ['스파 상품권','https://hoteldining.co.kr/spa'],
+  ['프리미아 주차상품권','https://parkingvoucher.primia.co.kr/']
+];
+const STATS=[['000','개 +','파트너사'],['000','개 +','제휴처'],['000','만원 +','거래 금액'],['17','년','업계 운영 경력']];
+const BIZ=[
+  ['PREMIUM MARKETING','차별화된 프리미엄 마케팅 및<br>서비스 운영 대행','특급 호텔, 고급 레스토랑, 일반 가맹점 등 프리미엄 제휴 상품을<br>기획 및 개발하여 차별화된 마케팅 서비스를 제공합니다.','호텔 다이닝 테이블과 노을 지는 도시 전망'],
+  ['IT SOLUTION','시스템 개발부터<br>가맹점 관리까지 체계적 운영','클라이언트가 원하는 결제 인증 시스템 및 바우처 개발과<br>체계적인 운영으로 신속한 유지관리 서비스를 제공합니다.','결제 인증 시스템을 함께 개발하는 두 사람의 책상'],
+  ['VVIP CONCIERGE','VVIP 고객만을 위한<br>컨시어지 팀 운영','VVIP 고객을 위한 위한 서비스 예약과<br>신속한 문의 접수 및 응대 등 다양한 업무를 지원합니다.','VIP 라운지 테이블 위의 예약 카드']
+];
+const $=id=>document.getElementById(id);
+const hd=$('hd'),dim=$('dim');
+
+// GNB + mega menu
+$('gnb').innerHTML=MENU.map((m,i)=>`<li data-i="${i}"><a class="d1" href="#">${m[0]}</a></li>`).join('');
+$('mega').innerHTML=MENU.map((m,i)=>`<ul data-i="${i}">${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul>`).join('');
+const lis=[...$('gnb').children];
+const setOn=i=>lis.forEach((l,k)=>l.classList.toggle('on',k===i));
+const open=()=>{hd.classList.add('open');dim.classList.add('on')};
+const close=()=>{hd.classList.remove('open');dim.classList.remove('on');setOn(-1)};
+lis.forEach((l,i)=>{l.addEventListener('mouseenter',()=>{open();setOn(i)});l.addEventListener('focusin',()=>{open();setOn(i)})});
+[...$('mega').children].forEach((u,i)=>u.addEventListener('mouseenter',()=>setOn(i)));
+hd.addEventListener('mouseleave',close);
+hd.addEventListener('focusout',e=>{if(!hd.contains(e.relatedTarget))close()});
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+// sitemap
+$('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
+const sm=$('sm');
+$('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
+const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+$('smClose').onclick=smClose;
+sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();smClose()}));
+
+// family site
+$('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
+const fam=$('fam');
+$('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
+
+
+// title line mask reveal (same as the main page)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.tl').forEach(el=>{
+  el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
+  io.observe(el);
+});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
+// top button
+const toTop=$('toTop');
+const topBtn=()=>toTop.classList.toggle('on',scrollY>200);
+addEventListener('scroll',topBtn,{passive:true});topBtn();
+toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+}
+</script>
+</body>
+</html>

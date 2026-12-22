@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>개인정보처리방침 | PCM KOREA</title>
+<meta name="description" content="동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로 비즈니스의 가치를 극대화합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PCM KOREA">
+<meta property="og:title" content="개인정보처리방침 | PCM KOREA">
+<meta property="og:description" content="동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로 비즈니스의 가치를 극대화합니다.">
+<meta property="og:url" content="https://ansy-ux.github.io/pcm-main-prototype/privacy.html">
+<meta property="og:image" content="https://ansy-ux.github.io/pcm-main-prototype/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PCM KOREA">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--pri:#00aff1;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#111}
+@property --sub{syntax:"<color>";inherits:true;initial-value:#444}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg,#fff);transition:background-color .7s ease;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,ul{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff}
+.hd.open{background:#fff}
+main{color:var(--ink);transition:--ink .7s ease,--sub .7s ease}
+html.dark{--bg:#000}
+html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
+.hd-bar{height:80px;display:flex;align-items:center;justify-content:space-between;padding:10px var(--px)}
+.logo{width:183px;flex:none;display:flex}
+.logo img{width:183px;height:18px;display:block}
+.gnb{display:flex;gap:20px}
+.gnb>li{width:140px;display:flex;justify-content:center}
+.d1{position:relative;font-size:18px;font-weight:600;padding:4px 0;transition:color .2s;display:block}
+.d1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--pri);transform:scaleX(0);transform-origin:center;transition:transform .3s ease}
+.gnb>li.on .d1,.d1:hover{color:var(--pri)}
+.gnb>li.on .d1::after,.d1:hover::after{transform:scaleX(1)}
+.util{width:183px;display:flex;justify-content:flex-end}
+.util button{width:44px;height:44px;display:grid;place-items:center;margin-right:-7px}
+.mega{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;background:#fff;border-bottom:0 solid var(--line)}
+.mega>div{overflow:hidden}
+.mega-in{display:flex;justify-content:center;gap:20px;padding:20px var(--px) 40px}
+.mega ul{width:140px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.mega a{font-size:16px;font-weight:500;transition:color .2s}
+.mega a:hover{color:var(--pri)}
+.hd.open .mega{border-bottom-width:1px}
+.hd.open .mega{grid-template-rows:1fr}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.dim.on{opacity:1}
+
+/* sitemap */
+.sm{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sm.on{opacity:1;visibility:visible}
+.sm-grid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;padding:clamp(80px,10.42vw,200px) clamp(20px,18.75vw,360px);align-content:start;text-align:center}
+.sm h3{font-size:clamp(24px,2.084vw,40px);font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:clamp(32px,3.125vw,60px)}
+.sm ul{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,1.77vw,34px)}
+.sm li a{display:inline-block;font-size:clamp(16px,1.05vw,20px);font-weight:500;line-height:1.5;color:var(--sub);transition:color .2s}
+.sm li a:hover{color:var(--pri)}
+
+/* family site */
+
+/* top button: hidden at the very top, fades in after scrolling */
+.fam{position:fixed;right:30px;top:calc(50% - 74.5px);z-index:30;display:flex;align-items:stretch;border-radius:27px;overflow:hidden;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background-color .3s,box-shadow .3s}
+.fam.on{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.fam-list{position:relative;width:0;overflow:hidden;transition:width .4s var(--ease-out)}
+.fam.on .fam-list{width:184px}
+.fam-in{position:absolute;top:0;right:0;bottom:0;width:184px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px 20px;white-space:nowrap;font-size:14px;font-weight:500;line-height:1.5;color:var(--sub)}
+.fam-in a{transition:color .2s}.fam-in a:hover{color:var(--pri)}
+.fam-btn{flex:none;width:53px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:149px;padding:28px 16px;transition:background-color .3s,min-height .4s var(--ease-out)}
+.fam.on .fam-btn{background:#f8f8f8;min-height:156px}
+.fam-btn span{writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.fam-btn i{width:15px;height:15px;display:grid;place-items:center}
+.fam-btn img{width:10px;height:10px;display:block;grid-area:1/1;transition:opacity .2s,transform .3s}
+.fam-btn .mi{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .pl{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .mi{opacity:1;transform:none}
+.to-top{position:fixed;right:30px;bottom:40px;z-index:30;width:53px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 28px;border-radius:27px;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s,box-shadow .3s}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top i{width:15px;height:15px;display:grid;place-items:center}
+.to-top img{width:10px;height:10px;display:block;transition:transform .2s}
+.to-top span{height:28px;text-align:center;writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.to-top:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+
+/* footer */
+.ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--px);display:flex;flex-direction:column;gap:30px;line-height:1.5}
+.ft-logo{width:204px;height:20px;display:block}
+.ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--sub)}
+.ft-info{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ter)}
+.ft-info div,.ft-links{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:4px}
+.ft-links{font-size:13px;color:var(--ter)}
+.ft-links a:nth-child(2){color:var(--sub);font-weight:600}
+.ft-links a:hover{text-decoration:underline}
+.copy{margin-top:4px;font-size:12px;color:var(--qua)}
+
+/* reveal */
+/* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.tl .ln{display:block;overflow:hidden}
+.tl .ln>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease-out)}
+.tl.in .ln>span{transform:none}
+
+
+/* policy pages: terms, privacy, email */
+.lg{max-width:1920px;margin-inline:auto;padding:clamp(120px,10.42vw,200px) var(--px);display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
+.lg h1{font-size:clamp(26px,2.084vw,40px);font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:break-word}
+.lg-g{display:flex;flex-direction:column;gap:24px}
+.lg-ch{font-size:clamp(20px,1.46vw,28px);font-weight:600;line-height:1.5;color:var(--ink)}
+.lg article{display:flex;flex-direction:column;gap:8px;scroll-margin-top:100px}
+.lg-h{font-size:clamp(16px,.94vw,18px);font-weight:600;line-height:1.5;color:var(--sub)}
+.lg-b,.lg-b .in,.ci>div{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500;line-height:1.5;color:var(--ter);overflow-wrap:anywhere}
+.lg-b:has(>.ci){gap:8px}
+.lg-b .in{padding-left:12px}
+.ci{display:flex;gap:4px;align-items:flex-start}
+.ci>span{flex:none}
+.ci>div{flex:1}
+.lg-toc{list-style:none;margin:0;padding:24px clamp(20px,1.46vw,28px);background:#f8f8f8;display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500;line-height:1.5;color:var(--sub)}
+.lg-toc a{transition:color .2s}
+.lg-toc a:hover{color:var(--pri)}
+.tb{overflow-x:auto;border-top:1px solid var(--ink)}
+.tb table{width:100%;min-width:640px;border-collapse:collapse;table-layout:fixed;text-align:left}
+.tb th,.tb td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:500;overflow-wrap:break-word}
+.tb th{font-size:13px;font-weight:600;color:var(--sub);background:#f8f8f8}
+.sel{position:relative;width:480px;max-width:100%;font-size:14px;line-height:1.5}
+.sel button{width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 20px;border:1px solid #eaeaea;background:#fff;color:var(--ink);font-weight:400;text-align:left}
+.sel img{flex:none;display:block;transition:transform .3s var(--ease-out)}
+.sel.on img{transform:rotate(180deg)}
+.sel ul{position:absolute;top:calc(100% - 1px);left:0;right:0;z-index:5;padding:8px 0;border:1px solid #eaeaea;background:#fff;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.sel.on ul{opacity:1;visibility:visible}
+.sel a{display:block;padding:8px 20px;color:var(--sub);font-weight:400;transition:color .2s,background-color .2s}
+.sel a:hover{color:var(--pri);background:#f8f8f8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media(max-width:1100px){
+  .gnb{display:none}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
+/* subpages: the 1920 design stops growing; wider screens get side margins */
+.hd-bar{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
+.ft{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="hd-bar">
+    <a class="logo" href="index.html" aria-label="PCM KOREA 홈"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <ul class="gnb" id="gnb"></ul>
+    <div class="util"><button id="smOpen" aria-label="사이트맵 열기"><img src="assets/ic-sitemap.svg" width="30" height="30" alt=""></button></div>
+  </div>
+  <div class="mega"><div><div class="mega-in" id="mega"></div></div></div>
+</header>
+<div class="dim" id="dim"></div>
+
+<div class="sm" id="sm" aria-hidden="true">
+  <div class="hd-bar">
+    <a class="logo" href="index.html"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <div class="util"><button id="smClose" aria-label="사이트맵 닫기"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  </div>
+  <div class="sm-grid" id="smGrid"></div>
+</div>
+
+<div class="fam" id="fam">
+  <div class="fam-list"><div class="fam-in" id="famList"></div></div>
+  <button class="fam-btn" id="famBtn" aria-expanded="false" aria-label="패밀리 사이트"><span>Family Site</span><i><img class="pl" src="assets/ic-plus.svg" alt=""><img class="mi" src="assets/ic-minus.svg" alt=""></i></button>
+</div>
+
+<button class="to-top" id="toTop" aria-label="맨 위로"><i><img src="assets/ic-top.svg" alt=""></i><span>TOP</span></button>
+
+<main id="top">
+  <div class="lg">
+    <h1 class="tl">개인정보처리방침</h1>
+    <section class="lg-g">
+      <div class="lg-b lg-in"><p>한국프리미엄카드마케팅㈜(이하 ‘회사’라 함)은 고객에게 최상의 서비스를 제공하고자 관계 법령에 따라 정보주체의 개인정보를 안전하게 처리하고 있습니다.</p><p>회사는 개인정보보호법 제30조에 따라 정보주체의 개인정보를 보호하고 이와 관련한 고충을 신속하고 원활하게 처리할 수 있도록 다음과 같이 개인정보처리방침을 수립·공개하여 정보주체 권익 보호에 최선을 다하고 있습니다.</p></div>
+      <ol class="lg-toc" aria-label="목차"><li><a href="#a1">제1조 개인정보의 처리 목적</a></li><li><a href="#a2">제2조 처리하는 개인정보의 항목 및 보유기간</a></li><li><a href="#a3">제3조 개인정보의 제3자 제공에 관한 사항</a></li><li><a href="#a4">제4조 개인정보의 처리 위탁에 관한 사항</a></li><li><a href="#a5">제5조 정보주체와 법정대리인의 권리·의무 및 행사 방법</a></li><li><a href="#a6">제6조 개인정보 파기에 관한 사항</a></li><li><a href="#a7">제7조 개인정보의 안전성 확보조치에 관한 사항</a></li><li><a href="#a8">제8조 개인정보 보호책임자 및 개인정보보호 담당 부서에 관한 사항</a></li><li><a href="#a9">제9조 권익침해 구제 방법</a></li><li><a href="#a10">제10조 개인정보 처리방침 변경에 관한 사항</a></li></ol>
+    </section>
+    <section class="lg-g">
+      <article id="a1">
+        <h2 class="lg-h">제1조 개인정보의 처리 목적</h2>
+        <div class="lg-b"><p>회사는 다음의 목적을 위하여 개인정보를 처리합니다. 처리하고 있는 개인정보는 다음의 목적 이외의 용도로는 이용되지 않으며, 이용목적이 변경되는 경우 필요한 조치를 이행할 예정입니다.</p><div class="ci"><span>①</span><div><p>고객관리</p><p>쿠폰/바우처 발급 및 발송, 사용 이력 관리</p></div></div><div class="ci"><span>②</span><div><p>서비스 제공</p><p>프리미엄 서비스 혜택 안내 및 예약, 기프트 발송</p></div></div><div class="ci"><span>③</span><div><p>정산 처리</p><p>서비스 이용 내역 정산</p></div></div><div class="ci"><span>④</span><div><p>고충처리</p><p>민원인의 신원 확인, 민원 사항 확인, 사실조사를 위한 연락 통지, 처리결과 통보</p></div></div></div>
+      </article>
+      <article id="a2">
+        <h2 class="lg-h">제2조 처리하는 개인정보의 항목 및 보유기간</h2>
+        <div class="lg-b"><div class="ci"><span>①</span><div><p>회사는 다음의 개인정보 항목을 처리하기 위하여 정보주체의 동의를 받아 처리하고 있습니다.</p></div></div><div class="tb" tabindex="0" role="region" aria-label="구분별 표"><table><thead><tr><th scope="col">구분</th><th scope="col">목적</th><th scope="col">항목</th><th scope="col">보유기간</th></tr></thead><tbody><tr><td>정산 정보</td><td>이용 정산을 위한 서비스 내역 확보</td><td>휴대전화번호, (비식별 조치) 카드번호</td><td>5년</td></tr><tr><td>쿠폰/바우처 발송 정보</td><td>쿠폰/바우처 발송 처리</td><td>휴대전화번호</td><td>5년</td></tr><tr><td>기프트 발송</td><td>기프트 등 현물 발송</td><td>성명, 휴대전화번호, 주소, 카드번호, 유효기간</td><td>6개월</td></tr><tr><td>컨시어지 서비스</td><td>프리미엄 서비스 제공을 위한 예약 대행</td><td>성명, 휴대전화번호, 카드번호, 주소, 이메일주소</td><td>6개월</td></tr><tr><td>고객센터</td><td>고충처리 및 상담 내역 기록</td><td>상담내역 녹취 파일</td><td>3년</td></tr></tbody></table></div><div class="ci"><span>②</span><div><p>서비스 이용 중이나 처리 과정에서 자동으로 생성·수집 될 수 있는 항목</p></div></div><div class="tb" tabindex="0" role="region" aria-label="구분별 표"><table><thead><tr><th scope="col">구분</th><th scope="col">목적</th><th scope="col">항목</th><th scope="col">보유기간</th></tr></thead><tbody><tr><td>계약 또는 청약 철회 기록</td><td>관련 법령 준수</td><td>쿠폰번호, 사용처, 사용일시</td><td>5년</td></tr></tbody></table></div></div>
+      </article>
+      <article id="a3">
+        <h2 class="lg-h">제3조 개인정보의 제3자 제공에 관한 사항</h2>
+        <div class="lg-b"><p>회사는 정보주체의 개인정보를 원칙적으로 외부에 제공하지 않습니다. 다만, 다음의 경우에는 예외로 합니다.</p><div class="ci"><span>①</span><div><p>고객으로부터 사전에 개인정보를 목적 이외의 용도로 제공하는 것에 대한 동의를 받은 경우</p></div></div><div class="ci"><span>②</span><div><p>다른 법률에 특별한 규정이 있는 경우</p></div></div><div class="ci"><span>③</span><div><p>정보주체 또는 그 법정대리인이 의사표시를 할 수 없는 상태에 있거나 주소불명 등으로 사전 동의를 받을 수 없는 경우로서 명백히 정보주체 또는 제3자의 급박한 생명, 신체, 재산의 이익을 위하여 필요하다고 인정되는 경우</p></div></div><div class="ci"><span>④</span><div><p>회사가 법령상 의무를 준수하기 위하여 불가피하게 수집한 개인정보를 그 수집 목적 범위 내에서 제공하는 경우</p></div></div></div>
+      </article>
+      <article id="a4">
+        <h2 class="lg-h">제4조 개인정보의 처리 위탁에 관한 사항</h2>
+        <div class="lg-b"><p>회사는 더 나은 서비스를 제공하기 위해 다음과 같이 개인정보의 처리를 위탁하고 있습니다. 회사는 관계법령에 따라 개인정보 처리 위탁 시 개인정보가 안전하게 관리될 수 있도록 필요한 사항을 규정, 운영하고 있습니다.</p><div class="tb" tabindex="0" role="region" aria-label="위탁 받는 자별 표"><table><thead><tr><th scope="col">위탁 받는 자</th><th scope="col">처리하는 항목</th><th scope="col">위탁 업무</th><th scope="col">보유 및 이용 기간</th></tr></thead><tbody><tr><td>갤럭시아머니트리, KT알파</td><td>휴대전화번호</td><td>쿠폰 발행 및 발송</td><td>6개월</td></tr><tr><td>다우기술</td><td>휴대전화번호</td><td>기업 문자 메시징(MMS/LMS/SMS) 서비스 이용</td><td>6개월</td></tr></tbody></table></div></div>
+      </article>
+      <article id="a5">
+        <h2 class="lg-h">제5조 정보주체와 법정대리인의 권리·의무 및 행사 방법</h2>
+        <div class="lg-b"><div class="ci"><span>①</span><div><p>만 14세 미만 아동의 개인정보보호</p><p>회사는 만 14세 미만 아동(이하 ‘아동’)에게 서비스를 제공하지 않습니다. 만일, 아동의 개인정보 수집 및 이용에 대한 동의 철회가 필요하신 경우 아래에 기재되어 있는 창구를 통하여 연락주시기 바랍니다.</p></div></div><div class="ci"><span>②</span><div><p>정보주체 본인의 개인정보 관리에 관한 사항</p><p>1. 정보주체는 언제든지 자신의 개인정보를 열람·수정·삭제할 수 있습니다.</p><div class="in"><p>- 회원 가입 이용 서비스가 아니므로 고객 민원 처리를 위한 회사 고객센터(02) 이용</p><p>- 쿠폰/바우처 제공 회사에서 안내한 방법에 따름</p></div><p>2. 정보주체는 자신의 개인정보 처리 정지를 요청할 수 있으나, 관련 법령에 의거한 규정이 있는 경우에는 처리 정지 요청이 거부될 수 있습니다.</p><p>3. 정보주체는 언제든지 개인정보 수집 및 이용 동의를 철회할 수 있습니다.</p><div class="in"><p>- 회원 가입 이용 서비스가 아니므로 고객 민원 처리를 위한 회사 고객센터(02-3276-3913) 이용</p><p>- 쿠폰/바우처 제공 회사에서 안내한 방법에 따름</p><p>그 외의 경우 개인정보 수집 및 이용 시 안내된 방법에 따라 정보주체의 권리를 보장받을 수 있습니다.</p></div><p>4. 정보주체가 개인정보의 오류에 대한 정정을 요청한 경우, 정정을 완료하기 전까지 해당 개인정보를 이용 또는 공유하지 않습니다. 또한 잘못된 개인정보를 제3자에게 이미 공유한 경우에는 정정 처리결과를 제3자에게 지체 없이 통지하여 즉시 적용합니다.</p><p>5. 그 밖의 정보주체의 권리는 회사 고객센터(02-3276-3913)를 통해서 직접 처리하거나, 고객센터를 통하여 요청할 수 있습니다.</p></div></div></div>
+      </article>
+      <article id="a6">
+        <h2 class="lg-h">제6조 개인정보 파기에 관한 사항</h2>
+        <div class="lg-b"><div class="ci"><span>①</span><div><p>회사는 개인정보 수집 및 이용 목적이 달성된 후에는 해당 정보를 지체 없이 파기합니다. 개인정보 파기의 절차 및 방법은 다음과 같습니다.</p><p>1. 파기 절차</p><div class="in"><p>보유기간이 경과한 개인정보에 대해서는 재생이 불가능한 방법으로 파기합니다.</p></div><p>2. 파기 방법</p><div class="in"><p>- 전자적 파일 형태로 저장된 개인정보는 기록을 재생할 수 없는 기술적 방법을 사용하여 영구 삭제합니다.</p><p>- 그 외의 기록물, 인쇄물, 서면, 기타 기록 매체인 경우에는 파쇄, 소각 등의 방법으로 파기합니다.</p></div></div></div><div class="ci"><span>②</span><div><p>회사는 제1항에도 불구하고 다른 법령에 따라 개인정보를 일정기간 보존하여야 하는 경우에는, 해당 개인정보를 별도의 데이터베이스(DB)로 옮기거나 보관장소를 달리하여 보존합니다.</p><p>1. 표시·광고에 관한 기록 : 6개월(전자상거래법)</p><p>2. 계약 또는 청약철회 등에 관한 기록 : 5년(전자상거래법)</p><p>3. 대금결제 및 재화 등의 공급에 관한 기록 : 5년(전자상거래법)</p><p>4. 소비자의 불만 또는 분쟁 처리에 관한 기록 : 3년(전자상거래법)</p><p>5. 접속 로그, 접속 IP 정보 등 서비스 이용 기록 : 1년(통신비밀보호법)</p></div></div></div>
+      </article>
+      <article id="a7">
+        <h2 class="lg-h">제7조 개인정보의 안전성 확보조치에 관한 사항</h2>
+        <div class="lg-b"><p>회사는 개인정보의 안전성 확보를 위하여 개인정보보호법에 따라 내부관리 계획을 수립하여 시행하고 있습니다.</p><div class="ci"><span>①</span><div><p>관리적 대책</p><p>1. 정보보호 및 개인정보보호 교육 실시</p><p>2. 개인정보보호 전담 조직 구성</p><p>3. 내부관리계획 수립 및 시행</p></div></div><div class="ci"><span>②</span><div><p>기술적 대책</p><p>1. 네트워크 보안 강화</p><p>2. 접근통제 시스템 설치</p><p>3. 개인정보 처리시스템 접근권한 관리</p><p>4. 개인정보 암호화</p><p>5. 보안프로그램 설치 및 갱신</p></div></div><div class="ci"><span>③</span><div><p>물리적 대책</p><p>1. 보안 구역 설정 및 접근통제</p></div></div></div>
+      </article>
+      <article id="a8">
+        <h2 class="lg-h">제8조 개인정보 보호책임자 및 개인정보보호 담당 부서에 관한 사항</h2>
+        <div class="lg-b"><div class="ci"><span>①</span><div><p>개인정보 처리에 관한 업무를 총괄해서 책임지고, 개인정보 처리와 관련한 정보주체의 불만처리 및 피해구제 등을 위하여 아래와 같이 개인정보 보호 책임자 및 담당부서를 지정하고 있습니다.</p><p>1. 개인정보 보호책임자</p><div class="in"><p>- 성명 : 이승주</p><p>- 직위 : 상무</p></div><p>2. 개인정보보호 담당 부서</p><div class="in"><p>- 부서명 : 정보보안실</p><p>- 연락처 : privacy@cardmarketingkorea.com</p></div></div></div><div class="ci"><span>②</span><div><p>정보주체는 회사의 서비스를 이용하시면서 발생한 모든 개인정보보호 관련 문의, 불만처리, 피해구제 등에 관한 사항을 개인정보 보호책임자 및 담당부서로 문의할 수 있습니다. 회사는 정보주체의 문의에 대해 지체 없이 답변 및 처리해드리겠습니다.</p></div></div></div>
+      </article>
+      <article id="a9">
+        <h2 class="lg-h">제9조 권익침해 구제 방법</h2>
+        <div class="lg-b"><div class="ci"><span>①</span><div><p>정보주체는 개인정보침해로 인한 구제를 받기 위하여 개인정보분쟁조정위원회, 한국인터넷진흥원 개인정보침해신고센터 등에 분쟁해결이나 상담 등을 신청할 수 있습니다. 이 밖에 기타 개인정보침해의 신고, 상담에 대하여는 아래의 기관에 문의하시기 바랍니다.</p><p>1. 개인정보 분쟁조정위원회 : (국번없이) 1833-6972 (www.kopico.go.kr)</p><p>2. 개인정보침해신고센터 : (국번없이) 118 (privacy.kisa.or.kr)</p><p>3. 대검찰청 : (국번없이) 1301 (www.spo.go.kr)</p><p>4. 경찰청 : (국번없이) 182 (ecrm.cyber.go.kr)</p></div></div></div>
+      </article>
+      <article id="a10">
+        <h2 class="lg-h">제10조 개인정보 처리방침 변경에 관한 사항</h2>
+        <div class="lg-b"><p>이 개인정보 처리방침은 2025년 10월15일부터 적용됩니다.</p><p>이전의 개인정보 처리방침은 아래에서 확인하실 수 있습니다.</p><div class="sel" id="sel">
+          <button type="button" id="selBtn" aria-expanded="false" aria-controls="selList">이전 개인정보 처리방침 보기<img src="assets/ic-chevron-down.svg" width="16" height="16" alt=""></button>
+          <ul id="selList">
+            <li><a href="https://pcmk.co.kr/etc/privacy/20251014.html" target="_blank" rel="noopener">2025년 09월 15일 ~ 2025년 10월 14일<span class="sr">(새 창)</span></a></li>
+            <li><a href="https://pcmk.co.kr/etc/privacy/20250914.html" target="_blank" rel="noopener">2025년 05월 01일 ~ 2025년 09월 14일<span class="sr">(새 창)</span></a></li>
+            <li><a href="https://pcmk.co.kr/etc/privacy/20250430.html" target="_blank" rel="noopener">2022년 04월 01일 ~ 2025년 04월 30일<span class="sr">(새 창)</span></a></li>
+          </ul>
+        </div></div>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer class="ft">
+  <div>
+    <img class="ft-logo" src="assets/logo-pcmkorea.svg" alt="PCM KOREA">
+    <p class="ft-co">한국프리미엄카드마케팅(주)</p>
+    <div class="ft-info">
+      <div><span>주소 : 서울시 중구 정동길 14 오송빌딩 3층</span><span>대표자 : 박상만</span><span>사업자등록번호 : 106-86-70069</span></div>
+      <div><span>대표번호 : 070-8832-6303</span><span>FAX : 02-3789-6307</span><span>EMAIL : 25manhun@cardmarketingkorea.com</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="ft-links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="email-reject.html">이메일주소 무단수집 거부</a></div>
+    <p class="copy">Copyright ⓒ PCM All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+{
+const MENU=[
+  ['회사 소개',['사업 개요','연혁','주요 고객사','제휴 협력사','오시는 길']],
+  ['마케팅',['운영 사례','제휴처 카테고리']],
+  ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
+  ['컨시어지',['VVIP 컨시어지']]
+];
+const LINKS={'사업 개요':'overview.html','연혁':'history.html','주요 고객사':'partners.html#clients','제휴 협력사':'partners.html#partners','오시는 길':'location.html','제휴처 카테고리':'category.html','운영 사례':'cases.html','쿠폰 및 바우처':'coupon.html','인증 서비스':'auth.html'};
+const href=s=>LINKS[s]||'#';
+const FAMILY=[
+  ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
+  ['다이닝 바우처','https://hoteldining.co.kr/dining'],
+  ['스파 상품권','https://hoteldining.co.kr/spa'],
+  ['프리미아 주차상품권','https://parkingvoucher.primia.co.kr/']
+];
+const STATS=[['000','개 +','파트너사'],['000','개 +','제휴처'],['000','만원 +','거래 금액'],['17','년','업계 운영 경력']];
+const BIZ=[
+  ['PREMIUM MARKETING','차별화된 프리미엄 마케팅 및<br>서비스 운영 대행','특급 호텔, 고급 레스토랑, 일반 가맹점 등 프리미엄 제휴 상품을<br>기획 및 개발하여 차별화된 마케팅 서비스를 제공합니다.','호텔 다이닝 테이블과 노을 지는 도시 전망'],
+  ['IT SOLUTION','시스템 개발부터<br>가맹점 관리까지 체계적 운영','클라이언트가 원하는 결제 인증 시스템 및 바우처 개발과<br>체계적인 운영으로 신속한 유지관리 서비스를 제공합니다.','결제 인증 시스템을 함께 개발하는 두 사람의 책상'],
+  ['VVIP CONCIERGE','VVIP 고객만을 위한<br>컨시어지 팀 운영','VVIP 고객을 위한 위한 서비스 예약과<br>신속한 문의 접수 및 응대 등 다양한 업무를 지원합니다.','VIP 라운지 테이블 위의 예약 카드']
+];
+const $=id=>document.getElementById(id);
+const hd=$('hd'),dim=$('dim');
+
+// GNB + mega menu
+$('gnb').innerHTML=MENU.map((m,i)=>`<li data-i="${i}"><a class="d1" href="#">${m[0]}</a></li>`).join('');
+$('mega').innerHTML=MENU.map((m,i)=>`<ul data-i="${i}">${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul>`).join('');
+const lis=[...$('gnb').children];
+const setOn=i=>lis.forEach((l,k)=>l.classList.toggle('on',k===i));
+const open=()=>{hd.classList.add('open');dim.classList.add('on')};
+const close=()=>{hd.classList.remove('open');dim.classList.remove('on');setOn(-1)};
+lis.forEach((l,i)=>{l.addEventListener('mouseenter',()=>{open();setOn(i)});l.addEventListener('focusin',()=>{open();setOn(i)})});
+[...$('mega').children].forEach((u,i)=>u.addEventListener('mouseenter',()=>setOn(i)));
+hd.addEventListener('mouseleave',close);
+hd.addEventListener('focusout',e=>{if(!hd.contains(e.relatedTarget))close()});
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+// sitemap
+$('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
+const sm=$('sm');
+$('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
+const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+$('smClose').onclick=smClose;
+sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();smClose()}));
+
+// family site
+$('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
+const fam=$('fam');
+$('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
+
+
+// title line mask reveal (same as the main page)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.tl').forEach(el=>{
+  el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
+  io.observe(el);
+});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
+// previous policy versions
+const sel=$('sel'),selBtn=$('selBtn');
+const setSel=on=>{sel.classList.toggle('on',on);selBtn.setAttribute('aria-expanded',on)};
+selBtn.onclick=()=>setSel(!sel.classList.contains('on'));
+document.addEventListener('click',e=>{if(!sel.contains(e.target))setSel(false)});
+sel.addEventListener('focusout',e=>{if(e.relatedTarget&&!sel.contains(e.relatedTarget))setSel(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel.classList.contains('on')){setSel(false);selBtn.focus()}});
+
+// top button
+const toTop=$('toTop');
+const topBtn=()=>toTop.classList.toggle('on',scrollY>200);
+addEventListener('scroll',topBtn,{passive:true});topBtn();
+toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+}
+</script>
+</body>
+</html>

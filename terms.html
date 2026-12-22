@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>이용약관 | PCM KOREA</title>
+<meta name="description" content="동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로 비즈니스의 가치를 극대화합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PCM KOREA">
+<meta property="og:title" content="이용약관 | PCM KOREA">
+<meta property="og:description" content="동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로 비즈니스의 가치를 극대화합니다.">
+<meta property="og:url" content="https://ansy-ux.github.io/pcm-main-prototype/terms.html">
+<meta property="og:image" content="https://ansy-ux.github.io/pcm-main-prototype/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PCM KOREA">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--pri:#00aff1;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#111}
+@property --sub{syntax:"<color>";inherits:true;initial-value:#444}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg,#fff);transition:background-color .7s ease;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,ul{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff}
+.hd.open{background:#fff}
+main{color:var(--ink);transition:--ink .7s ease,--sub .7s ease}
+html.dark{--bg:#000}
+html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
+.hd-bar{height:80px;display:flex;align-items:center;justify-content:space-between;padding:10px var(--px)}
+.logo{width:183px;flex:none;display:flex}
+.logo img{width:183px;height:18px;display:block}
+.gnb{display:flex;gap:20px}
+.gnb>li{width:140px;display:flex;justify-content:center}
+.d1{position:relative;font-size:18px;font-weight:600;padding:4px 0;transition:color .2s;display:block}
+.d1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--pri);transform:scaleX(0);transform-origin:center;transition:transform .3s ease}
+.gnb>li.on .d1,.d1:hover{color:var(--pri)}
+.gnb>li.on .d1::after,.d1:hover::after{transform:scaleX(1)}
+.util{width:183px;display:flex;justify-content:flex-end}
+.util button{width:44px;height:44px;display:grid;place-items:center;margin-right:-7px}
+.mega{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease;background:#fff;border-bottom:0 solid var(--line)}
+.mega>div{overflow:hidden}
+.mega-in{display:flex;justify-content:center;gap:20px;padding:20px var(--px) 40px}
+.mega ul{width:140px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.mega a{font-size:16px;font-weight:500;transition:color .2s}
+.mega a:hover{color:var(--pri)}
+.hd.open .mega{border-bottom-width:1px}
+.hd.open .mega{grid-template-rows:1fr}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.dim.on{opacity:1}
+
+/* sitemap */
+.sm{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sm.on{opacity:1;visibility:visible}
+.sm-grid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;padding:clamp(80px,10.42vw,200px) clamp(20px,18.75vw,360px);align-content:start;text-align:center}
+.sm h3{font-size:clamp(24px,2.084vw,40px);font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:clamp(32px,3.125vw,60px)}
+.sm ul{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,1.77vw,34px)}
+.sm li a{display:inline-block;font-size:clamp(16px,1.05vw,20px);font-weight:500;line-height:1.5;color:var(--sub);transition:color .2s}
+.sm li a:hover{color:var(--pri)}
+
+/* family site */
+
+/* top button: hidden at the very top, fades in after scrolling */
+.fam{position:fixed;right:30px;top:calc(50% - 74.5px);z-index:30;display:flex;align-items:stretch;border-radius:27px;overflow:hidden;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background-color .3s,box-shadow .3s}
+.fam.on{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.fam-list{position:relative;width:0;overflow:hidden;transition:width .4s var(--ease-out)}
+.fam.on .fam-list{width:184px}
+.fam-in{position:absolute;top:0;right:0;bottom:0;width:184px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px 20px;white-space:nowrap;font-size:14px;font-weight:500;line-height:1.5;color:var(--sub)}
+.fam-in a{transition:color .2s}.fam-in a:hover{color:var(--pri)}
+.fam-btn{flex:none;width:53px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:149px;padding:28px 16px;transition:background-color .3s,min-height .4s var(--ease-out)}
+.fam.on .fam-btn{background:#f8f8f8;min-height:156px}
+.fam-btn span{writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.fam-btn i{width:15px;height:15px;display:grid;place-items:center}
+.fam-btn img{width:10px;height:10px;display:block;grid-area:1/1;transition:opacity .2s,transform .3s}
+.fam-btn .mi{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .pl{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .mi{opacity:1;transform:none}
+.to-top{position:fixed;right:30px;bottom:40px;z-index:30;width:53px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 28px;border-radius:27px;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s,box-shadow .3s}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top i{width:15px;height:15px;display:grid;place-items:center}
+.to-top img{width:10px;height:10px;display:block;transition:transform .2s}
+.to-top span{height:28px;text-align:center;writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.to-top:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+
+/* footer */
+.ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--px);display:flex;flex-direction:column;gap:30px;line-height:1.5}
+.ft-logo{width:204px;height:20px;display:block}
+.ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--sub)}
+.ft-info{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ter)}
+.ft-info div,.ft-links{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:4px}
+.ft-links{font-size:13px;color:var(--ter)}
+.ft-links a:nth-child(2){color:var(--sub);font-weight:600}
+.ft-links a:hover{text-decoration:underline}
+.copy{margin-top:4px;font-size:12px;color:var(--qua)}
+
+/* reveal */
+/* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.tl .ln{display:block;overflow:hidden}
+.tl .ln>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease-out)}
+.tl.in .ln>span{transform:none}
+
+
+/* policy pages: terms, privacy, email */
+.lg{max-width:1920px;margin-inline:auto;padding:clamp(120px,10.42vw,200px) var(--px);display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
+.lg h1{font-size:clamp(26px,2.084vw,40px);font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:break-word}
+.lg-g{display:flex;flex-direction:column;gap:24px}
+.lg-ch{font-size:clamp(20px,1.46vw,28px);font-weight:600;line-height:1.5;color:var(--ink)}
+.lg article{display:flex;flex-direction:column;gap:8px;scroll-margin-top:100px}
+.lg-h{font-size:clamp(16px,.94vw,18px);font-weight:600;line-height:1.5;color:var(--sub)}
+.lg-b,.lg-b .in,.ci>div{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:500;line-height:1.5;color:var(--ter);overflow-wrap:anywhere}
+.lg-b:has(>.ci){gap:8px}
+.lg-b .in{padding-left:12px}
+.ci{display:flex;gap:4px;align-items:flex-start}
+.ci>span{flex:none}
+.ci>div{flex:1}
+
+@media(max-width:1100px){
+  .gnb{display:none}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
+/* subpages: the 1920 design stops growing; wider screens get side margins */
+.hd-bar{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
+.ft{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="hd-bar">
+    <a class="logo" href="index.html" aria-label="PCM KOREA 홈"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <ul class="gnb" id="gnb"></ul>
+    <div class="util"><button id="smOpen" aria-label="사이트맵 열기"><img src="assets/ic-sitemap.svg" width="30" height="30" alt=""></button></div>
+  </div>
+  <div class="mega"><div><div class="mega-in" id="mega"></div></div></div>
+</header>
+<div class="dim" id="dim"></div>
+
+<div class="sm" id="sm" aria-hidden="true">
+  <div class="hd-bar">
+    <a class="logo" href="index.html"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <div class="util"><button id="smClose" aria-label="사이트맵 닫기"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  </div>
+  <div class="sm-grid" id="smGrid"></div>
+</div>
+
+<div class="fam" id="fam">
+  <div class="fam-list"><div class="fam-in" id="famList"></div></div>
+  <button class="fam-btn" id="famBtn" aria-expanded="false" aria-label="패밀리 사이트"><span>Family Site</span><i><img class="pl" src="assets/ic-plus.svg" alt=""><img class="mi" src="assets/ic-minus.svg" alt=""></i></button>
+</div>
+
+<button class="to-top" id="toTop" aria-label="맨 위로"><i><img src="assets/ic-top.svg" alt=""></i><span>TOP</span></button>
+
+<main id="top">
+  <div class="lg">
+    <h1 class="tl">이용약관</h1>
+    <section class="lg-g">
+      <article>
+        <h2 class="lg-h">제1조 목적</h2>
+        <div class="lg-b"><p>이 약관은 한국프리미엄카드마케팅(주)(이하"회사"라 한다)이 운영하는 PCMKorea.com (이하"사이트"라 한다)에서 제공하는 문자메세지 전송 서비스(이하 "서비스"라 한다)의 이용조건 및 절차, 회사와 회원간의 권리, 의무, 기타 필요한 사항을 규정함을 목적으로 합니다.</p></div>
+      </article>
+      <article>
+        <h2 class="lg-h">제2조 약관의 효력 및 변경</h2>
+        <div class="lg-b"><p>1. 이 약관은 그 내용을 회사 사이트에 게시하여 이용회원에게 공지함으로써 효력을 발생합니다.</p><p>2. 회사는 관련법을 위배하지 않는 범위에서 이 약관을 정할 수 있으며 필요시 약관을 변경할 수 있습니다.</p><p>3. 회사가 약관을 변경할 경우에는 회사 사이트에 그 적용일자 7일 이전부터 적용일자 전일까지 공지하며, 제1항과 같은 방법으로 효력이 발생합니다.</p><p>4. 회원은 변경된 약관 사항에 동의하지 않으면 서비스 이용을 중단하고 언제든지 탈퇴할 수 있습니다. 약관의 효력발생일 이후의 계속적인 서비스 이용은 약관의 변경사항에 동의한 것으로 간주합니다.</p></div>
+      </article>
+      <article>
+        <h2 class="lg-h">제3조 약관의 적용</h2>
+        <div class="lg-b"><p>1. 이 약관에서 정하지 않은 사항은 관계법규에 의하거나, 관계법규 등에도 정함이 없는 경우 일반적인 상관례에 따릅니다.</p></div>
+      </article>
+      <article>
+        <h2 class="lg-h">제4조 용어의 정의</h2>
+        <div class="lg-b"><p>1. 이 약관에서 사용하는 용어의 정의는 다음과 같습니다.</p><div class="in"><div class="ci"><span>①</span><div><p>회원 : 본 약관에 동의하고 서비스 이용에 필요한 사용자 아이디와 사용자 비밀번호를 부여받아 회사가 운영하는 사이트에서 서비스를 이용하는 개인을 말합니다.</p></div></div></div></div>
+      </article>
+    </section>
+    <section class="lg-g">
+      <h2 class="lg-ch">제1장 서비스와 관련한 각 당사자의 의무</h2>
+      <article>
+        <h3 class="lg-h">제1조 회사의 의무</h3>
+        <div class="lg-b"><p>1. 회사는 법령과 이 약관이 금지하는 행위를 하지않으며 이 약관이 정하는 바에 따라 지속적이고, 안정적으로 서비스를 제공하는데 최선을 다해야 합니다.</p><p>2. 회사는 회원이 안전하게 서비스를 이용할 수 있도록 회원의 개인정보를 보호, 관리하기 위해 필요한 조치를 취합니다.</p><p>3. 회사는 이용자로부터 제기되는 의견이나 불만이 정당하다고 인정할 경우에는 즉시 처리하여야 합니다. 다만, 즉시 처리가 곤란한 경우는 이용고객에게 그 사유를 전자우편, 전화 등으로 통보하여야 합니다.</p><p>4. 회사는 회원 개인 정보를 본인의 승낙없이 제3자에게 누설, 배포하지 않는 것을 원칙으로 합니다. 단, 다음 각 호에 해당하는 경우는 예외로 합니다.</p><div class="in"><div class="ci"><span>①</span><div><p>전기통신기본법 등 법률의 규정에 의해 국가기관의 요구가 있는 경우</p></div></div><div class="ci"><span>②</span><div><p>범죄에 대한 수사상의 목적이 있거나 정보통신윤리위원회의 요청이 있는 경우</p></div></div><div class="ci"><span>③</span><div><p>기타 관계법령에서 정한 절차에 따른 요청이 있는 경우</p></div></div></div></div>
+      </article>
+      <article>
+        <h3 class="lg-h">제2조 회원의 의무</h3>
+        <div class="lg-b"><p>1. 회원은 이 약관에서 규정하는 모든 사항과 서비스 이용안내 및 주의사항 등을 준수하여야 합니다.</p><p>2. 회원은 등록 양식에서 요구되는 내용들에 대해 진실되고 정확하며 현재의 사실과 일치되는 완전한 정보를 제공하고 유지합니다.</p></div>
+      </article>
+    </section>
+    <section class="lg-g">
+      <h2 class="lg-ch">제2장 서비스의 이용, 제한, 유의사항</h2>
+      <article>
+        <h3 class="lg-h">제2조 서비스의 이용</h3>
+        <div class="lg-b"><p>1. 서비스 이용은 회사가 회원가입을 확인한 직후부터 가능합니다.</p><p>2. 서비스 이용시간은 회사의 업무상 또는 기술상 특별한 지장이 없는 경우를 제외하고는 연중무휴(1일 24시간)를 원칙으로 합니다. 다만, 시스템의 정기점검 등 회사가 정한 날이나 시간은 그러하지 아니하며 이 경우 회사는 사전 또는 사후 이를 공지합니다.</p></div>
+      </article>
+      <article>
+        <h3 class="lg-h">제3조 서비스 제공의 제한 및 중지</h3>
+        <div class="lg-b"><p>1. 회사는 다음 각 호의 1에 해당하는 경우 서비스 제공의 일부 또는 전부를 제한하거나 중지할 수 있습니다.</p><div class="in"><div class="ci"><span>①</span><div><p>서비스용 설비의 보수, 정기점검 또는 공사로 인한 부득이한 경우</p></div></div><div class="ci"><span>②</span><div><p>전기통신사업법에 규정된 기간통신사업자가 전기통신 서비스를 중지했을 경우</p></div></div><div class="ci"><span>③</span><div><p>전시, 사변, 천재지변 또는 이에 준하는 국가비상사태가 발생하거나 발생할 우려가 있는 경우</p></div></div><div class="ci"><span>④</span><div><p>서비스 설비의 장애 또는 서비스 이용의 폭주 등으로 서비스 이용에 지장이 있는 경우</p></div></div><div class="ci"><span>⑤</span><div><p>타인의 명예를 손상시키거나 불이익을 주는 행위를 한 경우</p></div></div><div class="ci"><span>⑥</span><div><p>서비스 이용요금을 정한 기일 내에 납입하지 아니한 경우</p></div></div><div class="ci"><span>⑦</span><div><p>공공질서 및 미풍양속에 저해되는 내용을 고의로 유포시킨 경우</p></div></div><div class="ci"><span>⑧</span><div><p>수신자의 의사에 반하여 또는 동의 없이 광고성 메시지를 지속적으로 전송하는 경우</p></div></div></div></div>
+      </article>
+      <article>
+        <h3 class="lg-h">제4조 서비스 사용시 유의사항</h3>
+        <div class="lg-b"><p>1. 문자메세지의 전송이 집중되는 경우 전송이 지연되거나 실패할 수 있습니다. 회원은 메시지 발송 후 전송결과를 확인하여야 하며 전송결과를 확인하지 않아 발생한 불이익은 회원에게 책임이 있습니다.</p><p>2. 문자메세지의 전송성공 기준은 각 이동통신사업자의 문자메세지 전송시스템에 정상적으로 전송되는 경우로 합니다.</p><p>3. 수신자가 서비스지역 밖이거나 서비스를 이용할 수 없는 상태에서 메시지가 수신되지 않거나, 메시지 재전송 시간(12시간)을 초과하여 시스템에 의해 삭제된 메시지에 의한 손실은 회사가 책임지지 않습니다.</p></div>
+      </article>
+      <article>
+        <h3 class="lg-h">제5조 게시물의 저작권</h3>
+        <div class="lg-b"><p>1. 이용자가 서비스 페이지에 게시하거나 등록한 자료의 지적재산권은 이용자에게 귀속 됩니다. 단, 회사는 서비스 홈페이지의 게재권을 가지며 회사의 서비스 내에 한하여 이용자의 게시물을 활용할 수 있습니다.</p><p>2. 이용자는 서비스를 이용하여 얻은 정보를 가공, 판매하는 행위 등 게재된 자료를 상업적으로 이용할 수 없으며 이를 위반하여 발생하는 제반 문제에 대한 책임은 이용자에게 있습니다.</p><p>3. 회사는 이용자 게시물의 내용 검열, 검색 및 관리에 따른 일체의 손해배상 책임을 지지 아니합니다.</p></div>
+      </article>
+    </section>
+    <section class="lg-g">
+      <h2 class="lg-ch">제3장 손해배상 및 면책</h2>
+      <article>
+        <h3 class="lg-h">제6조 손해배상</h3>
+        <div class="lg-b"><p>1. 회사의 귀책사유로 회원이 서비스를 이용하지 못하는 경우에는 회사가 회원에게 손해를 배상합니다.</p><p>2. 손해 배상의 방법, 절차 등은 관계법령에 따릅니다.</p><p>3. 회원이 약관을 위반하거나 관계 법령을 위반하여 제3자 또는 회사에 손해가 발생할 시에는, 회원은 회사나 제3자에게 발생한 손해를 배상할 책임이 있습니다.</p></div>
+      </article>
+      <article>
+        <h3 class="lg-h">제7조 면책</h3>
+        <div class="lg-b"><p>1. 회사는 그 손해가 천재지변 또는 이에 준하는 불가항력이거나 고객의 고의 또는 과실로 인하여 발생한 경우 손해배상에 관한 책임이 면제됩니다.</p><p>2. 회사는 이용자가 게시 또는 전송한 자료의 내용에 대하여는 책임을 면합니다.</p><p>3. 회사는 무료로 제공하는 서비스에 대하여 회사의 귀책 사유로 이용자에게 서비스를 제공하지 못하는 경우 책임을 면합니다.</p></div>
+      </article>
+      <article>
+        <h3 class="lg-h">제8조 (분쟁조정)</h3>
+        <div class="lg-b"><p>1. 회사와 이용자는 개인정보에 관한 분쟁이 있을 경우 신속하고 효과적인 분쟁해결을 위하여 한국정보보호센터 내의 개인정보분쟁조정위원회에 그 처리를 의뢰할 수 있습니다.</p><p>2. 요금 등 서비스 이용으로 발생한 분쟁에 대해 소송이 제기될 경우 회사의 본사 소재지 법원을 관할법원으로 합니다.</p></div>
+      </article>
+    </section>
+  </div>
+</main>
+
+<footer class="ft">
+  <div>
+    <img class="ft-logo" src="assets/logo-pcmkorea.svg" alt="PCM KOREA">
+    <p class="ft-co">한국프리미엄카드마케팅(주)</p>
+    <div class="ft-info">
+      <div><span>주소 : 서울시 중구 정동길 14 오송빌딩 3층</span><span>대표자 : 박상만</span><span>사업자등록번호 : 106-86-70069</span></div>
+      <div><span>대표번호 : 070-8832-6303</span><span>FAX : 02-3789-6307</span><span>EMAIL : 25manhun@cardmarketingkorea.com</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="ft-links"><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="email-reject.html">이메일주소 무단수집 거부</a></div>
+    <p class="copy">Copyright ⓒ PCM All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+{
+const MENU=[
+  ['회사 소개',['사업 개요','연혁','주요 고객사','제휴 협력사','오시는 길']],
+  ['마케팅',['운영 사례','제휴처 카테고리']],
+  ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
+  ['컨시어지',['VVIP 컨시어지']]
+];
+const LINKS={'사업 개요':'overview.html','연혁':'history.html','주요 고객사':'partners.html#clients','제휴 협력사':'partners.html#partners','오시는 길':'location.html','제휴처 카테고리':'category.html','운영 사례':'cases.html','쿠폰 및 바우처':'coupon.html','인증 서비스':'auth.html'};
+const href=s=>LINKS[s]||'#';
+const FAMILY=[
+  ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
+  ['다이닝 바우처','https://hoteldining.co.kr/dining'],
+  ['스파 상품권','https://hoteldining.co.kr/spa'],
+  ['프리미아 주차상품권','https://parkingvoucher.primia.co.kr/']
+];
+const STATS=[['000','개 +','파트너사'],['000','개 +','제휴처'],['000','만원 +','거래 금액'],['17','년','업계 운영 경력']];
+const BIZ=[
+  ['PREMIUM MARKETING','차별화된 프리미엄 마케팅 및<br>서비스 운영 대행','특급 호텔, 고급 레스토랑, 일반 가맹점 등 프리미엄 제휴 상품을<br>기획 및 개발하여 차별화된 마케팅 서비스를 제공합니다.','호텔 다이닝 테이블과 노을 지는 도시 전망'],
+  ['IT SOLUTION','시스템 개발부터<br>가맹점 관리까지 체계적 운영','클라이언트가 원하는 결제 인증 시스템 및 바우처 개발과<br>체계적인 운영으로 신속한 유지관리 서비스를 제공합니다.','결제 인증 시스템을 함께 개발하는 두 사람의 책상'],
+  ['VVIP CONCIERGE','VVIP 고객만을 위한<br>컨시어지 팀 운영','VVIP 고객을 위한 위한 서비스 예약과<br>신속한 문의 접수 및 응대 등 다양한 업무를 지원합니다.','VIP 라운지 테이블 위의 예약 카드']
+];
+const $=id=>document.getElementById(id);
+const hd=$('hd'),dim=$('dim');
+
+// GNB + mega menu
+$('gnb').innerHTML=MENU.map((m,i)=>`<li data-i="${i}"><a class="d1" href="#">${m[0]}</a></li>`).join('');
+$('mega').innerHTML=MENU.map((m,i)=>`<ul data-i="${i}">${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul>`).join('');
+const lis=[...$('gnb').children];
+const setOn=i=>lis.forEach((l,k)=>l.classList.toggle('on',k===i));
+const open=()=>{hd.classList.add('open');dim.classList.add('on')};
+const close=()=>{hd.classList.remove('open');dim.classList.remove('on');setOn(-1)};
+lis.forEach((l,i)=>{l.addEventListener('mouseenter',()=>{open();setOn(i)});l.addEventListener('focusin',()=>{open();setOn(i)})});
+[...$('mega').children].forEach((u,i)=>u.addEventListener('mouseenter',()=>setOn(i)));
+hd.addEventListener('mouseleave',close);
+hd.addEventListener('focusout',e=>{if(!hd.contains(e.relatedTarget))close()});
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+// sitemap
+$('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
+const sm=$('sm');
+$('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
+const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+$('smClose').onclick=smClose;
+sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();smClose()}));
+
+// family site
+$('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
+const fam=$('fam');
+$('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
+
+
+// title line mask reveal (same as the main page)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.tl').forEach(el=>{
+  el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
+  io.observe(el);
+});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
+
+// top button
+const toTop=$('toTop');
+const topBtn=()=>toTop.classList.toggle('on',scrollY>200);
+addEventListener('scroll',topBtn,{passive:true});topBtn();
+toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+}
+</script>
+</body>
+</html>

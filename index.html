@@ -100,8 +100,9 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .hero{padding:clamp(120px,10.42vw,200px) var(--px) clamp(120px,10.42vw,200px)}
 .hero h1{font-size:clamp(40px,3.75vw,72px);font-weight:700;line-height:1.4;text-align:center}
 .hero .lead{margin-top:24px;font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub);text-align:center}
-.kv-wrap{margin:60px calc(var(--px) * -1) 0;height:760px}
-.kv{width:100%;height:100%;background:url(assets/main-visual-2.jpg) center/cover;clip-path:inset(0 max(18.75%,calc(50% - 600px)) 0 max(18.75%,calc(50% - 600px)));will-change:clip-path}
+.kv-wrap{margin:60px calc(var(--px) * -1) 0;height:min(760px,56.25vw)}
+.kv{height:100%;overflow:hidden;display:flex;align-items:center}
+.kv img{display:block;flex:none;width:100%;height:auto;will-change:transform}
 
 /* intro + stats */
 .intro{padding:0 var(--px) 200px}
@@ -176,7 +177,7 @@ html.dark main .more img{filter:invert(1)}
 @media(max-width:1100px){
   .gnb{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .biz{flex-direction:column;height:auto;gap:40px;padding-bottom:80px}.biz-img{width:100%;flex:none}.biz-txt{padding:0}
-  .sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kv-wrap{height:56vw}.fam{display:none}
+  .sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
 /* like the subpages, content stops growing at 1920; the main visual and the logo belts stay full width
@@ -218,7 +219,7 @@ html.dark main .more img{filter:invert(1)}
   <section class="hero">
     <h1 class="tl">비즈니스의 품격을 높이는<br>프리미엄 카드 마케팅</h1>
     <p class="lead rv">동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로<br>비즈니스의 가치를 극대화합니다.</p>
-    <div class="kv-wrap" id="kvWrap"><div class="kv" id="kv" role="img" aria-label="호텔 라운지 메인 비주얼"></div></div>
+    <div class="kv-wrap" id="kvWrap"><div class="kv" id="kv"><img src="assets/main-visual-2.jpg" width="2000" height="1125" alt="호텔 라운지 메인 비주얼" fetchpriority="high"></div></div>
   </section>
 
   <section class="intro">
@@ -398,14 +399,15 @@ const zoom=()=>{const vh=innerHeight;bizImgs.forEach(im=>{const r=im.parentEleme
   const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.7)));im.style.transform=`scale(${(1.25-.25*p).toFixed(4)})`})};
 if(reduce)bizImgs.forEach(im=>im.style.transform='none');else{addEventListener('scroll',zoom,{passive:true});addEventListener('resize',zoom);zoom()}
 
-// main visual expands to full width while scrolling
-const kv=$('kv'),wrap=$('kvWrap');
+// main visual starts at full width; scrolling scales the whole picture down to the content width below (sides stay, more of the top
+// and bottom shows), done when its top meets the header
+const kvImg=$('kv').firstElementChild,wrap=$('kvWrap'),intro=document.querySelector('.intro');
 const onScroll=()=>{
-  const start=wrap.offsetTop-innerHeight*.35;
-  const p=Math.min(1,Math.max(0,(scrollY-Math.max(0,start-400))/400));
-  // starts at Figma size 1200 of 1920 (62.5%, never wider than 1200), opens to full width
-  const w=wrap.clientWidth,ins=(w-Math.min(w*.625,1200))/2*(1-p);
-  kv.style.clipPath=`inset(0 ${ins}px 0 ${ins}px)`;
+  const r=wrap.getBoundingClientRect(),end=Math.max(1,r.top+scrollY-document.querySelector('.hd').offsetHeight);
+  const p=Math.min(1,Math.max(0,scrollY/end));
+  // side margin = left edge of the content below (120px at 1920), so it always lines up with it
+  const ins=(intro.getBoundingClientRect().left+parseFloat(getComputedStyle(intro).paddingLeft)-r.left)*p;
+  kvImg.style.transform=`scale(${1-2*ins/r.width})`;
 };
 if(!reduce){addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll()}
 }

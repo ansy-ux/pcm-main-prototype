@@ -274,8 +274,8 @@ const FAMILY=[
   ['스파 상품권','https://hoteldining.co.kr/spa'],
   ['프리미아 주차상품권','https://parkingvoucher.primia.co.kr/']
 ];
-// founded 2010-02: counts the current year of business (2010-02 = year 1), goes up every February 1
-const careerYears=(d=new Date())=>d.getFullYear()-2010+(d.getMonth()>=1?1:0);
+// founded 2010-02: full years in business, goes up every February 1
+const careerYears=(d=new Date())=>d.getFullYear()-2010-(d.getMonth()<1?1:0);
 const STATS=[['430','억원 +','거래 금액'],['100','여개 +','파트너사'],['1','만개 +','제휴처'],[String(careerYears()),'년','업계 운영 경력']];
 const BIZ=[
   ['PREMIUM MARKETING','차별화된 프리미엄 마케팅 및<br>서비스 운영 대행','특급 호텔, 고급 레스토랑, 일반 가맹점 등 프리미엄 제휴 상품을<br>기획 및 개발하여 차별화된 마케팅 서비스를 제공합니다.','호텔 다이닝 테이블과 노을 지는 도시 전망'],

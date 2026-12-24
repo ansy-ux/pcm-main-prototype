@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>사업 개요 | PCM KOREA</title>
+<meta name="description" content="동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로 비즈니스의 가치를 극대화합니다.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PCM KOREA">
+<meta property="og:title" content="사업 개요 | PCM KOREA">
+<meta property="og:description" content="동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로 비즈니스의 가치를 극대화합니다.">
+<meta property="og:url" content="https://ansy-ux.github.io/pcm-main-prototype/overview2.html">
+<meta property="og:image" content="https://ansy-ux.github.io/pcm-main-prototype/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PCM KOREA">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--pri:#a67f36;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#111}
+@property --sub{syntax:"<color>";inherits:true;initial-value:#444}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;background:var(--bg,#fff);transition:background-color .7s ease;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,ul{margin:0;padding:0}
+ul{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--pri);outline-offset:3px}
+
+/* header */
+.hd{position:sticky;top:0;z-index:50;background:#fff}
+.hd.open{background:#fff}
+main{color:var(--ink);transition:--ink .7s ease,--sub .7s ease}
+html.dark{--bg:#000}
+html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
+.hd-bar{height:80px;display:flex;align-items:center;justify-content:space-between;padding:10px var(--px)}
+.logo{width:183px;flex:none;display:flex}
+.logo img{width:183px;height:18px;display:block}
+.gnb{display:flex;gap:20px}
+.gnb>li{width:140px;display:flex;justify-content:center}
+.d1{position:relative;font-size:18px;font-weight:600;padding:4px 0;transition:color .2s;display:block}
+.d1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--pri);transform:scaleX(0);transform-origin:center;transition:transform .3s ease}
+.gnb>li.on .d1,.d1:hover{color:var(--pri)}
+.gnb>li.on .d1::after,.d1:hover::after{transform:scaleX(1)}
+.util{width:183px;display:flex;justify-content:flex-end}
+.util button{width:44px;height:44px;display:grid;place-items:center;margin-right:-7px}
+.mega{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-rows:0fr;background:#fff;border-bottom:0 solid var(--line);opacity:0;pointer-events:none;
+  /* closing: fades out in step with the header colour (.3s), and only then folds away */
+  transition:opacity .3s,grid-template-rows 0s .3s,border-bottom-width 0s .3s}
+.mega>div{overflow:hidden}
+.mega-in{display:flex;justify-content:center;gap:20px;padding:20px var(--px) 40px}
+.mega ul{width:140px;display:flex;flex-direction:column;gap:12px;text-align:center}
+.mega a{font-size:16px;font-weight:500;transition:color .2s}
+.mega a:hover{color:var(--pri)}
+.hd.open .mega{border-bottom-width:1px}
+.hd.open .mega{grid-template-rows:1fr;opacity:1;pointer-events:auto;transition:opacity .1s,grid-template-rows .35s ease}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.dim.on{opacity:1}
+
+/* sitemap */
+.sm{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sm.on{opacity:1;visibility:visible}
+.sm-grid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;padding:clamp(80px,10.42vw,200px) clamp(20px,18.75vw,360px);align-content:start;text-align:center}
+.sm h3{font-size:clamp(24px,2.084vw,40px);font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:clamp(32px,3.125vw,60px)}
+.sm ul{display:flex;flex-direction:column;align-items:center;gap:clamp(20px,1.77vw,34px)}
+.sm li a{display:inline-block;font-size:clamp(16px,1.05vw,20px);font-weight:500;line-height:1.5;color:var(--sub);transition:color .2s}
+.sm li a:hover{color:var(--pri)}
+
+/* family site */
+
+/* top button: hidden at the very top, fades in after scrolling */
+.fam{position:fixed;right:30px;top:calc(50% - 74.5px);z-index:30;display:flex;align-items:stretch;border-radius:27px;overflow:hidden;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background-color .3s,box-shadow .3s}
+.fam.on{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.fam-list{position:relative;width:0;overflow:hidden;transition:width .4s var(--ease-out)}
+.fam.on .fam-list{width:184px}
+.fam-in{position:absolute;top:0;right:0;bottom:0;width:184px;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:24px 20px;white-space:nowrap;font-size:14px;font-weight:500;line-height:1.5;color:var(--sub)}
+.fam-in a{transition:color .2s}.fam-in a:hover{color:var(--pri)}
+.fam-btn{flex:none;width:53px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:149px;padding:28px 16px;transition:background-color .3s,min-height .4s var(--ease-out)}
+.fam.on .fam-btn{background:#f8f8f8;min-height:156px}
+.fam-btn span{writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.fam-btn i{width:15px;height:15px;display:grid;place-items:center}
+.fam-btn img{width:10px;height:10px;display:block;grid-area:1/1;transition:opacity .2s,transform .3s}
+.fam-btn .mi{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .pl{opacity:0;transform:rotate(90deg)}
+.fam.on .fam-btn .mi{opacity:1;transform:none}
+.to-top{position:fixed;right:30px;bottom:40px;z-index:30;width:53px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 28px;border-radius:27px;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s,box-shadow .3s}
+.to-top.on{opacity:1;visibility:visible;transform:none}
+.to-top i{width:15px;height:15px;display:grid;place-items:center}
+.to-top img{width:10px;height:10px;display:block;transition:transform .2s}
+.to-top span{height:28px;text-align:center;writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.to-top:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
+
+/* footer */
+.ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--px);display:flex;flex-direction:column;gap:30px;line-height:1.5}
+.ft-logo{width:204px;height:20px;display:block}
+.ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--sub)}
+.ft-info{margin-top:8px;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ter)}
+.ft-info div,.ft-links{display:flex;flex-wrap:wrap;column-gap:24px;row-gap:4px}
+.ft-links{font-size:13px;color:var(--ter)}
+.ft-links a:nth-child(2){color:var(--sub);font-weight:600}
+.ft-links a:hover{text-decoration:underline}
+.copy{margin-top:4px;font-size:12px;color:var(--qua)}
+
+/* reveal */
+/* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
+.rv.in{opacity:1;transform:none}
+.tl .ln{display:block;overflow:hidden}
+.tl .ln>span{display:inline-block;transform:translateY(110%);transition:transform .9s var(--ease-out)}
+.tl.in .ln>span{transform:none}
+
+
+/* overview page */
+.ov{max-width:1920px;margin-inline:auto;padding:clamp(120px,10.42vw,200px) var(--px);display:flex;flex-direction:column;gap:clamp(120px,10.42vw,200px)}
+.ov p,.ov h1,.ov h2,.ov h3,.ov ul{margin:0}
+.ov h2{font-size:clamp(24px,2.08vw,40px);font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:break-word;min-width:0}
+.ov-t{font-size:clamp(20px,1.46vw,28px);font-weight:600;line-height:1.5;color:var(--ink);overflow-wrap:break-word}
+.ov-d{font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub);overflow-wrap:break-word}
+/* intro */
+.ov-intro{display:flex;flex-direction:column;gap:clamp(48px,4.17vw,80px)}
+.ov-top{display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
+.ov-head{display:flex;flex-direction:column;gap:clamp(40px,4.17vw,80px)}
+.ov h1{font-size:clamp(40px,3.75vw,72px);font-weight:700;line-height:1.4;color:var(--ink);overflow-wrap:break-word;min-width:0}
+.ov-txt{display:flex;flex-direction:column;gap:20px}
+.ov-lead{font-size:clamp(24px,2.08vw,40px);font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:break-word}
+.ov-img{height:clamp(160px,15.63vw,300px);overflow:hidden}
+.ov-img img{width:100%;height:100%;object-fit:cover;display:block}
+.ov-stats{display:flex;gap:clamp(32px,6.25vw,120px)}
+.ov-stats>div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
+.ov-ic{width:100px;height:100px;display:block;margin-bottom:-8px}
+.ov-stats>.rv:nth-child(2){transition-delay:.15s}.ov-stats>.rv:nth-child(3){transition-delay:.3s}
+/* services */
+.ov-svc{position:relative}
+.ov-pin{position:sticky;top:80px;display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
+.ov-one h2{text-align:center}
+.ov-list{list-style:none;padding:0;display:flex;align-items:flex-start;gap:clamp(20px,1.67vw,32px);width:max-content;will-change:transform}
+.ov-row{flex:0 0 clamp(280px,25vw,480px);display:flex;flex-direction:column;gap:20px;min-width:0}
+.ov-row img{width:100%;height:auto;aspect-ratio:12/5;object-fit:cover;display:block}
+.ov-row>div{display:flex;flex-direction:column;gap:20px;min-width:0}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:#f8f8f8;border-radius:8px;padding:4px 16px;font-size:clamp(15px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub)}
+/* one-stop */
+.ov-one{display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
+.ov-circ{display:flex;align-items:center;justify-content:center}
+.ov-circ>i{flex:0 0 clamp(40px,8.33vw,160px);height:1px;background:var(--ink);transform-origin:left;transition:transform .3s linear}
+.ov-circ>div{position:relative;flex:1 1 0;min-width:0;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 clamp(24px,4.17vw,80px);text-align:center}
+.ov-circ svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:rotate(-90deg);pointer-events:none}
+.ov-circ circle{fill:none;stroke:#000;stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset .55s cubic-bezier(.45,0,.35,1)}
+.ov-circ>div>:not(svg){transition:opacity .4s ease,transform .4s var(--ease-out)}
+.js .ov-circ:not(.in)>i{transform:scaleX(0)}
+.js .ov-circ:not(.in) circle{stroke-dashoffset:1}
+.js .ov-circ:not(.in)>div>:not(svg){opacity:0;transform:translateY(10px)}
+.ov-circ>div:nth-child(2) circle{transition-delay:.25s}.ov-circ>div:nth-child(2)>:not(svg){transition-delay:.55s}
+.ov-circ>div:nth-child(3) circle{transition-delay:.7s}.ov-circ>div:nth-child(3)>:not(svg){transition-delay:1s}
+.ov-circ>div:nth-child(4) circle{transition-delay:1.15s}.ov-circ>div:nth-child(4)>:not(svg){transition-delay:1.45s}
+.ov-circ>i:last-child{transition-delay:1.65s}
+
+@media(max-width:1100px){
+  .gnb{display:none}.sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
+  .ov-circ>i{display:none}
+}
+@media(max-width:900px){
+  .ov-stats{flex-direction:column;gap:48px}
+  .ov-circ{flex-direction:column}.ov-circ>div{flex:none;width:min(100%,360px)}.ov-circ>div+div{margin-top:-1px}
+}
+@media(max-width:640px){.ov br{display:none}}
+/* touch / small screens and reduced motion: native horizontal swipe instead of the scroll-linked pin */
+.ov-svc.static .ov-pin{position:static}
+.ov-svc.static .ov-list{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--px) * -1);padding-inline:var(--px);scroll-padding-inline:var(--px);scrollbar-width:none;transform:none!important}
+.ov-svc.static .ov-list::-webkit-scrollbar{display:none}
+.ov-svc.static .ov-row{scroll-snap-align:start}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}.ov-circ>i{transform:none!important}.ov-circ circle{stroke-dashoffset:0!important}.ov-circ>div>*{opacity:1!important;transform:none!important}}
+/* subpages: the 1920 design stops growing; wider screens get side margins */
+.hd-bar{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
+.ft{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
+</style>
+</head>
+<body>
+
+<header class="hd" id="hd">
+  <div class="hd-bar">
+    <a class="logo" href="main2.html" aria-label="PCM KOREA 홈"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <ul class="gnb" id="gnb"></ul>
+    <div class="util"><button id="smOpen" aria-label="사이트맵 열기"><img src="assets/ic-sitemap.svg" width="30" height="30" alt=""></button></div>
+  </div>
+  <div class="mega"><div><div class="mega-in" id="mega"></div></div></div>
+</header>
+<div class="dim" id="dim"></div>
+
+<div class="sm" id="sm" aria-hidden="true">
+  <div class="hd-bar">
+    <a class="logo" href="main2.html"><img src="assets/logo-pcmkorea.svg" alt="PCM KOREA"></a>
+    <div class="util"><button id="smClose" aria-label="사이트맵 닫기"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  </div>
+  <div class="sm-grid" id="smGrid"></div>
+</div>
+
+<div class="fam" id="fam">
+  <div class="fam-list"><div class="fam-in" id="famList"></div></div>
+  <button class="fam-btn" id="famBtn" aria-expanded="false" aria-label="패밀리 사이트"><span>Family Site</span><i><img class="pl" src="assets/ic-plus.svg" alt=""><img class="mi" src="assets/ic-minus.svg" alt=""></i></button>
+</div>
+
+<button class="to-top" id="toTop" aria-label="맨 위로"><i><img src="assets/ic-top.svg" alt=""></i><span>TOP</span></button>
+
+<main id="top">
+  <div class="ov">
+  <section class="ov-intro">
+    <div class="ov-top">
+      <div class="ov-head">
+        <h1 class="tl">We're The Best Partner</h1>
+        <div class="ov-txt">
+          <p class="ov-lead">PCM KOREA는 국내 최초 신용카드 전문가로 구성된 <br>프리미엄 카드 마케팅 대행사입니다.</p>
+          <p class="ov-d">동종업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 기반으로 고객사의 니즈를 충족시키기 위한 지속적인 상품 개발과 <br>전문가들의 체계적인 프로세싱을 통한 전산 시스템 개발 및 가맹점 관리를 보장하는 비즈니스 파트너입니다.</p>
+        </div>
+      </div>
+      <div class="ov-img rv"><img src="assets/ov-banner.jpg" alt="창가로 햇살이 드는 공항 라운지와 야자수 화분" width="3360" height="600"></div>
+    </div>
+    <div class="ov-stats">
+      <div class="rv"><img class="ov-ic" src="assets/ov-ic-cards-stack.svg" alt="" width="100" height="100"><h3 class="ov-t">동종 업계 최대규모의 <br>프리미엄 카드 파트너십</h3><p class="ov-d">국내 메이저 카드사들과 동종 업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 10년 이상 유지하고 있습니다.</p></div>
+      <div class="rv"><img class="ov-ic" src="assets/ov-ic-network.svg" alt="" width="100" height="100"><h3 class="ov-t">국내·외 100여개의 <br>특급 호텔 제휴</h3><p class="ov-d">국내·외 프리미엄 호텔 브랜드와 다양한 호텔 서비스 제휴를 기반으로 시즌별 호텔과 카드사 프로모션을 기획합니다.</p></div>
+      <div class="rv"><img class="ov-ic" src="assets/ov-ic-fan.svg" alt="" width="100" height="100"><h3 class="ov-t">다양한 범주의 <br>마케팅 상품 개발 및 운영</h3><p class="ov-d">프리미엄 라이프 스타일에 걸맞은 마케팅 상품 개발 및 운영과 동시에 체계적인 시장 조사와 신규 제휴처를 확보하고 있습니다.</p></div>
+    </div>
+  </section>
+
+  <div class="ov-svc" id="svc">
+    <div class="ov-pin">
+    <h2 class="tl">PCM이 제공하는<br>프리미엄 마케팅 서비스</h2>
+    <ul class="ov-list" id="svcTrack">
+      <li class="ov-row">
+        <img src="assets/ov-hotel.jpg?v=3" alt="야경이 보이는 호텔 객실" width="960" height="400" loading="lazy">
+        <div><h3 class="ov-t">Hotel</h3><ul class="chips"><li>특급 호텔 발레파킹</li><li>호텔 라운지 무료 음료 서비스</li><li>호텔 스파 및 사우나 바우처</li><li>호텔 클럽라운지 업그레이드</li></ul></div>
+      </li>
+      <li class="ov-row">
+        <img src="assets/ov-dining.jpg" alt="호텔 레스토랑의 파인다이닝 테이블" width="960" height="400" loading="lazy">
+        <div><h3 class="ov-t">Dining</h3><ul class="chips"><li>호텔 뷔페 식사권</li><li>브랜드 커피 1+1</li><li>BE MY GUEST 서비스</li><li>호텔 브런치 및 애프터눈티 이용권</li></ul></div>
+      </li>
+      <li class="ov-row">
+        <img src="assets/ov-airport.jpg" alt="활주로가 보이는 공항 라운지" width="960" height="400" loading="lazy">
+        <div><h3 class="ov-t">Airport</h3><ul class="chips"><li>공항 라운지</li><li>공항 발레파킹</li><li>코트룸 서비스</li><li>공항 내 무료 커피 서비스</li></ul></div>
+      </li>
+      <li class="ov-row">
+        <img src="assets/ov-mobility.jpg" alt="호텔 입구에 세워진 세단" width="960" height="400" loading="lazy">
+        <div><h3 class="ov-t">Mobility</h3><ul class="chips"><li>주차 서비스</li><li>프리미엄 방문 세차 서비스</li><li>렌터카 할인 서비스</li><li>차량 관리 서비스</li></ul></div>
+      </li>
+      <li class="ov-row">
+        <img src="assets/ov-culture.jpg" alt="붉은 좌석이 있는 공연장" width="960" height="400" loading="lazy">
+        <div><h3 class="ov-t">Culture</h3><ul class="chips"><li>공연 바우처 제공</li><li>CGV 시네드쉐프 패키지 이용권</li><li>AI 홈트레이닝 바우처</li><li>온라인 교육 &amp; 자기 개발 할인권</li></ul></div>
+      </li>
+      <li class="ov-row">
+        <img src="assets/ov-shopping.jpg" alt="가방과 화장품이 진열된 부티크" width="960" height="400" loading="lazy">
+        <div><h3 class="ov-t">Shopping</h3><ul class="chips"><li>면세점 바우처</li><li>쇼핑몰 무료 음료 서비스</li><li>화장품 브랜드 바우처</li><li>명품 브랜드 바우처</li><li>프리미엄 아울렛 할인 쿠폰 서비스</li></ul></div>
+      </li>
+      <li class="ov-row">
+        <img src="assets/ov-golf.jpg" alt="맑은 하늘 아래 연못이 있는 골프장" width="960" height="400" loading="lazy">
+        <div><h3 class="ov-t">Golf</h3><ul class="chips"><li>골프 부킹 서비스</li><li>스크린 골프 멤버십 이용권</li><li>클럽라운지 무료 커피 서비스</li><li>골프공 제공 서비스</li></ul></div>
+      </li>
+    </ul>
+    </div>
+  </div>
+
+  <section class="ov-one">
+    <h2 class="tl">상품 관리 및 배송, 플랫폼 구축,<br>CS 까지 원스톱 관리</h2>
+    <div class="ov-circ" id="circ">
+      <i aria-hidden="true"></i>
+      <div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.8" pathLength="1"/></svg><h3 class="ov-t">고객사의 니즈에 맞춘 <br>시스템 개발</h3><p class="ov-d">VAN/PG 전문가들이 고객사 맞춤형 <br>전산 시스템을 구축합니다.</p></div>
+      <div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.8" pathLength="1"/></svg><h3 class="ov-t">개발부터 관리까지 <br>원스톱 운영</h3><p class="ov-d">개발부터 관리까지 원스톱 운영으로 <br>개발 프로세스를 간소화했습니다.</p></div>
+      <div><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.8" pathLength="1"/></svg><h3 class="ov-t">통합 솔루션으로 <br>최적의 VIP 서비스 제공</h3><p class="ov-d">프리미엄 마케팅을 위한 <br>최적의 VIP 서비스를 제공합니다.</p></div>
+      <i aria-hidden="true"></i>
+    </div>
+  </section>
+  </div>
+</main>
+
+<footer class="ft">
+  <div>
+    <img class="ft-logo" src="assets/logo-pcmkorea.svg" alt="PCM KOREA">
+    <p class="ft-co">한국프리미엄카드마케팅(주)</p>
+    <div class="ft-info">
+      <div><span>주소 : 서울시 중구 정동길 14 오송빌딩 3층</span><span>대표자 : 박상만</span><span>사업자등록번호 : 106-86-70069</span></div>
+      <div><span>대표번호 : 070-8832-6303</span><span>FAX : 02-3789-6307</span><span>EMAIL : 25manhun@cardmarketingkorea.com</span></div>
+    </div>
+  </div>
+  <div>
+    <div class="ft-links"><a href="terms2.html">이용약관</a><a href="privacy2.html">개인정보처리방침</a><a href="email-reject2.html">이메일주소 무단수집 거부</a></div>
+    <p class="copy">Copyright ⓒ PCM All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+{
+const MENU=[
+  ['회사 소개',['사업 개요','연혁','주요 고객사','제휴 협력사','오시는 길']],
+  ['마케팅',['운영 사례','제휴처 카테고리']],
+  ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
+  ['컨시어지',['VVIP 컨시어지']]
+];
+const LINKS={'사업 개요':'overview2.html','연혁':'history2.html','주요 고객사':'partners2.html#clients','제휴 협력사':'partners2.html#partners','오시는 길':'location2.html','제휴처 카테고리':'category2.html','운영 사례':'cases2.html','쿠폰 및 바우처':'coupon2.html','인증 서비스':'auth2.html','프리미아':'primia2.html','VVIP 컨시어지':'concierge2.html'};
+const href=s=>LINKS[s]||'#';
+const FAMILY=[
+  ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
+  ['다이닝 바우처','https://hoteldining.co.kr/dining'],
+  ['스파 상품권','https://hoteldining.co.kr/spa'],
+  ['프리미아 주차상품권','https://parkingvoucher.primia.co.kr/']
+];
+const STATS=[['000','개 +','파트너사'],['000','개 +','제휴처'],['000','만원 +','거래 금액'],['17','년','업계 운영 경력']];
+const BIZ=[
+  ['PREMIUM MARKETING','차별화된 프리미엄 마케팅 및<br>서비스 운영 대행','특급 호텔, 고급 레스토랑, 일반 가맹점 등 프리미엄 제휴 상품을<br>기획 및 개발하여 차별화된 마케팅 서비스를 제공합니다.','호텔 다이닝 테이블과 노을 지는 도시 전망'],
+  ['IT SOLUTION','시스템 개발부터<br>가맹점 관리까지 체계적 운영','클라이언트가 원하는 결제 인증 시스템 및 바우처 개발과<br>체계적인 운영으로 신속한 유지관리 서비스를 제공합니다.','결제 인증 시스템을 함께 개발하는 두 사람의 책상'],
+  ['VVIP CONCIERGE','VVIP 고객만을 위한<br>컨시어지 팀 운영','VVIP 고객을 위한 위한 서비스 예약과<br>신속한 문의 접수 및 응대 등 다양한 업무를 지원합니다.','VIP 라운지 테이블 위의 예약 카드']
+];
+const $=id=>document.getElementById(id);
+const hd=$('hd'),dim=$('dim');
+
+// GNB + mega menu
+$('gnb').innerHTML=MENU.map((m,i)=>`<li data-i="${i}"><a class="d1" href="${href(m[1][0])}">${m[0]}</a></li>`).join('');
+$('mega').innerHTML=MENU.map((m,i)=>`<ul data-i="${i}">${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul>`).join('');
+const lis=[...$('gnb').children];
+const setOn=i=>lis.forEach((l,k)=>l.classList.toggle('on',k===i));
+const open=()=>{hd.classList.add('open');dim.classList.add('on')};
+const close=()=>{hd.classList.remove('open');dim.classList.remove('on');setOn(-1)};
+lis.forEach((l,i)=>{l.addEventListener('mouseenter',()=>{open();setOn(i)});l.addEventListener('focusin',()=>{open();setOn(i)})});
+[...$('mega').children].forEach((u,i)=>u.addEventListener('mouseenter',()=>setOn(i)));
+hd.addEventListener('mouseleave',close);
+hd.addEventListener('focusout',e=>{if(!hd.contains(e.relatedTarget))close()});
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+
+// sitemap
+$('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
+const sm=$('sm');
+$('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
+const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+$('smClose').onclick=smClose;
+sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();smClose()}));
+
+// family site
+$('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
+const fam=$('fam');
+$('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
+document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
+
+
+// title line mask reveal (same as the main page)
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.tl').forEach(el=>{
+  el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
+  io.observe(el);
+});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
+// js flag for draw-in states
+document.documentElement.classList.add('js');
+// circles: draw 1 -> 2 -> 3 when the row comes into view
+const circ=$('circ');
+const ioC=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){circ.classList.add('in');ioC.disconnect()}}),{threshold:.35});
+ioC.observe(circ);
+// keep the outline 1px at any circle size (viewBox is 100 units wide)
+const circW=()=>circ.querySelectorAll('div').forEach(d=>{const c=d.querySelector('circle');if(c)c.style.strokeWidth=(100/(d.clientWidth||1)).toFixed(3)});
+circW();addEventListener('resize',circW);
+// services: vertical scroll drives the card track sideways while the block is pinned
+const svc=$('svc'),track=$('svcTrack'),pin=svc.querySelector('.ov-pin');
+let dist=0,pinTop=80,ticking=false;
+const useStatic=()=>reduce||matchMedia('(max-width: 900px)').matches;
+function layoutSvc(){
+  if(useStatic()){svc.classList.add('static');svc.style.height='';pin.style.top='';track.style.transform='';return}
+  svc.classList.remove('static');
+  dist=Math.max(0,track.scrollWidth-svc.clientWidth);
+  // pin the block in the vertical middle of the screen area below the sticky header; never under the header
+  const hdH=$('hd').offsetHeight||80;
+  pinTop=Math.round(Math.max(hdH,hdH+(innerHeight-hdH-pin.offsetHeight)/2));
+  pin.style.top=pinTop+'px';
+  svc.style.height=(pin.offsetHeight+dist)+'px';
+  moveSvc();
+}
+function moveSvc(){
+  ticking=false;if(svc.classList.contains('static'))return;
+  const top=svc.getBoundingClientRect().top-pinTop;
+  const p=Math.min(1,Math.max(0,-top/(svc.offsetHeight-pin.offsetHeight||1)));
+  track.style.transform=`translate3d(${(-p*dist).toFixed(1)}px,0,0)`;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(moveSvc)}},{passive:true});
+addEventListener('resize',layoutSvc);
+addEventListener('load',layoutSvc);
+layoutSvc();
+
+// top button
+const toTop=$('toTop');
+const topBtn=()=>toTop.classList.toggle('on',scrollY>200);
+addEventListener('scroll',topBtn,{passive:true});topBtn();
+toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+
+}
+</script>
+</body>
+</html>

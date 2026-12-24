@@ -23,7 +23,7 @@
 <meta name="claude:search" content="PCM KOREA(한국프리미엄카드마케팅) 홈페이지 리뉴얼 메인페이지의 PC 프로토타입입니다. 메가메뉴 GNB, 스크롤에 따라 커지는 메인 비주얼, 숫자 카운트, 사업영역 소개, 흐르는 고객사·제휴사 로고 띠, 푸터로 구성된 흰 바탕의 기업 사이트 퍼블리싱 시안입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{color-scheme:light;--pri:#00aff1;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
+:root{color-scheme:light;--pri:#a67f36;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#111}
 @property --sub{syntax:"<color>";inherits:true;initial-value:#444}
 *{box-sizing:border-box;min-width:0}
@@ -83,23 +83,36 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .fam-in a{transition:color .2s}.fam-in a:hover{color:var(--pri)}
 .fam-btn{flex:none;width:53px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px;min-height:149px;padding:28px 16px;transition:background-color .3s,min-height .4s var(--ease-out)}
 .fam.on .fam-btn{background:#f8f8f8;min-height:156px}
-.fam-btn span{writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.fam-btn span{writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111;transition:color .3s}
 .fam-btn i{width:15px;height:15px;display:grid;place-items:center}
-.fam-btn img{width:10px;height:10px;display:block;grid-area:1/1;transition:opacity .2s,transform .3s}
+.fam-btn img{width:10px;height:10px;display:block;grid-area:1/1;transition:opacity .2s,transform .3s,filter .3s}
 .fam-btn .mi{opacity:0;transform:rotate(90deg)}
 .fam.on .fam-btn .pl{opacity:0;transform:rotate(90deg)}
 .fam.on .fam-btn .mi{opacity:1;transform:none}
+/* closed button over a dark background: white label and icon */
+html.dark .fam:not(.on) .fam-btn span{color:#fff}
+html.dark .fam:not(.on) .fam-btn .pl{filter:brightness(0) invert(1)}
 .to-top{position:fixed;right:30px;bottom:40px;z-index:30;width:53px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 28px;border-radius:27px;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s,box-shadow .3s}
 .to-top.on{opacity:1;visibility:visible;transform:none}
 .to-top i{width:15px;height:15px;display:grid;place-items:center}
-.to-top img{width:10px;height:10px;display:block;transition:transform .2s}
-.to-top span{height:28px;text-align:center;writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
+.to-top img{width:10px;height:10px;display:block;transition:transform .2s,filter .3s}
+.to-top span{height:28px;text-align:center;writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111;transition:color .3s}
+.to-top.inv span{color:#fff}
+.to-top.inv img{filter:brightness(0) invert(1)}
 .to-top:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
 
 /* hero */
 .hero{padding:clamp(120px,10.42vw,200px) var(--px) clamp(120px,10.42vw,200px)}
 .hero h1{font-size:clamp(40px,3.75vw,72px);font-weight:700;line-height:1.4;text-align:center}
 .hero .lead{margin-top:24px;font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub);text-align:center}
+/* title: letters rise one after another inside their word's mask; the copy fades up .7s later (same as main2.html) */
+.hero h1 .w{display:inline-block;white-space:nowrap;clip-path:inset(0)}
+.hero h1 .c{display:inline-block}
+.js .hero:not(.tx) :is(h1,.lead){visibility:hidden}
+.js .hero.tx .c{animation:hero-char 1.1s cubic-bezier(.4,0,.2,1) calc(var(--n) * .04s) backwards}
+.js .hero.tx .lead{animation:hero-lead 1.1s cubic-bezier(.4,0,.2,1) .7s backwards}
+@keyframes hero-char{from{opacity:0;transform:translateY(100%)}}
+@keyframes hero-lead{from{opacity:0;transform:translateY(30px)}}
 .kv-wrap{margin:60px calc(var(--px) * -1) 0;height:min(760px,56.25vw)}
 .kv{height:100%;overflow:hidden;display:flex;align-items:center}
 .kv img{display:block;flex:none;width:100%;height:auto;will-change:transform}
@@ -187,6 +200,7 @@ html.dark main .more img{filter:invert(1)}
 .hd-bar{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
 .ft{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -217,8 +231,8 @@ html.dark main .more img{filter:invert(1)}
 
 <main id="top">
   <section class="hero">
-    <h1 class="tl">비즈니스의 품격을 높이는<br>프리미엄 카드 마케팅</h1>
-    <p class="lead rv">동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로<br>비즈니스의 가치를 극대화합니다.</p>
+    <h1>비즈니스의 품격을 높이는<br>프리미엄 카드 마케팅</h1>
+    <p class="lead">동종 업계 최대 규모의 프리미엄 마케팅 운영 역량으로<br>비즈니스의 가치를 극대화합니다.</p>
     <div class="kv-wrap" id="kvWrap"><div class="kv" id="kv"><img src="assets/main-visual-2.jpg" width="2000" height="1125" alt="호텔 라운지 메인 비주얼" fetchpriority="high"></div></div>
   </section>
 
@@ -364,6 +378,12 @@ document.querySelectorAll('.tl').forEach(el=>{
 });
 document.querySelectorAll('.rv,.tl').forEach(el=>io.observe(el));
 
+// main title: split into letters, then play once on load
+const hero=document.querySelector('.hero'),heroH=hero.querySelector('h1');let heroN=0;
+heroH.setAttribute('aria-label',heroH.innerHTML.replace(/<br\s*\/?>/gi,' '));
+heroH.innerHTML=heroH.innerHTML.split(/<br\s*\/?>/i).map(l=>l.trim().split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="c" style="--n:${heroN++}">${c}</span>`).join('')}</span>`).join(' ')).join('<br>');
+setTimeout(()=>hero.classList.add('tx'),reduce?0:200);
+
 // white <-> black background while the business sections hold the middle of the viewport
 const bizWrap=$('bizList');
 const theme=()=>{const r=bizWrap.getBoundingClientRect(),m=innerHeight*.5;document.documentElement.classList.toggle('dark',r.top<m&&r.bottom>m)};
@@ -391,8 +411,11 @@ requestAnimationFrame(tick);
 
 // top button
 const toTop=$('toTop');
-const topBtn=()=>toTop.classList.toggle('on',scrollY>200);
-addEventListener('scroll',topBtn,{passive:true});topBtn();
+// white label over dark areas: the black business stretch, except where the white logo cards already pass under the button
+const topBtn=()=>{toTop.classList.toggle('on',scrollY>200);
+  const rows=document.querySelector('.ptn-rows').getBoundingClientRect();
+  toTop.classList.toggle('inv',document.documentElement.classList.contains('dark')&&rows.top>innerHeight-40)};
+addEventListener('scroll',topBtn,{passive:true});addEventListener('resize',topBtn);topBtn();
 toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
 // business images: 125% -> 100% inside their frame, over the stretch where the frame rises from the bottom of the viewport to 30% from the top

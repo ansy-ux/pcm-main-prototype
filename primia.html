@@ -117,6 +117,12 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 
 
 /* primia page */
+/* white -> black page background at the download section (same as the main page) */
+body{background:var(--bg,#fff);transition:background-color .7s ease}
+html.dark{--bg:#000}
+html.dark .pr{--ink:#fff;--sub:var(--sub-w)}
+/* text colour runs once, through the tokens, and finishes ahead of the .7s background */
+.pr{color:var(--ink);transition:--ink .35s ease,--sub .35s ease}
 /* hero: the 1920x955 design is scaled by --u (1px at 1920, never below .56px so phones keep a readable crop) */
 .pr-hero{--u:clamp(.56px,100vw / 1920,1px);position:relative;overflow:hidden;background:#000;color:#fff}
 .pr-stage{position:relative;width:calc(1920 * var(--u));height:calc(955 * var(--u));left:50%;transform:translateX(-50%)}
@@ -134,7 +140,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .pr-copy{left:0;right:0;top:calc(200 * var(--u));display:flex;flex-direction:column;gap:clamp(12px,1.04vw,20px);text-align:center}
 .pr h1,.pr h2{font-size:clamp(28px,2.92vw,56px);font-weight:700;line-height:1.4;overflow-wrap:break-word}
 .pr-d{font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub);overflow-wrap:break-word}
-.pr-hero .pr-d,.pr-dl .pr-d{color:var(--sub-w)}
+.pr-hero .pr-d{color:var(--sub-w)}
 .pr-hd{display:flex;flex-direction:column;gap:20px}
 .pr-sec{max-width:1920px;margin-inline:auto;padding:clamp(100px,10.42vw,200px) var(--px);display:flex;flex-direction:column;gap:clamp(36px,2.71vw,52px)}
 /* features: the phone is sized against its card, so every card keeps the 396x380 proportions */
@@ -144,7 +150,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .pr-scr img{display:block;box-sizing:content-box;width:52.53cqw;height:auto;margin:12.05cqw auto 0;border:1.6cqw solid #111;border-bottom:0;border-radius:9.57cqw 9.57cqw 0 0}
 .pr-feat h3{font-size:clamp(22px,1.46vw,28px);font-weight:600;line-height:1.5;color:var(--ink);margin-bottom:8px}
 /* benefits: auto-flowing belt, drag to move (same as the main page logos) */
-.pr-ben{padding-bottom:clamp(100px,10.42vw,200px);display:flex;flex-direction:column;gap:clamp(36px,2.71vw,52px)}
+.pr-ben{padding-bottom:clamp(60px,5.21vw,100px);display:flex;flex-direction:column;gap:clamp(36px,2.71vw,52px)}
 .pr-ben .pr-hd{width:100%;max-width:1920px;margin-inline:auto;padding:0 var(--px)}
 .track{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .track.drag{cursor:grabbing}
@@ -156,9 +162,10 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .pr-ben li h3{font-size:clamp(20px,1.46vw,28px);font-weight:600}
 .pr-ben li p{font-size:clamp(15px,.94vw,18px);font-weight:500;color:var(--sub-w)}
 /* download */
-.pr-dl{background:#000;color:#fff;padding:clamp(80px,6.25vw,120px) var(--px);display:flex;flex-direction:column;align-items:center;gap:clamp(36px,2.71vw,52px);text-align:center}
+.pr-dl{padding:clamp(60px,5.21vw,100px) var(--px) clamp(100px,10.42vw,200px);display:flex;flex-direction:column;align-items:center;gap:clamp(36px,2.71vw,52px);text-align:center}
 .pr-dl .pr-hd{align-items:center}
-.pr-dl .pr-hd img{width:94px;height:20px;display:block}
+.pr-dl .pr-hd img{width:94px;height:20px;display:block;filter:invert(1);transition:filter .35s ease}
+html.dark .pr-dl .pr-hd img{filter:none}
 .pr-qr{width:144px;height:144px;padding:8px;background:#fff;border:4px solid #eee;display:block}
 .pr-app{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
 .pr-app a{display:flex;align-items:center;gap:10px;height:40px;padding:8px 16px;border:1px solid #444;background:#000;font-size:16px;font-weight:500;line-height:1.5;color:var(--sub-w);transition:border-color .2s,color .2s}
@@ -302,7 +309,7 @@ const MENU=[
   ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
   ['컨시어지',['VVIP 컨시어지']]
 ];
-const LINKS={'사업 개요':'overview.html','연혁':'history.html','주요 고객사':'partners.html#clients','제휴 협력사':'partners.html#partners','오시는 길':'location.html','제휴처 카테고리':'category.html','운영 사례':'cases.html','쿠폰 및 바우처':'coupon.html','인증 서비스':'auth.html','프리미아':'primia.html'};
+const LINKS={'사업 개요':'overview.html','연혁':'history.html','주요 고객사':'partners.html#clients','제휴 협력사':'partners.html#partners','오시는 길':'location.html','제휴처 카테고리':'category.html','운영 사례':'cases.html','쿠폰 및 바우처':'coupon.html','인증 서비스':'auth.html','프리미아':'primia.html','VVIP 컨시어지':'concierge.html'};
 const href=s=>LINKS[s]||'#';
 const FAMILY=[
   ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
@@ -367,6 +374,11 @@ const parallax=()=>{
   praf=py===goal?0:requestAnimationFrame(parallax);
 };
 if(!reduce){addEventListener('scroll',()=>{if(!praf)praf=requestAnimationFrame(parallax)},{passive:true});parallax()}
+
+// white -> black background once the download section reaches the middle of the viewport
+const dl=document.querySelector('.pr-dl');
+const theme=()=>document.documentElement.classList.toggle('dark',dl.getBoundingClientRect().top<innerHeight*.5);
+addEventListener('scroll',theme,{passive:true});addEventListener('resize',theme);theme();
 
 // benefit belt: slow auto-flow, drag to move left/right (same as the main page logos); three copies keep wide screens filled
 const el=$('belt'),track=el.parentElement,SPEED=34,COPIES=3;

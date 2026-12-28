@@ -136,8 +136,8 @@ main{--hh:max(100vh,500px);--hh:max(100svh,500px);--ip:clamp(120px,10.42vw,200px
 .hero-sl img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-sl::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3)}
 .js .hero:not(.go) .hero-sl{visibility:hidden}
-/* the wipe has a feathered lower edge half a screen tall, so each column melts in instead of cutting in */
-.js .hero.go .hero-sl{-webkit-mask:linear-gradient(#000 40%,transparent 60%) 0 0/100% 250% no-repeat;mask:linear-gradient(#000 40%,transparent 60%) 0 0/100% 250% no-repeat;animation:hero-wipe 2.1s cubic-bezier(.45,.05,.2,1) calc(var(--i) * .2s) backwards}
+/* the wipe has a feathered lower edge a tenth of the screen tall, so each column melts in instead of cutting in */
+.js .hero.go .hero-sl{-webkit-mask:linear-gradient(#000 47.62%,transparent 52.38%) 0 0/100% 210% no-repeat;mask:linear-gradient(#000 47.62%,transparent 52.38%) 0 0/100% 210% no-repeat;animation:hero-wipe 2.1s cubic-bezier(.45,.05,.2,1) calc(var(--i) * .2s) backwards}
 @keyframes hero-wipe{from{-webkit-mask-position:0 100%;mask-position:0 100%}}
 .hero-tx{display:flex;flex-direction:column;gap:clamp(20px,2.08vw,40px);text-align:center;color:#fff}
 .intro .hero-tx{color:#111}

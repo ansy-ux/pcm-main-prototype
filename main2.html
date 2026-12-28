@@ -130,8 +130,6 @@ main{--hh:max(100vh,500px);--hh:max(100svh,500px);--ip:clamp(120px,10.42vw,200px
 .js .hero-tx.tx .lead{animation:hero-lead 1.1s cubic-bezier(.4,0,.2,1) .7s backwards}
 @keyframes hero-char{from{opacity:0;transform:translateY(100%)}}
 @keyframes hero-lead{from{opacity:0;transform:translateY(30px)}}
-/* 1px dividers between the four columns on the black start screen; the picture covers them as it comes down */
-.hero::before{--l:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.15));content:"";position:absolute;inset:0;background:var(--l) 25% 0/1px 100% no-repeat,var(--l) 50% 0/1px 100% no-repeat,var(--l) 75% 0/1px 100% no-repeat}
 .hero-sl{--i:0;position:absolute;inset:0;clip-path:inset(0 calc(75% - var(--i) * 25% - .06%) 0 calc(var(--i) * 25%))}
 .hero-sl img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-sl::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3)}

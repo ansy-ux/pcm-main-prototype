@@ -161,11 +161,8 @@ html.dark .ptn-rows{opacity:0} /* dark logos have no card behind them: hidden wh
 .track.drag{cursor:grabbing}
 .track img{-webkit-user-drag:none;pointer-events:none}
 .belt{--gap:16px;display:flex;gap:var(--gap);width:max-content;will-change:transform}
-.card{position:relative;flex:none;width:190px;height:95px;padding:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.lg{position:relative;flex:none}
-.lg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.lg .crop{position:absolute;inset:0;overflow:hidden}
-.lg .crop img{position:absolute;max-width:none;display:block}
+.card{position:relative;flex:none;width:190px;height:95px;padding:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.lg{display:block;width:100%;height:100%;object-fit:contain}
 
 /* footer */
 .ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--px);display:flex;flex-direction:column;gap:30px;line-height:1.5}
@@ -296,26 +293,10 @@ const BIZ=[
   ['IT SOLUTION','시스템 개발부터<br>가맹점 관리까지 체계적 운영','클라이언트가 원하는 결제 인증 시스템 및 바우처 개발과<br>체계적인 운영으로 신속한 유지관리 서비스를 제공합니다.','결제 인증 시스템을 함께 개발하는 두 사람의 책상'],
   ['VVIP CONCIERGE','VVIP 고객만을 위한<br>컨시어지 팀 운영','VVIP 고객을 위한 위한 서비스 예약과<br>신속한 문의 접수 및 응대 등 다양한 업무를 지원합니다.','VIP 라운지 테이블 위의 예약 카드']
 ];
-// [file, w, h, crop{w,h,l,t} in %]
-const CLIENTS=[
-  ['c-be195f37750b1c80.png',100,100],['c-6e1212e40a0c2a33.png',202,52],['c-dc6ee3f24b0de442.svg',224,31,null,1],
-  ['c-4e37a18143add07a.png',140,84],['c-8b8847169e5b40dd.png',186,44,[114.7,262.64,-14.7,-162.64]],['c-f05f920bb7e18435.svg',220,36,null,1],
-  ['c-9d01cc30d550c750.png',222,44],['c-f72a8209e2cd4af9.png',162,41.186],['c-f9ba275e2113c004.png',200,47],
-  ['c-441273d330628612.png',226,33],['c-9b2a1a4c500e1a86.png',170,38.636],['c-0f262b3d3f2e2e5c.png',200,53],
-  ['c-65ea46a39e90cf63.png',200,52.25],['c-129ba8e7c800f91c.png',203,38],['c-8a4888af404b601a.svg',192,52,null,1]
-];
-const PARTNERS=[
-  ['p-e83f7066fa269585.png',220,37],['p-76140a9b79c47fc5.png',200,57],['p-542b26675687d523.png',184,115.307],
-  ['p-d6c75430da64a257.png',240,113],['p-68112ddfbfbf55a9.png',224,29],['p-12c7a39dab098bdb.png',108,114],
-  ['p-56b5de5d5be78464.png',214,59],['p-e94f56d4957b5347.png',196,196],['p-0e08ba9622fbaefb.png',238,131],
-  ['p-9a77cc45e7d0a0f7.svg',184,36,null,1],['p-4529475d3d43b1cf.png',292,292],['p-69239f5c461379a0.png',142,62],
-  ['p-7e25b62eded1e6cd.png',224,116.11,[119.54,100,-9.77,-0.44]],['p-d442743586fec4b4.png',205,205],
-  ['p-4a0ee0fedcc1ba51.png',240,193,[185.83,100.21,-36.65,0.16]],['p-31e4548e16ec4c62.png',88,103.128],
-  ['p-22995345d99c00f6.png',292,111],['p-156a40f57fbbfec7.png',226,62.246],
-  ['p-f62bef33ade3f87d.png',242,25,[122.76,256.67,0,0]],['p-a8448ddbe39476f8.png',222,77],
-  ['p-842a663967f66ded.png',446,191],['p-3a44e07e5102a16a.png',310,155],['p-0405b70d0f8fc8ec.png',225,225],
-  ['p-cea44e9918da7dad.png',225,225,[100,100,0,1.71]],['p-db8acaef5705c383.png',212,75],['p-a94907be662bdc08.png',252,43]
-];
+// logos: 480x240 transparent images, all on the same 2:1 canvas
+const logos=(k,n)=>Array.from({length:n},(_,i)=>`assets/logo-${k}${String(i+1).padStart(2,'0')}.webp`);
+const CLIENTS=logos('c',15);
+const PARTNERS=logos('p',26);
 
 const $=id=>document.getElementById(id);
 const hd=$('hd'),dim=$('dim');
@@ -355,11 +336,7 @@ $('stats').innerHTML=STATS.map(s=>`<div class="stat rv"><div class="num"><b data
 $('bizList').innerHTML=BIZ.map((b,i)=>`<section class="biz"><div class="biz-img"><img src="assets/biz-${i+1}.jpg?v=2" alt="${b[3]}" loading="lazy"></div><div class="biz-txt"><div><p class="eyebrow tl">${b[0]}</p><h2 class="tl">${b[1]}</h2><p class="desc rv">${b[2]}</p></div><a class="more rv" href="#">자세히 보기<span><img src="assets/ic-arrow.svg" alt=""></span></a></div></section>`).join('');
 
 // logo belts (duplicated for seamless loop)
-const card=([f,w,h,c,svg])=>{
-  const inner=c?`<div class="crop"><img src="assets/${f}" alt="" style="width:${c[0]}%;height:${c[1]}%;left:${c[2]}%;top:${c[3]}%"></div>`:`<img src="assets/${f}" alt=""${svg?' style="object-fit:fill"':''}>`;
-  const s=95/140; // cards scaled from 280x140 to 190x95, logos keep their proportions
-  return `<div class="card"><div class="lg" style="width:${(w*s).toFixed(2)}px;height:${(h*s).toFixed(2)}px">${inner}</div></div>`;
-};
+const card=f=>`<div class="card"><img class="lg" src="${f}" alt="" width="480" height="240"></div>`;
 const belt=(el,list)=>{const h=list.map(card).join('');el.innerHTML=h+h;el.querySelectorAll('.card').forEach((c,i)=>{if(i>=list.length)c.setAttribute('aria-hidden','true')})};
 belt($('beltC'),CLIENTS);belt($('beltP'),PARTNERS);
 

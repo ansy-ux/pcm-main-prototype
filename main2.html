@@ -29,7 +29,7 @@
 :root{color-scheme:light;--serif:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,Batang,serif;--pri:#a67f36;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#111}
 @property --sub{syntax:"<color>";inherits:true;initial-value:#444}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;letter-spacing:-.02em}
 html{scroll-behavior:smooth;scrollbar-gutter:stable}
 body{margin:0;background:var(--bg,#fff);transition:background-color .7s ease;color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
 a{color:inherit;text-decoration:none}
@@ -184,6 +184,9 @@ html.dark main .more img{filter:invert(1)}
 .ptn-hd{padding:0 var(--px);display:flex;flex-direction:column;gap:16px;line-height:1.5}
 .ptn-hd h2{font-size:clamp(28px,2.08vw,40px);font-family:var(--serif);font-weight:300;letter-spacing:-.03em;color:var(--ink)}
 @media(max-width:640px){.biz h2,.ptn-hd h2{font-size:clamp(20px,6.67vw,28px)}} /* serif is wider: keeps the titles on two lines */
+/* serif glyphs at 98% width; each keeps its own aligned edge */
+.hero-tx .h,.num b,.biz h2,.ptn-hd h2{scale:.98 1;transform-origin:0 50%}.hero-tx .h{transform-origin:50% 50%}.num b{transform-origin:100% 50%}
+.num b{letter-spacing:0}.hero-tx .h *,.biz h2 *,.ptn-hd h2 *{letter-spacing:inherit}
 .ptn-hd .desc{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub)}
 .track{overflow:hidden}
 /* belts are moved by JS: auto-flow + drag */

@@ -136,8 +136,9 @@ main{--hh:max(100vh,500px);--hh:max(100svh,500px);--ip:clamp(120px,10.42vw,200px
 .hero-sl img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-sl::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.3)}
 .js .hero:not(.go) .hero-sl{visibility:hidden}
-.js .hero.go .hero-sl{animation:hero-wipe 1.5s cubic-bezier(.45,0,.25,1) calc(var(--i) * .22s) backwards}
-@keyframes hero-wipe{from{clip-path:inset(0 calc(75% - var(--i) * 25% - .06%) 100% calc(var(--i) * 25%))}}
+/* the wipe has a feathered lower edge half a screen tall, so each column melts in instead of cutting in */
+.js .hero.go .hero-sl{-webkit-mask:linear-gradient(#000 40%,transparent 60%) 0 0/100% 250% no-repeat;mask:linear-gradient(#000 40%,transparent 60%) 0 0/100% 250% no-repeat;animation:hero-wipe 2.1s cubic-bezier(.45,.05,.2,1) calc(var(--i) * .2s) backwards}
+@keyframes hero-wipe{from{-webkit-mask-position:0 100%;mask-position:0 100%}}
 .hero-tx{display:flex;flex-direction:column;gap:clamp(20px,2.08vw,40px);text-align:center;color:#fff}
 .intro .hero-tx{color:#111}
 .hero-tx .h{font-size:clamp(34px,min(4.17vw,8vh),80px);font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.4}
@@ -482,7 +483,7 @@ const pinH=()=>document.querySelector('main').style.setProperty('--th',txW.offse
 pinH();new ResizeObserver(pinH).observe(txW);
 const heroText=()=>[txW,txB].forEach(e=>e.classList.add('tx'));
 let started=false;
-const heroGo=()=>{if(started)return;started=true;hero.classList.add('go');setTimeout(heroText,reduce?0:1300)};
+const heroGo=()=>{if(started)return;started=true;hero.classList.add('go');setTimeout(heroText,reduce?0:1500)};
 const heroImg=hero.querySelector('img');
 heroImg.decode().then(heroGo,heroGo);setTimeout(heroGo,4000);
 }

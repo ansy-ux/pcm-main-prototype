@@ -122,6 +122,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .ov h2{font-size:clamp(24px,2.08vw,40px);font-weight:700;line-height:1.5;color:var(--ink);overflow-wrap:break-word;min-width:0}
 .ov-t{font-size:clamp(20px,1.46vw,28px);font-weight:600;line-height:1.5;color:var(--ink);overflow-wrap:break-word}
 .ov-d{font-size:clamp(16px,.94vw,18px);font-weight:500;line-height:1.5;color:var(--sub);overflow-wrap:break-word}
+.yrs{display:inline-block;min-width:2ch;text-align:right;font-variant-numeric:tabular-nums} /* the line does not shift while counting */
 /* intro */
 .ov-intro{display:flex;flex-direction:column;gap:clamp(48px,4.17vw,80px)}
 .ov-top{display:flex;flex-direction:column;gap:clamp(32px,2.71vw,52px)}
@@ -222,7 +223,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
       <div class="ov-img rv"><img src="assets/ov-banner.jpg" alt="창가로 햇살이 드는 공항 라운지와 야자수 화분" width="3360" height="600"></div>
     </div>
     <div class="ov-stats">
-      <div class="rv"><img class="ov-ic" src="assets/ov-ic-cards-stack.svg" alt="" width="100" height="100"><h3 class="ov-t">동종 업계 최대규모의 <br>프리미엄 카드 파트너십</h3><p class="ov-d">국내 메이저 카드사들과 동종 업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 10년 이상 유지하고 있습니다.</p></div>
+      <div class="rv"><img class="ov-ic" src="assets/ov-ic-cards-stack.svg" alt="" width="100" height="100"><h3 class="ov-t">동종 업계 최대규모의 <br>프리미엄 카드 파트너십</h3><p class="ov-d">국내 메이저 카드사들과 동종 업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 <span class="yrs" id="yrs">16</span>년 이상 유지하고 있습니다.</p></div>
       <div class="rv"><img class="ov-ic" src="assets/ov-ic-network.svg" alt="" width="100" height="100"><h3 class="ov-t">국내·외 100여개의 <br>특급 호텔 제휴</h3><p class="ov-d">국내·외 프리미엄 호텔 브랜드와 다양한 호텔 서비스 제휴를 기반으로 시즌별 호텔과 카드사 프로모션을 기획합니다.</p></div>
       <div class="rv"><img class="ov-ic" src="assets/ov-ic-fan.svg" alt="" width="100" height="100"><h3 class="ov-t">다양한 범주의 <br>마케팅 상품 개발 및 운영</h3><p class="ov-d">프리미엄 라이프 스타일에 걸맞은 마케팅 상품 개발 및 운영과 동시에 체계적인 시장 조사와 신규 제휴처를 확보하고 있습니다.</p></div>
     </div>
@@ -346,6 +347,16 @@ document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.r
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
 
 
+// years in business, same rule as the main page: founded 2010-02, goes up every February 1
+const careerYears=(d=new Date())=>d.getFullYear()-2010-(d.getMonth()<1?1:0);
+$('yrs').textContent=$('yrs').dataset.to=careerYears();
+const count=el=>{
+  const t=el.dataset.to;if(!/^\d+$/.test(t)||/^0+$/.test(t)||reduce)return;
+  const n=+t,st=performance.now(),d=700;
+  const step=now=>{const p=Math.min(1,(now-st)/d);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(step)};
+  el.textContent='0';requestAnimationFrame(step);
+};
+
 // title line mask reveal (same as the main page)
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.tl').forEach(el=>{
@@ -353,7 +364,7 @@ document.querySelectorAll('.tl').forEach(el=>{
   io.observe(el);
 });
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.15});
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(count);io2.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
 // js flag for draw-in states
 document.documentElement.classList.add('js');

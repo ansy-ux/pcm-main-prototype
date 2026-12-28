@@ -150,7 +150,8 @@ html.dark main .more img{filter:invert(1)}
 
 /* partners */
 .ptn{padding:200px 0;display:flex;flex-direction:column;gap:40px}
-.ptn-rows{display:flex;flex-direction:column;gap:20px}
+.ptn-rows{display:flex;flex-direction:column;gap:20px;transition:opacity .7s ease}
+html.dark .ptn-rows{opacity:0} /* dark logos have no card behind them: hidden while the page is black */
 .ptn-hd{padding:0 var(--px);display:flex;flex-direction:column;gap:16px;line-height:1.5}
 .ptn-hd h2{font-size:clamp(28px,2.08vw,40px);font-weight:700;color:var(--ink)}
 .ptn-hd .desc{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub)}
@@ -160,7 +161,7 @@ html.dark main .more img{filter:invert(1)}
 .track.drag{cursor:grabbing}
 .track img{-webkit-user-drag:none;pointer-events:none}
 .belt{--gap:16px;display:flex;gap:var(--gap);width:max-content;will-change:transform}
-.card{position:relative;flex:none;width:190px;height:95px;padding:10px;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.card{position:relative;flex:none;width:190px;height:95px;padding:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .lg{position:relative;flex:none}
 .lg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .lg .crop{position:absolute;inset:0;overflow:hidden}

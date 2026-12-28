@@ -22,8 +22,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <meta name="claude:search" content="PCM KOREA(한국프리미엄카드마케팅) 홈페이지 리뉴얼 메인페이지 시안2입니다. 메가메뉴 GNB, 4등분으로 나타나는 전체 화면 메인 비주얼, 숫자 카운트, 사업영역 소개, 흐르는 고객사·제휴사 로고 띠, 푸터로 구성된 흰 바탕의 기업 사이트 퍼블리싱 시안입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;900&display=swap">
 <style>
-:root{color-scheme:light;--pri:#a67f36;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
+:root{color-scheme:light;--serif:"Noto Serif KR","Nanum Myeongjo",AppleMyungjo,Batang,serif;--pri:#a67f36;--ink:#111;--sub:#444;--ter:#767676;--qua:#aaa;--ink-w:#fff;--sub-w:rgba(255,255,255,.8);--ter-w:rgba(255,255,255,.6);--qua-w:rgba(255,255,255,.4);--line:#eee;--px:clamp(20px,6.25vw,120px);--pw:clamp(20px,13.54vw,260px)}
 @property --ink{syntax:"<color>";inherits:true;initial-value:#111}
 @property --sub{syntax:"<color>";inherits:true;initial-value:#444}
 *{box-sizing:border-box;min-width:0}
@@ -137,7 +140,7 @@ main{--hh:max(100vh,500px);--hh:max(100svh,500px);--ip:clamp(120px,10.42vw,200px
 @keyframes hero-wipe{from{clip-path:inset(0 calc(75% - var(--i) * 25% - .06%) 100% calc(var(--i) * 25%))}}
 .hero-tx{display:flex;flex-direction:column;gap:clamp(20px,2.08vw,40px);text-align:center;color:#fff}
 .intro .hero-tx{color:#111}
-.hero-tx .h{font-size:clamp(34px,min(4.17vw,8vh),80px);font-weight:700;line-height:1.4}
+.hero-tx .h{font-size:clamp(34px,min(4.17vw,8vh),80px);font-family:var(--serif);font-weight:300;letter-spacing:-.03em;line-height:1.4}
 .hero-tx .lead{font-size:clamp(16px,1.05vw,20px);font-weight:600;line-height:1.5;color:rgba(255,255,255,.8)}
 .intro .hero-tx .lead{color:#444}
 @media(max-width:640px){.hero-tx .h{font-size:clamp(26px,8vw,34px)}.hero-tx .lead{font-size:clamp(13px,4vw,16px)}}
@@ -150,7 +153,7 @@ main{--hh:max(100vh,500px);--hh:max(100svh,500px);--ip:clamp(120px,10.42vw,200px
 .stats{margin-top:80px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
 .stat{text-align:right}
 .num{display:flex;justify-content:flex-end;align-items:center;gap:4px;line-height:1.5}
-.num b{font-size:clamp(56px,5.2vw,100px);font-weight:700;font-variant-numeric:tabular-nums}
+.num b{font-size:clamp(56px,5.2vw,100px);font-family:var(--serif);font-weight:900;font-variant-numeric:tabular-nums}
 .num i{font-style:normal;font-size:clamp(18px,1.46vw,28px);font-weight:600;padding-top:40px}
 .stat p{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub);line-height:1.5}
 
@@ -165,7 +168,7 @@ main{--hh:max(100vh,500px);--hh:max(100svh,500px);--ip:clamp(120px,10.42vw,200px
 .biz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform .5s cubic-bezier(.22,1,.36,1);will-change:transform}
 .biz-txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:60px;padding-right:var(--pw)}
 .eyebrow{font-size:20px;font-weight:600;color:var(--pri);line-height:1.5}
-.biz h2{margin-top:16px;font-size:clamp(28px,2.08vw,40px);font-weight:700;line-height:1.5}
+.biz h2{margin-top:16px;font-size:clamp(28px,2.08vw,40px);font-family:var(--serif);font-weight:300;letter-spacing:-.03em;line-height:1.5}
 .biz .desc{margin-top:16px;font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub);line-height:1.5}
 .more{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:500;line-height:1.5;align-self:flex-start;transition:gap .25s var(--ease-out)}
 .more span{display:flex;padding:6px;border-radius:14px;background:var(--ink);transition:background-color .2s}
@@ -179,7 +182,8 @@ html.dark main .more img{filter:invert(1)}
 .ptn{padding:200px 0;display:flex;flex-direction:column;gap:40px}
 .ptn-rows{display:flex;flex-direction:column;gap:20px}
 .ptn-hd{padding:0 var(--px);display:flex;flex-direction:column;gap:16px;line-height:1.5}
-.ptn-hd h2{font-size:clamp(28px,2.08vw,40px);font-weight:700;color:var(--ink)}
+.ptn-hd h2{font-size:clamp(28px,2.08vw,40px);font-family:var(--serif);font-weight:300;letter-spacing:-.03em;color:var(--ink)}
+@media(max-width:640px){.biz h2,.ptn-hd h2{font-size:clamp(20px,6.67vw,28px)}} /* serif is wider: keeps the titles on two lines */
 .ptn-hd .desc{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub)}
 .track{overflow:hidden}
 /* belts are moved by JS: auto-flow + drag */

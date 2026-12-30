@@ -1,11 +1,11 @@
-/* 시안2 mobile (Figma "시안2" *-mo screens, 375 wide). Loaded after each page's own styles; applies up to 640px, except the sitemap family site button (up to 1100px).
-   Titles scale down only on screens narrower than 375. --bh: banner height, 335x160 in the design */
+/* 시안2 모바일 스타일 (피그마 시안2의 *-mo 화면, 폭 375 기준). 각 페이지의 스타일 다음에 불러오며 640px 이하에 적용. 사이트맵의 패밀리사이트 버튼만 1100px 이하까지 적용.
+   제목은 375보다 좁은 화면에서만 작아짐. --bh: 배너 높이 (디자인 기준 335x160) */
 .nb{white-space:nowrap}
-/* phones get their own crops (assets/mo-*.webp), taken from the mobile screens */
+/* 모바일 전용 이미지(assets/mo-*.webp). 모바일 시안에서 잘라낸 이미지 */
 picture{display:contents}picture source{display:none}
 .hist-img picture:first-child img{opacity:1}
 
-/* family site button in the sitemap, on the widths where the side button is hidden. The box opens upwards over the menu */
+/* 사이트맵 안의 패밀리사이트 버튼. 옆쪽 고정 버튼이 숨겨지는 폭에서 표시. 목록은 메뉴 위로 펼쳐짐 */
 .smf{display:none}
 @media(max-width:1100px){
 .smf{display:block;flex:none;align-self:flex-end;position:sticky;bottom:30px;width:180px;height:53px;margin:0 20px 30px;pointer-events:none}
@@ -27,10 +27,10 @@ picture{display:contents}picture source{display:none}
 
 @media(max-width:640px){
 :root{--px:20px;--bh:calc((100vw - 40px) * .4776);--t28:min(28px,7.47vw)}
-/* no single word left alone on the last line */
+/* 마지막 줄에 단어 하나만 남지 않게 처리 */
 main p,main li,.case-hd h2{text-wrap:pretty}
 
-/* header, sitemap, footer */
+/* 헤더, 사이트맵, 푸터 */
 .hd-bar{height:60px;padding:10px 20px}
 .logo,.logo img{width:143px}
 .logo img{height:14px}
@@ -47,12 +47,12 @@ main p,main li,.case-hd h2{text-wrap:pretty}
 .ft-info div:first-child span:first-child{flex-basis:100%}
 .copy{margin-top:8px}
 
-/* shared "view" button */
+/* 공통 "자세히 보기" 버튼 */
 .more{font-size:14px}
 .more span:not(.sr){padding:6px;border-radius:13px}
 .more img{width:14px;height:14px}
 
-/* main */
+/* 메인 */
 body:has(.hero) .hd{margin-bottom:-60px}
 main:has(.hero){--ip:100px}
 .hero-tx{gap:20px}
@@ -78,7 +78,7 @@ main:has(.hero){--ip:100px}
 .ptn .belt{--gap:10px}
 .ptn .card{width:118px;height:59px;padding:5px}
 
-/* overview */
+/* 사업 개요 */
 .ov{padding-block:100px;gap:100px}
 .ov-intro,.ov-head{gap:40px}
 .ov-top,.ov-pin,.ov-one{gap:32px}
@@ -96,7 +96,7 @@ main:has(.hero){--ip:100px}
 .ov-row>div{gap:12px}
 .ov-circ>div,.cg-circ>div{width:min(100%,300px);gap:12px;padding:0 20px}
 
-/* history */
+/* 연혁 */
 .hist{padding-block:100px}
 .hist-in{row-gap:56px}
 .hist-img{height:var(--bh);aspect-ratio:auto}
@@ -106,7 +106,7 @@ main:has(.hero){--ip:100px}
 .yr h2{font-size:36px}
 .yr li{font-size:14px}
 
-/* clients, partners */
+/* 주요 고객사, 제휴 협력사 */
 .pt{padding-block:100px;gap:40px}
 .tabs{gap:24px}
 .tab{font-size:20px}
@@ -115,7 +115,7 @@ main:has(.hero){--ip:100px}
 .grid .card{height:auto;aspect-ratio:162/86;padding:0}
 .grid .lg{width:91.1%}
 
-/* location */
+/* 오시는 길 */
 .loc{padding-block:100px;gap:32px}
 .loc-head{gap:40px}
 .loc-addr{font-size:20px}
@@ -123,7 +123,7 @@ main:has(.hero){--ip:100px}
 .loc-info dt{font-size:13px}
 .loc-map{height:calc(100vw - 40px)}
 
-/* category: landscape photos */
+/* 제휴처 카테고리: 가로형 사진 */
 .cat{padding-block:100px}
 .cat-in,.cat-list{row-gap:56px}
 .cat-sub,.cat-card li{font-size:14px}
@@ -131,7 +131,7 @@ main:has(.hero){--ip:100px}
 .cat-pic img{top:0;height:100%}
 .cat-card h2{font-size:24px;line-height:1.5}
 
-/* cases */
+/* 대표 운영사례 */
 .case{padding-block:100px;gap:56px}
 .case-top{gap:32px}
 .case-sub,.case-note,.case-svc p{font-size:14px}
@@ -145,10 +145,10 @@ main:has(.hero){--ip:100px}
 .case-note{padding-left:12px;text-indent:-12px}
 .case-svc{row-gap:28px}
 
-/* auth */
+/* 인증 서비스 */
 .au{padding-block:100px;gap:100px}
 .au section{gap:32px}
-/* the title wraps as one sentence, so it fades in instead of rising line by line */
+/* 제목이 한 문장으로 자연스럽게 줄바꿈되므로, 줄별로 올라오는 효과 대신 서서히 나타나게 함 */
 .au h1 .ln,.au h1 .ln>span{display:inline;overflow:visible;transform:none}
 .au h1.tl{opacity:0;transition:opacity .9s var(--ease-out)}
 .au h1.tl.in{opacity:1}
@@ -166,7 +166,7 @@ main:has(.hero){--ip:100px}
 .au-st{gap:8px}
 .au-steps>i{width:25px;height:24px;margin-left:0}
 
-/* coupon */
+/* 쿠폰 및 바우처 */
 .cp{padding-block:100px;gap:40px}
 .cp-intro{gap:32px}
 .cp-d,.cp-card p{font-size:14px}
@@ -180,7 +180,7 @@ main:has(.hero){--ip:100px}
 .cp-card::before{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6))}
 .cp-card h2{font-size:var(--t28)}
 
-/* concierge */
+/* 컨시어지 */
 .cg{padding-block:100px;gap:100px}
 .cg section{gap:32px}
 .cg-circ ul{font-size:14px}
@@ -190,7 +190,7 @@ main:has(.hero){--ip:100px}
 .cg-hd p{line-height:1.5}
 .cg-li li{font-size:14px}
 
-/* primia */
+/* 프리미아 */
 .pr-hero{--u:.6px}
 .pr-copy{top:64px;gap:12px}
 .pr-d,.pr-ben li p{font-size:14px}
@@ -207,7 +207,7 @@ main:has(.hero){--ip:100px}
 .pr-dl h2{font-size:var(--t28)}
 .pr-app a{height:38px;font-size:14px}
 
-/* terms, privacy, email, previous-policy popup */
+/* 이용약관, 개인정보처리방침, 이메일 수집 거부, 이전 개인정보처리방침 팝업 */
 div.lg{padding-block:100px;gap:32px}
 .lg h1{font-size:24px;line-height:1.5}
 .lg-ch,.pop-ch{font-size:20px}

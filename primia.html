@@ -34,7 +34,7 @@ ul{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--pri);outline-offset:3px}
 
-/* header */
+/* 헤더 */
 .hd{position:sticky;top:0;z-index:50;background:#fff}
 .hd.open{background:#fff}
 main{color:var(--ink);transition:--ink .7s ease,--sub .7s ease}
@@ -62,7 +62,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .dim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
 .dim.on{opacity:1}
 
-/* sitemap */
+/* 사이트맵 */
 .sm{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .sm.on{opacity:1;visibility:visible}
 .sm-grid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;padding:clamp(80px,10.42vw,200px) clamp(20px,18.75vw,360px);align-content:start;text-align:center}
@@ -71,9 +71,9 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .sm li a{display:inline-block;font-size:clamp(16px,1.05vw,20px);font-weight:500;line-height:1.5;color:var(--sub);transition:color .2s}
 .sm li a:hover{color:var(--pri)}
 
-/* family site */
+/* 패밀리사이트 */
 
-/* top button: hidden at the very top, fades in after scrolling */
+/* TOP 버튼: 맨 위에서는 숨기고, 스크롤하면 서서히 표시 */
 .fam{position:fixed;right:30px;top:calc(50% - 74.5px);z-index:30;display:flex;align-items:stretch;border-radius:27px;overflow:hidden;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background-color .3s,box-shadow .3s}
 .fam.on{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .fam-list{position:relative;width:0;overflow:hidden;transition:width .4s var(--ease-out)}
@@ -95,7 +95,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .to-top span{height:28px;text-align:center;writing-mode:vertical-rl;font-size:14px;font-weight:500;line-height:1.5;color:#111}
 .to-top:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
 
-/* footer */
+/* 푸터 */
 .ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--px);display:flex;flex-direction:column;gap:30px;line-height:1.5}
 .ft-logo{width:204px;height:20px;display:block}
 .ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--sub)}
@@ -106,8 +106,8 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .ft-links a:hover{text-decoration:underline}
 .copy{margin-top:4px;font-size:12px;color:var(--qua)}
 
-/* reveal */
-/* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
+/* 등장 효과 */
+/* 등장 효과: 본문은 아래에서 떠오르며 나타나고, 제목은 줄 단위로 가려진 상태에서 올라옴 */
 :root{--ease-out:cubic-bezier(.22,1,.36,1)}
 .rv{opacity:0;transform:translateY(50px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
 .rv.in{opacity:1;transform:none}
@@ -116,14 +116,14 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .tl.in .ln>span{transform:none}
 
 
-/* primia page */
-/* white -> black page background at the download section (same as the main page) */
+/* 프리미아 페이지 */
+/* 다운로드 영역에서 페이지 배경을 흰색 -> 검은색으로 전환 (메인 페이지와 동일) */
 body{background:var(--bg,#fff);transition:background-color .7s ease}
 html.dark{--bg:#000}
 html.dark .pr{--ink:#fff;--sub:var(--sub-w)}
-/* text colour runs once, through the tokens, and finishes ahead of the .7s background */
+/* 글자 색은 토큰으로 한 번만 바뀌고, .7초 걸리는 배경보다 먼저 끝남 */
 .pr{color:var(--ink);transition:--ink .35s ease,--sub .35s ease}
-/* hero: the 1920x955 design is scaled by --u (1px at 1920, never below .56px so phones keep a readable crop) */
+/* 메인 비주얼: 1920x955 디자인을 --u 배율로 조절 (폭 1920에서 1px, 모바일에서도 알아볼 수 있도록 최소 .56px) */
 .pr-hero{--u:clamp(.56px,100vw / 1920,1px);position:relative;overflow:hidden;background:#000;color:#fff}
 .pr-stage{position:relative;width:calc(1920 * var(--u));height:calc(955 * var(--u));left:50%;transform:translateX(-50%)}
 .pr-stage>*{position:absolute}
@@ -144,13 +144,13 @@ html.dark .pr{--ink:#fff;--sub:var(--sub-w)}
 .pr-hero .pr-d{color:var(--sub-w)}
 .pr-hd{display:flex;flex-direction:column;gap:20px}
 .pr-sec{max-width:1920px;margin-inline:auto;padding:clamp(100px,10.42vw,200px) var(--px);display:flex;flex-direction:column;gap:clamp(36px,2.71vw,52px)}
-/* features: the phone is sized against its card, so every card keeps the 396x380 proportions */
+/* 주요 기능: 휴대폰 크기를 카드에 맞춰, 모든 카드가 396x380 비율을 유지 */
 .pr-feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(40px,3vw,52px) clamp(16px,1.67vw,32px)}
 .pr-feat li{display:flex;flex-direction:column;gap:20px;text-align:center}
 .pr-scr{container-type:inline-size;aspect-ratio:396/380;background:#f8f8f8;overflow:hidden}
 .pr-scr img{display:block;box-sizing:content-box;width:52.53cqw;height:auto;margin:12.05cqw auto 0;border:1.6cqw solid #111;border-bottom:0;border-radius:9.57cqw 9.57cqw 0 0}
 .pr-feat h3{font-size:clamp(22px,1.46vw,28px);font-weight:600;line-height:1.5;color:var(--ink);margin-bottom:8px}
-/* benefits: auto-flowing belt, drag to move (same as the main page logos) */
+/* 혜택: 자동으로 흐르는 띠, 드래그로 이동 (메인 페이지 로고와 동일) */
 .pr-ben{padding-bottom:clamp(60px,5.21vw,100px);display:flex;flex-direction:column;gap:clamp(36px,2.71vw,52px)}
 .pr-ben .pr-hd{width:100%;max-width:1920px;margin-inline:auto;padding:0 var(--px)}
 .track{overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -162,7 +162,7 @@ html.dark .pr{--ink:#fff;--sub:var(--sub-w)}
 .pr-ben li h3,.pr-ben li p{position:relative;z-index:1;line-height:1.5}
 .pr-ben li h3{font-size:clamp(20px,1.46vw,28px);font-weight:600}
 .pr-ben li p{font-size:clamp(15px,.94vw,18px);font-weight:500;color:var(--sub-w)}
-/* download */
+/* 다운로드 */
 .pr-dl{padding:clamp(60px,5.21vw,100px) var(--px) clamp(100px,10.42vw,200px);display:flex;flex-direction:column;align-items:center;gap:clamp(36px,2.71vw,52px);text-align:center}
 .pr-dl .pr-hd{align-items:center}
 .pr-dl .pr-hd img{width:94px;height:20px;display:block;filter:invert(1);transition:filter .35s ease}
@@ -180,7 +180,7 @@ html.dark .pr-dl .pr-hd img{filter:none}
 @media(max-width:1100px){.pr-feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pr-feat{grid-template-columns:minmax(0,1fr)}.pr-sec .pr-hd br,.pr-ben .pr-d br,.pr-dl .pr-d br{display:none}.pr-sec h2 br,.pr-ben h2 br{display:inline}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
-/* subpages: the 1920 design stops growing; wider screens get side margins */
+/* 서브페이지: 콘텐츠 폭은 1920까지만 늘어나고, 더 넓은 화면에서는 좌우 여백이 늘어남 */
 .hd-bar{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
 .ft{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
 </style>
@@ -282,7 +282,6 @@ html.dark .pr-dl .pr-hd img{filter:none}
       <p class="pr-d rv">구글 플레이스토어, 애플 앱스토어에서 프리미아를 만나보세요. <br>하단 QR코드를 스캔하거나, 다운로드 버튼을 통해서도 설치할 수 있습니다.</p>
     </div>
     <img class="pr-qr rv" src="assets/pr-qr.png" alt="프리미아 앱 QR코드" width="144" height="144" loading="lazy">
-    <!-- TODO: store URLs -->
     <div class="pr-app rv"><a href="https://play.google.com/store/apps/details?id=com.pcmkorea.primia&amp;pcampaignid=web_share" target="_blank" rel="noopener"><i><img src="assets/ic-google-play.svg" alt="" width="19" height="21"></i>Google Play</a><a href="https://apps.apple.com/kr/app/%ED%94%84%EB%A6%AC%EB%AF%B8%EC%95%84-primia/id6774487825" target="_blank" rel="noopener"><i><img src="assets/ic-app-store.svg" alt="" width="17" height="20"></i>App Store</a></div>
   </section>
 </main>
@@ -327,7 +326,7 @@ const BIZ=[
 const $=id=>document.getElementById(id);
 const hd=$('hd'),dim=$('dim');
 
-// GNB + mega menu
+// 상단 메뉴(GNB) + 펼침 메뉴
 $('gnb').innerHTML=MENU.map((m,i)=>`<li data-i="${i}"><a class="d1" href="#">${m[0]}</a></li>`).join('');
 $('mega').innerHTML=MENU.map((m,i)=>`<ul data-i="${i}">${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul>`).join('');
 const lis=[...$('gnb').children];
@@ -340,7 +339,7 @@ hd.addEventListener('mouseleave',close);
 hd.addEventListener('focusout',e=>{if(!hd.contains(e.relatedTarget))close()});
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 
-// sitemap
+// 사이트맵
 $('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
 const sm=$('sm');
 $('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
@@ -348,7 +347,7 @@ const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true
 $('smClose').onclick=smClose;
 sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();smClose()}));
 
-// family site
+// 패밀리사이트
 $('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
 const fam=$('fam');
 $('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
@@ -356,7 +355,7 @@ document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.r
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
 
 
-// title line mask reveal (same as the main page)
+// 제목이 줄 단위로 올라오는 효과 (메인 페이지와 동일)
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
 document.querySelectorAll('.tl').forEach(el=>{
   el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
@@ -365,7 +364,7 @@ document.querySelectorAll('.tl').forEach(el=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io2.observe(el));
-// hero pictures: still at rest, then each layer scrolls at its own speed (near = faster than the page, blurred = slower)
+// 메인 비주얼 사진: 처음에는 멈춰 있다가, 스크롤하면 층마다 다른 속도로 움직임 (가까운 사진은 페이지보다 빠르게, 흐린 사진은 느리게)
 const hero=document.querySelector('.pr-hero'),tiles=[...hero.querySelectorAll('.pr-tile')].map(el=>({el,k:el.classList.contains('s')?.34:el.classList.contains('m')?.18:el.offsetWidth>hero.querySelector('.pr-phone').offsetWidth*.3?-.26:-.14}));
 let py=0,praf=0;
 const parallax=()=>{
@@ -376,12 +375,12 @@ const parallax=()=>{
 };
 if(!reduce){addEventListener('scroll',()=>{if(!praf)praf=requestAnimationFrame(parallax)},{passive:true});parallax()}
 
-// white -> black background once the download section reaches the middle of the viewport
+// 다운로드 영역이 화면 가운데에 오면 배경을 흰색 -> 검은색으로 전환
 const dl=document.querySelector('.pr-dl');
 const theme=()=>document.documentElement.classList.toggle('dark',dl.getBoundingClientRect().top<innerHeight*.5);
 addEventListener('scroll',theme,{passive:true});addEventListener('resize',theme);theme();
 
-// benefit belt: slow auto-flow, drag to move left/right (same as the main page logos); three copies keep wide screens filled
+// 혜택 띠: 천천히 자동으로 흐르고, 드래그로 좌우 이동 (메인 페이지 로고와 동일). 넓은 화면도 채우도록 3벌 복제
 const el=$('belt'),track=el.parentElement,SPEED=34,COPIES=3;
 const one=el.innerHTML,n=el.children.length;el.innerHTML=one.repeat(COPIES);
 [...el.children].forEach((c,i)=>{if(i>=n)c.setAttribute('aria-hidden','true')});
@@ -396,7 +395,7 @@ measure();addEventListener('resize',()=>{measure();put()});
 const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;if(!drag){x-=SPEED*dt;put()}requestAnimationFrame(tick)};
 if(!reduce)requestAnimationFrame(tick);
 
-// top button
+// TOP 버튼
 const toTop=$('toTop');
 const topBtn=()=>toTop.classList.toggle('on',scrollY>200);
 addEventListener('scroll',topBtn,{passive:true});topBtn();

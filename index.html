@@ -35,7 +35,7 @@ ul{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--pri);outline-offset:3px}
 
-/* header */
+/* 헤더 */
 .hd{position:sticky;top:0;z-index:50;background:#fff}
 .hd.open{background:#fff}
 main{color:var(--ink);transition:--ink .7s ease,--sub .7s ease}
@@ -63,7 +63,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .dim{position:fixed;inset:0;background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
 .dim.on{opacity:1}
 
-/* sitemap */
+/* 사이트맵 */
 .sm{position:fixed;inset:0;z-index:60;background:#fff;display:flex;flex-direction:column;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .sm.on{opacity:1;visibility:visible}
 .sm-grid{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;padding:clamp(80px,10.42vw,200px) clamp(20px,18.75vw,360px);align-content:start;text-align:center}
@@ -72,9 +72,9 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .sm li a{display:inline-block;font-size:clamp(16px,1.05vw,20px);font-weight:500;line-height:1.5;color:var(--sub);transition:color .2s}
 .sm li a:hover{color:var(--pri)}
 
-/* family site */
+/* 패밀리사이트 */
 
-/* top button: hidden at the very top, fades in after scrolling */
+/* TOP 버튼: 맨 위에서는 숨기고, 스크롤하면 서서히 표시 */
 .fam{position:fixed;right:30px;top:calc(50% - 74.5px);z-index:30;display:flex;align-items:stretch;border-radius:27px;overflow:hidden;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background-color .3s,box-shadow .3s}
 .fam.on{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
 .fam-list{position:relative;width:0;overflow:hidden;transition:width .4s var(--ease-out)}
@@ -89,7 +89,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .fam-btn .mi{opacity:0;transform:rotate(90deg)}
 .fam.on .fam-btn .pl{opacity:0;transform:rotate(90deg)}
 .fam.on .fam-btn .mi{opacity:1;transform:none}
-/* closed button over a dark background: white label and icon */
+/* 어두운 배경 위의 닫힌 버튼: 글자와 아이콘을 흰색으로 표시 */
 html.dark .fam:not(.on) .fam-btn span{color:#fff}
 html.dark .fam:not(.on) .fam-btn .pl{filter:brightness(0) invert(1)}
 .to-top{position:fixed;right:30px;bottom:40px;z-index:30;width:53px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 28px;border-radius:27px;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s,box-shadow .3s}
@@ -101,11 +101,11 @@ html.dark .fam:not(.on) .fam-btn .pl{filter:brightness(0) invert(1)}
 .to-top.inv img{filter:brightness(0) invert(1)}
 .to-top:hover{box-shadow:0 4px 12px rgba(0,0,0,.08)}
 
-/* hero */
+/* 메인 비주얼 */
 .hero{padding:clamp(120px,10.42vw,200px) var(--px) clamp(120px,10.42vw,200px)}
 .hero h1{font-size:clamp(40px,3.75vw,72px);font-weight:700;line-height:1.4;text-align:center}
 .hero .lead{margin-top:24px;font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub);text-align:center}
-/* title: letters rise one after another inside their word's mask; the copy fades up .7s later (same as main2.html) */
+/* 제목: 글자가 단어별로 가려진 상태에서 하나씩 올라오고, 설명글은 .7초 뒤에 떠오름 (main2.html과 동일) */
 .hero h1 .w{display:inline-block;white-space:nowrap;clip-path:inset(0)}
 .hero h1 .c{display:inline-block}
 .js .hero:not(.tx) :is(h1,.lead){visibility:hidden}
@@ -117,7 +117,7 @@ html.dark .fam:not(.on) .fam-btn .pl{filter:brightness(0) invert(1)}
 .kv{height:100%;overflow:hidden;display:flex;align-items:center}
 .kv img{display:block;flex:none;width:100%;height:auto;will-change:transform}
 
-/* intro + stats */
+/* 소개 + 통계 */
 .intro{padding:0 var(--px) 200px}
 .intro h2{font-size:clamp(32px,2.92vw,56px);font-weight:700;line-height:1.4}
 .intro h2 em{font-style:normal;color:var(--pri)}
@@ -130,8 +130,8 @@ html.dark .fam:not(.on) .fam-btn .pl{filter:brightness(0) invert(1)}
 .num i{font-style:normal;font-size:clamp(18px,1.46vw,28px);font-weight:600;padding-top:40px}
 .stat p{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub);line-height:1.5}
 
-/* business */
-/* Figma: 120px side padding, square photo 800 + text 800 (260px right padding), rows 120 apart */
+/* 사업 영역 */
+/* 피그마 기준: 좌우 여백 120px, 정사각형 사진 800 + 글 800 (오른쪽 여백 260px), 행 간격 120 */
 .biz{display:flex;gap:clamp(40px,4.17vw,80px);align-items:center}
 .biz-wrap{padding:200px var(--px)}
 .biz+.biz{margin-top:120px}
@@ -154,15 +154,15 @@ html.dark main .more img{filter:invert(1)}
 .more:hover{gap:12px}
 .more:hover span{background:var(--pri)}
 
-/* partners */
+/* 파트너 */
 .ptn{padding:200px 0;display:flex;flex-direction:column;gap:40px}
 .ptn-rows{display:flex;flex-direction:column;gap:20px;transition:opacity .7s ease}
-html.dark .ptn-rows{opacity:0} /* dark logos have no card behind them: hidden while the page is black */
+html.dark .ptn-rows{opacity:0} /* 어두운 로고는 뒤에 카드 배경이 없어, 페이지가 검은색일 때는 숨김 */
 .ptn-hd{padding:0 var(--px);display:flex;flex-direction:column;gap:16px;line-height:1.5}
 .ptn-hd h2{font-size:clamp(28px,2.08vw,40px);font-weight:700;color:var(--ink)}
 .ptn-hd .desc{font-size:clamp(16px,1.05vw,20px);font-weight:500;color:var(--sub)}
 .track{overflow:hidden}
-/* belts are moved by JS: auto-flow + drag */
+/* 로고 띠는 JS로 움직임: 자동 흐름 + 드래그 */
 .track{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .track.drag{cursor:grabbing}
 .track img{-webkit-user-drag:none;pointer-events:none}
@@ -170,7 +170,7 @@ html.dark .ptn-rows{opacity:0} /* dark logos have no card behind them: hidden wh
 .card{position:relative;flex:none;width:190px;height:95px;padding:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .lg{display:block;width:100%;height:100%;object-fit:contain}
 
-/* footer */
+/* 푸터 */
 .ft{background:#fff;border-top:1px solid var(--line);padding:60px var(--px);display:flex;flex-direction:column;gap:30px;line-height:1.5}
 .ft-logo{width:204px;height:20px;display:block}
 .ft-co{margin-top:24px;font-size:16px;font-weight:600;color:var(--sub)}
@@ -181,8 +181,8 @@ html.dark .ptn-rows{opacity:0} /* dark logos have no card behind them: hidden wh
 .ft-links a:hover{text-decoration:underline}
 .copy{margin-top:4px;font-size:12px;color:var(--qua)}
 
-/* reveal */
-/* reveal: fade-up for body copy, line mask slide-up for titles (ref. aitech.soijeong.com .ai_approach_sect) */
+/* 등장 효과 */
+/* 등장 효과: 본문은 아래에서 떠오르며 나타나고, 제목은 줄 단위로 가려진 상태에서 올라옴 */
 :root{--ease-out:cubic-bezier(.22,1,.36,1)}
 .rv{opacity:0;transform:translateY(50px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
 .rv.in{opacity:1;transform:none}
@@ -196,8 +196,7 @@ html.dark .ptn-rows{opacity:0} /* dark logos have no card behind them: hidden wh
   .sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
-/* like the subpages, content stops growing at 1920; the main visual and the logo belts stay full width
-   (the hero text is centred, so the hero itself needs no cap) */
+/* 서브페이지처럼 콘텐츠 폭은 1920까지만 늘어남. 메인 비주얼과 로고 띠는 화면 전체 폭 유지 (메인 비주얼 글자는 가운데 정렬이라 폭 제한이 필요 없음) */
 .intro,.biz-wrap,.ptn-hd{max-width:1920px;margin-inline:auto}
 .ptn-hd{width:100%}
 .hd-bar{padding-inline:max(var(--px),calc((100% - 1920px) / 2 + var(--px)))}
@@ -291,7 +290,7 @@ const FAMILY=[
   ['스파 상품권','https://hoteldining.co.kr/spa'],
   ['프리미아 주차상품권','https://parkingvoucher.primia.co.kr/']
 ];
-// founded 2010-02: full years in business, goes up every February 1
+// 2010년 2월 창립 기준 만 연차. 매년 2월 1일에 1년씩 증가
 const careerYears=(d=new Date())=>d.getFullYear()-2010-(d.getMonth()<1?1:0);
 const STATS=[['430','억원 +','거래 금액'],['100','여개 +','파트너사'],['1','만개 +','제휴처'],[String(careerYears()),'년','업계 운영 경력']];
 const BIZ=[
@@ -299,7 +298,7 @@ const BIZ=[
   ['IT SOLUTION','시스템 개발부터<br>가맹점 관리까지 체계적 운영','클라이언트가 원하는 결제 인증 시스템 및 바우처 개발과<br>체계적인 운영으로 신속한 유지관리 서비스를 제공합니다.','결제 인증 시스템을 함께 개발하는 두 사람의 책상'],
   ['VVIP CONCIERGE','VVIP 고객만을 위한<br>컨시어지 팀 운영','VVIP 고객을 위한 위한 서비스 예약과<br>신속한 문의 접수 및 응대 등 다양한 업무를 지원합니다.','VIP 라운지 테이블 위의 예약 카드']
 ];
-// logos: 480x240 transparent images, all on the same 2:1 canvas
+// 로고: 480x240 투명 배경 이미지, 모두 같은 2:1 크기
 const logos=(k,n)=>Array.from({length:n},(_,i)=>`assets/logo-${k}${String(i+1).padStart(2,'0')}.webp`);
 const CLIENTS=logos('c',15);
 const PARTNERS=logos('p',26);
@@ -307,7 +306,7 @@ const PARTNERS=logos('p',26);
 const $=id=>document.getElementById(id);
 const hd=$('hd'),dim=$('dim');
 
-// GNB + mega menu
+// 상단 메뉴(GNB) + 펼침 메뉴
 $('gnb').innerHTML=MENU.map((m,i)=>`<li data-i="${i}"><a class="d1" href="#">${m[0]}</a></li>`).join('');
 $('mega').innerHTML=MENU.map((m,i)=>`<ul data-i="${i}">${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul>`).join('');
 const lis=[...$('gnb').children];
@@ -320,7 +319,7 @@ hd.addEventListener('mouseleave',close);
 hd.addEventListener('focusout',e=>{if(!hd.contains(e.relatedTarget))close()});
 document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
 
-// sitemap
+// 사이트맵
 $('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
 const sm=$('sm');
 $('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
@@ -328,25 +327,25 @@ const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true
 $('smClose').onclick=smClose;
 sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();smClose()}));
 
-// family site
+// 패밀리사이트
 $('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
 const fam=$('fam');
 $('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
 document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){fam.classList.remove('on');smClose();close()}});
 
-// stats
+// 통계
 $('stats').innerHTML=STATS.map(s=>`<div class="stat rv"><div class="num"><b data-to="${s[0]}">${s[0]}</b><i>${s[1]}</i></div><p>${s[2]}</p></div>`).join('');
 
-// business
+// 사업 영역
 $('bizList').innerHTML=BIZ.map((b,i)=>`<section class="biz"><div class="biz-img"><img src="assets/biz-${i+1}.jpg?v=2" alt="${b[3]}" loading="lazy"></div><div class="biz-txt"><div><p class="eyebrow tl">${b[0]}</p><h2 class="tl">${b[1]}</h2><p class="desc rv">${b[2]}</p></div><a class="more rv" href="#">자세히 보기<span><img src="assets/ic-arrow.svg" alt=""></span></a></div></section>`).join('');
 
-// logo belts (duplicated for seamless loop)
+// 로고 띠 (끊김 없이 반복되도록 복제)
 const card=f=>`<div class="card"><img class="lg" src="${f}" alt="" width="480" height="240"></div>`;
 const belt=(el,list)=>{const h=list.map(card).join('');el.innerHTML=h+h;el.querySelectorAll('.card').forEach((c,i)=>{if(i>=list.length)c.setAttribute('aria-hidden','true')})};
 belt($('beltC'),CLIENTS);belt($('beltP'),PARTNERS);
 
-// reveal + count-up
+// 등장 효과 + 숫자 카운트업
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const count=el=>{
   const t=el.dataset.to;if(!/^\d+$/.test(t)||/^0+$/.test(t)||reduce)return;
@@ -355,25 +354,25 @@ const count=el=>{
   el.textContent='0';requestAnimationFrame(step);
 };
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-to]').forEach(count);io.unobserve(e.target)}}),{threshold:.2});
-// titles: wrap each <br>-separated line in a mask, stagger 0.12s per line
+// 제목: <br>로 나뉜 줄마다 가림 영역을 씌우고 0.12초 간격으로 표시
 document.querySelectorAll('.tl').forEach(el=>{
   el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map((l,i)=>`<span class="ln"><span style="transition-delay:${(i*.12).toFixed(2)}s">${l}</span></span>`).join('');
 });
 document.querySelectorAll('.rv,.tl').forEach(el=>io.observe(el));
 
-// main title: split into letters, then play once on load
+// 메인 제목: 글자 단위로 나눈 뒤, 페이지를 열 때 한 번 재생
 const hero=document.querySelector('.hero'),heroH=hero.querySelector('h1');let heroN=0;
 heroH.setAttribute('aria-label',heroH.innerHTML.replace(/<br\s*\/?>/gi,' '));
 heroH.innerHTML=heroH.innerHTML.split(/<br\s*\/?>/i).map(l=>l.trim().split(' ').map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<span class="c" style="--n:${heroN++}">${c}</span>`).join('')}</span>`).join(' ')).join('<br>');
 setTimeout(()=>hero.classList.add('tx'),reduce?0:200);
 
-// white <-> black background while the business sections hold the middle of the viewport
+// 사업 영역이 화면 가운데에 있는 동안 배경을 흰색 <-> 검은색으로 전환
 const bizWrap=$('bizList');
 const theme=()=>{const r=bizWrap.getBoundingClientRect(),m=innerHeight*.5;document.documentElement.classList.toggle('dark',r.top<m&&r.bottom>m)};
 addEventListener('scroll',theme,{passive:true});addEventListener('resize',theme);theme();
 
-// logo belts: slow auto-flow, drag to move left/right (no hover pause)
-const SPEED=34; // px per second
+// 로고 띠: 천천히 자동으로 흐르고, 드래그로 좌우 이동 (마우스를 올려도 멈추지 않음)
+const SPEED=34; // 초당 이동 거리(px)
 const belts=[...document.querySelectorAll('.belt')].map(el=>({el,track:el.parentElement,dir:+el.dataset.dir||-1,x:0,half:0}));
 const measure=()=>belts.forEach(b=>{const gap=parseFloat(getComputedStyle(b.el).columnGap)||0;b.half=b.el.scrollWidth/2+gap/2});
 const wrapX=b=>{if(!b.half)return;b.x%=b.half;if(b.x>0)b.x-=b.half};
@@ -392,18 +391,18 @@ const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
   requestAnimationFrame(tick)};
 requestAnimationFrame(tick);
 
-// top button
+// TOP 버튼
 const toTop=$('toTop');
-// white label over dark areas: the black business stretch, except where the white logo cards already pass under the button
+// 어두운 영역 위에서는 버튼 글자를 흰색으로 표시: 검은 사업 영역이 해당. 흰 로고 카드가 버튼 아래를 지나는 구간은 제외
 const topBtn=()=>{toTop.classList.toggle('on',scrollY>200);
   const rows=document.querySelector('.ptn-rows').getBoundingClientRect();
   toTop.classList.toggle('inv',document.documentElement.classList.contains('dark')&&rows.top>innerHeight-40)};
 addEventListener('scroll',topBtn,{passive:true});addEventListener('resize',topBtn);topBtn();
 toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
-// business images: 125% -> 100% inside their frame, over the stretch where the frame rises from the bottom of the viewport to 30% from the top
+// 사업 영역 이미지: 틀이 화면 아래에서 올라와 위에서 30% 지점에 닿을 때까지 125% -> 100%로 축소
 const bizImgs=[...document.querySelectorAll('.biz-img img')];
-// the CSS scroll timeline does this off the main thread; browsers without it ease toward the same value once per frame
+// 지원하는 브라우저에서는 CSS 스크롤 타임라인이 처리해 더 부드러움. 지원하지 않으면 프레임마다 같은 값으로 부드럽게 따라감
 if(reduce)bizImgs.forEach(im=>im.style.transform='none');
 else if(!CSS.supports('animation-timeline: view()')){
   const cur=[];let raf=0;
@@ -416,13 +415,13 @@ else if(!CSS.supports('animation-timeline: view()')){
   addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);zoom();
 }
 
-// main visual starts at full width; scrolling scales the whole picture down to the content width below (sides stay, more of the top
-// and bottom shows), done when its top meets the header
+// 메인 비주얼은 화면 전체 폭으로 시작. 스크롤하면 사진 전체가 아래 콘텐츠 폭까지 줄어듦 (좌우는 유지되고 위아래가
+// 더 많이 보임). 윗변이 헤더에 닿으면 끝남
 const kvImg=$('kv').firstElementChild,wrap=$('kvWrap'),intro=document.querySelector('.intro');
 const onScroll=()=>{
   const r=wrap.getBoundingClientRect(),end=Math.max(1,r.top+scrollY-document.querySelector('.hd').offsetHeight);
   const p=Math.min(1,Math.max(0,scrollY/end));
-  // side margin = left edge of the content below (120px at 1920), so it always lines up with it
+  // 좌우 여백 = 아래 콘텐츠의 왼쪽 끝 (폭 1920에서 120px). 항상 콘텐츠와 맞춰짐
   const ins=(intro.getBoundingClientRect().left+parseFloat(getComputedStyle(intro).paddingLeft)-r.left)*p;
   kvImg.style.transform=`scale(${1-2*ins/r.width})`;
 };

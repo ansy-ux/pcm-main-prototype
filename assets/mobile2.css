@@ -78,7 +78,7 @@ main:has(.hero){--ip:80px}
 .ptn .card{width:118px;height:59px;padding:5px}
 
 /* overview */
-.ov{padding-block:80px;gap:80px}
+.ov{padding-block:80px;gap:100px}
 .ov-intro,.ov-head{gap:40px}
 .ov-top,.ov-pin,.ov-one{gap:32px}
 .ov h1{font-size:min(36px,9.6vw)}
@@ -135,7 +135,7 @@ main:has(.hero){--ip:80px}
 .case-top{gap:32px}
 .case-sub,.case-note,.case-svc p{font-size:14px}
 .case-img{height:var(--bh)}
-.case-list{gap:80px}
+.case-list{gap:100px}
 .case-item{gap:24px}
 .case-hd{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:24px}
 .case-hd img{width:50px}
@@ -145,7 +145,7 @@ main:has(.hero){--ip:80px}
 .case-svc{row-gap:28px}
 
 /* auth */
-.au{padding-block:80px;gap:80px}
+.au{padding-block:80px;gap:100px}
 .au section{gap:32px}
 /* the title wraps as one sentence, so it fades in instead of rising line by line */
 .au h1 .ln,.au h1 .ln>span{display:inline;overflow:visible;transform:none}
@@ -176,7 +176,7 @@ main:has(.hero){--ip:80px}
 .cp-card h2{font-size:var(--t28);letter-spacing:-.02em}
 
 /* concierge */
-.cg{padding-block:80px;gap:80px}
+.cg{padding-block:80px;gap:100px}
 .cg section{gap:32px}
 .cg-circ ul{font-size:14px}
 .cg-grid{gap:56px}
@@ -189,7 +189,7 @@ main:has(.hero){--ip:80px}
 .pr-hero{--u:.6px}
 .pr-copy{top:64px;gap:12px}
 .pr-d,.pr-ben li p{font-size:14px}
-.pr-sec{padding-block:80px;gap:32px}
+.pr-sec{padding-block:80px 100px;gap:32px}
 .pr-sec h2,.pr-ben h2{font-size:26px;line-height:1.4}
 .pr-feat{gap:32px}
 .pr-feat li{gap:16px}

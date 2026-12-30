@@ -142,7 +142,6 @@ main:has(.hero){--ip:100px}
 .case-hd img{width:50px}
 .case-co,.case-svc h3{font-size:20px}
 .case-hd h2{font-size:24px;line-height:1.5}
-.case-hd h2 .nb{display:block}
 .case-note{padding-left:12px;text-indent:-12px}
 .case-svc{row-gap:28px}
 

@@ -136,7 +136,12 @@ html.dark .fam:not(.on) .fam-btn .pl{filter:brightness(0) invert(1)}
 .biz-wrap{padding:200px var(--px)}
 .biz+.biz{margin-top:120px}
 .biz-img{flex:0 0 calc(50% - clamp(40px,4.17vw,80px) / 2);min-width:0;aspect-ratio:1;position:relative;overflow:hidden;background:#111}
-.biz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform .5s cubic-bezier(.22,1,.36,1);will-change:transform}
+.biz-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25);will-change:transform}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  .biz-img{view-timeline:--zoom block}
+  .biz-img img{animation:zoom-out linear both;animation-timeline:--zoom;animation-range:cover 0% cover 70vh}
+}}
+@keyframes zoom-out{from{transform:scale(1.25)}to{transform:scale(1)}}
 .biz-txt{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:60px;padding-right:var(--pw)}
 .eyebrow{font-size:20px;font-weight:600;color:var(--pri);line-height:1.5}
 .biz h2{margin-top:16px;font-size:clamp(28px,2.08vw,40px);font-weight:700;line-height:1.5}
@@ -187,7 +192,7 @@ html.dark .ptn-rows{opacity:0} /* dark logos have no card behind them: hidden wh
 
 @media(max-width:1100px){
   .gnb{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .biz{flex-direction:column;height:auto;gap:40px;padding-bottom:80px}.biz-img{width:100%;flex:none}.biz-txt{padding:0}
+  .biz{flex-direction:column;align-items:stretch;height:auto;gap:40px;padding-bottom:80px}.biz-img{width:100%;flex:none}.biz-txt{padding:0}
   .sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fam{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}.tl .ln>span{transform:none}}
@@ -398,9 +403,18 @@ toTop.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 
 // business images: 125% -> 100% inside their frame, over the stretch where the frame rises from the bottom of the viewport to 30% from the top
 const bizImgs=[...document.querySelectorAll('.biz-img img')];
-const zoom=()=>{const vh=innerHeight;bizImgs.forEach(im=>{const r=im.parentElement.getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.7)));im.style.transform=`scale(${(1.25-.25*p).toFixed(4)})`})};
-if(reduce)bizImgs.forEach(im=>im.style.transform='none');else{addEventListener('scroll',zoom,{passive:true});addEventListener('resize',zoom);zoom()}
+// the CSS scroll timeline does this off the main thread; browsers without it ease toward the same value once per frame
+if(reduce)bizImgs.forEach(im=>im.style.transform='none');
+else if(!CSS.supports('animation-timeline: view()')){
+  const cur=[];let raf=0;
+  const ask=()=>{raf=raf||requestAnimationFrame(zoom)};
+  const zoom=()=>{raf=0;const vh=innerHeight,tops=bizImgs.map(im=>im.closest('.biz-img').getBoundingClientRect().top);let more=false;
+    bizImgs.forEach((im,i)=>{const to=1.25-.25*Math.min(1,Math.max(0,(vh-tops[i])/(vh*.7)));
+      cur[i]=cur[i]===undefined||Math.abs(to-cur[i])<.0005?to:cur[i]+(to-cur[i])*.2;if(cur[i]!==to)more=true;
+      im.style.transform=`scale(${cur[i].toFixed(4)})`});
+    if(more)ask()};
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);zoom();
+}
 
 // main visual starts at full width; scrolling scales the whole picture down to the content width below (sides stay, more of the top
 // and bottom shows), done when its top meets the header

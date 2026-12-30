@@ -177,6 +177,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .sm h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;scale:.98 1;transform-origin:50% 50%}
 .cg h1{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;scale:.98 1;transform-origin:0 50%}.cg h1 *{letter-spacing:inherit}
 </style>
+<link rel="stylesheet" href="assets/mobile2.css">
 </head>
 <body>
 
@@ -196,6 +197,10 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
     <div class="util"><button id="smClose" aria-label="사이트맵 닫기"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   </div>
   <div class="sm-grid" id="smGrid"></div>
+  <div class="smf" id="smFam"><div class="smf-box">
+    <div class="smf-list"><div class="smf-in" id="smFamList"></div></div>
+    <button class="smf-btn" id="smFamBtn" aria-expanded="false" aria-controls="smFamList">Family Site<i><img class="pl" src="assets/ic-plus.svg" alt=""><img class="mi" src="assets/ic-minus.svg" alt=""></i></button>
+  </div></div>
 </div>
 
 <div class="fam" id="fam">
@@ -210,14 +215,14 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
   <section>
     <h1 class="tl">전문 인력으로 구성된 <br>VVIP 고객 전용 컨시어지</h1>
     <p class="cg-d rv">VVIP 고객만을 위한 컨시어지팀이 예약과 문의 접수부터 <br>서비스 처리 결과 안내, 사후 관리까지 전담합니다.</p>
-    <div class="cg-ban rv"><img src="assets/cg-banner.jpg" alt="헤드셋을 쓰고 고객과 통화하는 컨시어지 팀" width="1680" height="300"></div>
+    <div class="cg-ban rv"><picture><source media="(max-width:640px)" srcset="assets/mo-cg-banner.webp"><img src="assets/cg-banner.jpg" alt="헤드셋을 쓰고 고객과 통화하는 컨시어지 팀" width="1680" height="300"></picture></div>
   </section>
 
   <section>
     <h2 class="tl">신속한 응대와 <br>철저한 정보 관리</h2>
     <ul class="cg-two">
-      <li class="rv"><img src="assets/cg-1.jpg" alt="상담 데스크 위에 놓인 헤드셋과 전화기" width="1648" height="640" loading="lazy"><div><h3 class="cg-t">신속한 문의·접수 응대</h3><p class="cg-d">VVIP 고객 전담 컨시어지팀을 운영하여 고객의 문의 및 신청에 빠르게 응대합니다.</p></div></li>
-      <li class="rv"><img src="assets/cg-2.jpg" alt="자물쇠 화면이 켜진 노트북과 서버실" width="1648" height="640" loading="lazy"><div><h3 class="cg-t">철저한 개인정보 관리</h3><p class="cg-d">보안 기준에 따라 개인정보를 엄격히 관리하여 고객 정보 유출 위험을 차단합니다.</p></div></li>
+      <li class="rv"><picture><source media="(max-width:640px)" srcset="assets/mo-cg-1.webp"><img src="assets/cg-1.jpg" alt="상담 데스크 위에 놓인 헤드셋과 전화기" width="1648" height="640" loading="lazy"></picture><div><h3 class="cg-t">신속한 문의·접수 응대</h3><p class="cg-d">VVIP 고객 전담 컨시어지팀을 운영하여 고객의 문의 및 신청에 빠르게 응대합니다.</p></div></li>
+      <li class="rv"><picture><source media="(max-width:640px)" srcset="assets/mo-cg-2.webp"><img src="assets/cg-2.jpg" alt="자물쇠 화면이 켜진 노트북과 서버실" width="1648" height="640" loading="lazy"></picture><div><h3 class="cg-t">철저한 개인정보 관리</h3><p class="cg-d">보안 기준에 따라 개인정보를 엄격히 관리하여 고객 정보 유출 위험을 차단합니다.</p></div></li>
     </ul>
   </section>
 
@@ -264,11 +269,11 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 {
 const MENU=[
   ['회사 소개',['사업 개요','연혁','주요 고객사','제휴 협력사','오시는 길']],
-  ['마케팅',['운영 사례','제휴처 카테고리']],
+  ['마케팅',['대표 운영사례','제휴처 카테고리']],
   ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
   ['컨시어지',['VVIP 컨시어지']]
 ];
-const LINKS={'사업 개요':'overview2.html','연혁':'history2.html','주요 고객사':'partners2.html#clients','제휴 협력사':'partners2.html#partners','오시는 길':'location2.html','제휴처 카테고리':'category2.html','운영 사례':'cases2.html','쿠폰 및 바우처':'coupon2.html','인증 서비스':'auth2.html','프리미아':'primia2.html','VVIP 컨시어지':'concierge2.html'};
+const LINKS={'사업 개요':'overview2.html','연혁':'history2.html','주요 고객사':'partners2.html#clients','제휴 협력사':'partners2.html#partners','오시는 길':'location2.html','제휴처 카테고리':'category2.html','대표 운영사례':'cases2.html','쿠폰 및 바우처':'coupon2.html','인증 서비스':'auth2.html','프리미아':'primia2.html','VVIP 컨시어지':'concierge2.html'};
 const href=s=>LINKS[s]||'#';
 const FAMILY=[
   ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
@@ -302,12 +307,17 @@ document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e
 $('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
 const sm=$('sm');
 $('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
-const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+const smFam=$('smFam'),smFamSet=on=>{smFam.classList.toggle('on',on);$('smFamBtn').setAttribute('aria-expanded',on)};
+const smClose=()=>{smFamSet(false);sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
 $('smClose').onclick=smClose;
 sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();smClose()}));
 
 // family site
 $('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
+// same list inside the sitemap, for screens where the side button is hidden
+$('smFamList').innerHTML=$('famList').innerHTML;
+$('smFamBtn').onclick=()=>smFamSet(!smFam.classList.contains('on'));
+sm.addEventListener('click',e=>{if(!smFam.contains(e.target))smFamSet(false)});
 const fam=$('fam');
 $('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
 document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});

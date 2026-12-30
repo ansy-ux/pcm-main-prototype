@@ -177,6 +177,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 /* serif titles (Eulyoo1945) at 98% width */
 .sm h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;scale:.98 1;transform-origin:50% 50%}
 </style>
+<link rel="stylesheet" href="assets/mobile2.css">
 </head>
 <body>
 
@@ -196,6 +197,10 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
     <div class="util"><button id="smClose" aria-label="사이트맵 닫기"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   </div>
   <div class="sm-grid" id="smGrid"></div>
+  <div class="smf" id="smFam"><div class="smf-box">
+    <div class="smf-list"><div class="smf-in" id="smFamList"></div></div>
+    <button class="smf-btn" id="smFamBtn" aria-expanded="false" aria-controls="smFamList">Family Site<i><img class="pl" src="assets/ic-plus.svg" alt=""><img class="mi" src="assets/ic-minus.svg" alt=""></i></button>
+  </div></div>
 </div>
 
 <div class="fam" id="fam">
@@ -368,11 +373,11 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 {
 const MENU=[
   ['회사 소개',['사업 개요','연혁','주요 고객사','제휴 협력사','오시는 길']],
-  ['마케팅',['운영 사례','제휴처 카테고리']],
+  ['마케팅',['대표 운영사례','제휴처 카테고리']],
   ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
   ['컨시어지',['VVIP 컨시어지']]
 ];
-const LINKS={'사업 개요':'overview2.html','연혁':'history2.html','주요 고객사':'partners2.html#clients','제휴 협력사':'partners2.html#partners','오시는 길':'location2.html','제휴처 카테고리':'category2.html','운영 사례':'cases2.html','쿠폰 및 바우처':'coupon2.html','인증 서비스':'auth2.html','프리미아':'primia2.html','VVIP 컨시어지':'concierge2.html'};
+const LINKS={'사업 개요':'overview2.html','연혁':'history2.html','주요 고객사':'partners2.html#clients','제휴 협력사':'partners2.html#partners','오시는 길':'location2.html','제휴처 카테고리':'category2.html','대표 운영사례':'cases2.html','쿠폰 및 바우처':'coupon2.html','인증 서비스':'auth2.html','프리미아':'primia2.html','VVIP 컨시어지':'concierge2.html'};
 const href=s=>LINKS[s]||'#';
 const FAMILY=[
   ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
@@ -406,12 +411,17 @@ document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e
 $('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
 const sm=$('sm');
 $('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
-const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+const smFam=$('smFam'),smFamSet=on=>{smFam.classList.toggle('on',on);$('smFamBtn').setAttribute('aria-expanded',on)};
+const smClose=()=>{smFamSet(false);sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
 $('smClose').onclick=smClose;
 sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();smClose()}));
 
 // family site
 $('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
+// same list inside the sitemap, for screens where the side button is hidden
+$('smFamList').innerHTML=$('famList').innerHTML;
+$('smFamBtn').onclick=()=>smFamSet(!smFam.classList.contains('on'));
+sm.addEventListener('click',e=>{if(!smFam.contains(e.target))smFamSet(false)});
 const fam=$('fam');
 $('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
 document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});

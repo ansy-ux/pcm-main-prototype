@@ -1,0 +1,217 @@
+/* 시안2 mobile (Figma "시안2" *-mo screens, 375 wide). Loaded after each page's own styles; applies up to 640px, except the sitemap family site button (up to 1100px).
+   Titles scale down only on screens narrower than 375. --bh: banner height, 335x160 in the design */
+.nb{white-space:nowrap}
+/* phones get their own crops (assets/mo-*.webp), taken from the mobile screens */
+picture{display:contents}
+.hist-img picture:first-child img{opacity:1}
+
+/* family site button in the sitemap, on the widths where the side button is hidden. The box opens upwards over the menu */
+.smf{display:none}
+@media(max-width:1100px){
+.smf{display:block;flex:none;align-self:flex-end;position:sticky;bottom:30px;width:180px;height:53px;margin:0 20px 30px;pointer-events:none}
+.smf-box{position:absolute;right:0;bottom:0;width:146px;border-radius:27px;overflow:hidden;background:rgba(248,248,248,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:auto;transition:width .4s var(--ease-out),background-color .3s,box-shadow .3s}
+.smf-list{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease-out),visibility .4s}
+.smf-in{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:8px;padding:0 20px;white-space:nowrap;font-size:14px;font-weight:500;line-height:1.5;color:var(--sub)}
+.smf-in a:first-child{margin-top:24px}.smf-in a:last-child{margin-bottom:24px}
+.smf-btn{width:100%;height:53px;display:flex;align-items:center;gap:8px;padding:0 28px;font-size:14px;font-weight:500;line-height:1.5;color:#111;white-space:nowrap;transition:background-color .3s}
+.smf-btn i{width:15px;height:15px;display:grid;place-items:center}
+.smf-btn img{width:10px;height:10px;display:block;grid-area:1/1;transition:opacity .2s,transform .3s}
+.smf-btn .mi{opacity:0;transform:rotate(90deg)}
+.smf.on .smf-box{width:180px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.smf.on .smf-list{grid-template-rows:1fr;visibility:visible}
+.smf.on .smf-btn{background:#f8f8f8}
+.smf.on .pl{opacity:0;transform:rotate(90deg)}
+.smf.on .mi{opacity:1;transform:none}
+}
+@media(max-width:1100px) and (prefers-reduced-motion:reduce){.smf *{transition:none!important}}
+
+@media(max-width:640px){
+:root{--px:20px;--bh:calc((100vw - 40px) * .4776);--t28:min(28px,7.47vw)}
+/* no single word left alone on the last line */
+main p,main li,.case-hd h2{text-wrap:pretty}
+
+/* header, sitemap, footer */
+.hd-bar{height:60px;padding:10px 20px}
+.logo,.logo img{width:143px}
+.logo img{height:14px}
+.util{width:auto}
+.sm-grid{gap:56px 15px;padding:48px 20px 40px}
+.sm h3{font-size:24px;line-height:1.4;margin-bottom:20px}
+.sm ul{gap:16px}
+.sm li a{font-size:14px}
+.ft{padding:40px 20px;gap:28px}
+.ft-logo{width:143px;height:14px}
+.ft-co{font-size:14px}
+.ft-info div,.ft-links{column-gap:16px}
+.ft-info div:first-child span:first-child{flex-basis:100%}
+.copy{margin-top:8px}
+
+/* shared "view" button */
+.more{font-size:14px}
+.more span:not(.sr){padding:6px;border-radius:13px}
+.more img{width:14px;height:14px}
+
+/* main */
+body:has(.hero) .hd{margin-bottom:-60px}
+main:has(.hero){--ip:80px}
+.hero-tx{gap:20px}
+.hero-tx .h{font-size:var(--t28)}
+.hero-tx .lead{font-size:min(14px,3.73vw);font-weight:500}
+.strip{margin-top:40px;height:var(--bh)}
+.stats{margin-top:40px;gap:32px 15px}
+.num{align-items:flex-end;line-height:1.25}
+.num i{font-size:16px;font-weight:500;line-height:1.5;padding:0 0 10px}
+.stat p{font-size:14px}
+.biz-wrap{padding-block:80px}
+.biz{gap:28px;padding-bottom:0}
+.biz+.biz{margin-top:72px}
+.biz-txt{gap:20px}
+.eyebrow{font-size:14px}
+.biz h2,.ptn-hd h2{font-size:24px}
+.biz h2,.biz .desc{margin-top:12px}
+.biz .desc,.ptn-hd .desc{font-size:14px}
+.ptn{padding-block:80px;gap:24px}
+.ptn-hd{gap:12px}
+.ptn-hd .desc br{display:none}
+.ptn-rows{gap:10px}
+.ptn .belt{--gap:10px}
+.ptn .card{width:118px;height:59px;padding:5px}
+
+/* overview */
+.ov{padding-block:80px;gap:80px}
+.ov-intro,.ov-head{gap:40px}
+.ov-top,.ov-pin,.ov-one{gap:32px}
+.ov h1{font-size:min(36px,9.6vw)}
+.ov h2,.ov-lead{font-size:26px;line-height:1.4}
+.ov-t{font-size:20px}
+.ov-d,.chips li{font-size:14px}
+.ov .ov-t br,.ov .ov-circ br{display:inline}
+.ov-img{height:var(--bh)}
+.ov-stats{gap:56px}
+.ov-ic{width:64px;height:64px}
+.ov-list{gap:16px}
+.ov-row{flex-basis:280px;gap:16px}
+.ov-row img{aspect-ratio:7/4}
+.ov-row>div{gap:12px}
+.ov-circ>div,.cg-circ>div{width:min(100%,300px);gap:12px;padding:0 20px}
+
+/* history */
+.hist{padding-block:80px}
+.hist-in{row-gap:56px}
+.hist-img{height:var(--bh);aspect-ratio:auto}
+.hist h1,.pt h1,.loc h1,.cat h1,.case h1,.au h1,.cp h1,.cg h1,.pr h1{font-size:var(--t28)}
+.hist-list{gap:56px}
+.yr{gap:12px}
+.yr h2{font-size:36px}
+.yr li{font-size:14px}
+
+/* clients, partners */
+.pt{padding-block:80px;gap:40px}
+.tabs{gap:24px}
+.tab{font-size:20px}
+.tabs~.grid{margin-top:-8px}
+.grid{gap:11px}
+.grid .card{height:auto;aspect-ratio:162/86;padding:0}
+.grid .lg{width:91.1%}
+
+/* location */
+.loc{padding-block:80px;gap:32px}
+.loc-head{gap:40px}
+.loc-addr{font-size:20px}
+.loc-info dl{font-size:14px}
+.loc-info dt{font-size:13px}
+.loc-map{height:calc(100vw - 40px)}
+
+/* category: landscape photos */
+.cat{padding-block:80px}
+.cat-in,.cat-list{row-gap:56px}
+.cat-sub,.cat-card li{font-size:14px}
+.cat-pic{aspect-ratio:335/160}
+.cat-pic img{top:0;height:100%}
+.cat-card h2{font-size:26px;line-height:1.4}
+
+/* cases */
+.case{padding-block:80px;gap:56px}
+.case-top{gap:32px}
+.case-sub,.case-note,.case-svc p{font-size:14px}
+.case-img{height:var(--bh)}
+.case-list{gap:80px}
+.case-item{gap:24px}
+.case-hd{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:24px}
+.case-hd img{width:50px}
+.case-co,.case-svc h3{font-size:20px}
+.case-hd h2{font-size:26px;line-height:1.4}
+.case-note{padding-left:12px;text-indent:-12px}
+.case-svc{row-gap:28px}
+
+/* auth */
+.au{padding-block:80px;gap:80px}
+.au section{gap:32px}
+/* the title wraps as one sentence, so it fades in instead of rising line by line */
+.au h1 .ln,.au h1 .ln>span{display:inline;overflow:visible;transform:none}
+.au h1.tl{opacity:0;transition:opacity .9s var(--ease-out)}
+.au h1.tl.in{opacity:1}
+.au h2,.cg h2{font-size:26px;line-height:1.4}
+.au-kw,.cp-kw{font-size:min(18px,4.8vw);font-weight:600;gap:8px 10px}
+.au-kw i,.cp-kw i{width:4px;height:4px}
+.au-d,.au-no,.cg-d{font-size:14px}
+.au-ban,.cg-ban{height:var(--bh)}
+.cg-ban img{object-position:50% 50%}
+.au-ban::after{content:none}
+.au-cards,.cg-two{gap:32px}
+.au-cards img,.cg-two img{aspect-ratio:335/120}
+.au-t,.cg-t{font-size:20px}
+.au-steps{gap:28px}
+.au-st{gap:8px}
+.au-steps>i{width:25px;height:24px;margin-left:0}
+
+/* coupon */
+.cp{padding-block:80px;gap:40px}
+.cp-intro{gap:32px}
+.cp-d,.cp-card p{font-size:14px}
+.cp .cp-card br{display:inline}
+.cp-list,.cp-card>div{gap:20px}
+.cp-card{min-height:480px;padding:40px 24px}
+.cp-card::before{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.6))}
+.cp-card h2{font-size:var(--t28);letter-spacing:-.02em}
+
+/* concierge */
+.cg{padding-block:80px;gap:80px}
+.cg section{gap:32px}
+.cg-circ ul{font-size:14px}
+.cg-grid{gap:56px}
+.cg-hd{gap:16px}
+.cg-hd img{width:56px;height:56px}
+.cg-hd p{line-height:1.5}
+.cg-li li{font-size:14px}
+
+/* primia */
+.pr-hero{--u:.6px}
+.pr-copy{top:64px;gap:12px}
+.pr-d,.pr-ben li p{font-size:14px}
+.pr-sec{padding-block:80px;gap:32px}
+.pr-sec h2,.pr-ben h2{font-size:26px;line-height:1.4}
+.pr-feat{gap:32px}
+.pr-feat li{gap:16px}
+.pr-scr{aspect-ratio:335/304}
+.pr-scr img{width:49.7cqw;margin-top:11.4cqw;border-width:1.35cqw;border-bottom:0;border-radius:9cqw 9cqw 0 0}
+.pr-feat h3,.pr-ben li h3{font-size:20px}
+.pr-ben{padding-bottom:80px;gap:32px}
+.pr-ben li{width:280px;aspect-ratio:7/4;gap:4px;padding:24px}
+.pr-dl{padding-block:80px;gap:32px}
+.pr-dl h2{font-size:var(--t28)}
+.pr-app a{height:38px;font-size:14px}
+
+/* terms, privacy, email, previous-policy popup */
+div.lg{padding-block:80px;gap:32px}
+.lg h1{font-size:26px;line-height:1.4}
+.lg-ch,.pop-ch{font-size:20px}
+.lg-h{font-size:18px}
+.lg-lead{font-size:14px}
+.lg-toc{padding:24px 28px}
+.tb table{min-width:0}
+.tb th,.tb td{padding:12px 8px}
+.pop-bd{gap:32px}
+.pop-tt h2{font-weight:700}
+}
+@media(max-width:640px) and (prefers-reduced-motion:reduce){.au h1.tl{opacity:1}}

@@ -188,6 +188,7 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 .sm h3{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;scale:.98 1;transform-origin:50% 50%}
 .ov h1{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;scale:.98 1;transform-origin:0 50%}
 </style>
+<link rel="stylesheet" href="assets/mobile2.css">
 </head>
 <body>
 
@@ -207,6 +208,10 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
     <div class="util"><button id="smClose" aria-label="사이트맵 닫기"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
   </div>
   <div class="sm-grid" id="smGrid"></div>
+  <div class="smf" id="smFam"><div class="smf-box">
+    <div class="smf-list"><div class="smf-in" id="smFamList"></div></div>
+    <button class="smf-btn" id="smFamBtn" aria-expanded="false" aria-controls="smFamList">Family Site<i><img class="pl" src="assets/ic-plus.svg" alt=""><img class="mi" src="assets/ic-minus.svg" alt=""></i></button>
+  </div></div>
 </div>
 
 <div class="fam" id="fam">
@@ -221,13 +226,13 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
   <section class="ov-intro">
     <div class="ov-top">
       <div class="ov-head">
-        <h1 class="tl">We're The Best Partner</h1>
+        <h1 class="tl">We're <span class="nb">The Best Partner</span></h1>
         <div class="ov-txt">
           <p class="ov-lead">PCMK는 국내 최초 신용카드 전문가로 구성된 <br>프리미엄 카드 마케팅 대행사입니다.</p>
           <p class="ov-d">동종업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 기반으로 고객사의 니즈를 충족시키기 위한 지속적인 상품 개발과 <br>전문가들의 체계적인 프로세싱을 통한 전산 시스템 개발 및 가맹점 관리를 보장하는 비즈니스 파트너입니다.</p>
         </div>
       </div>
-      <div class="ov-img rv"><img src="assets/ov-banner.jpg" alt="창가로 햇살이 드는 공항 라운지와 야자수 화분" width="3360" height="600"></div>
+      <div class="ov-img rv"><picture><source media="(max-width:640px)" srcset="assets/mo-ov-banner.webp"><img src="assets/ov-banner.jpg" alt="창가로 햇살이 드는 공항 라운지와 야자수 화분" width="3360" height="600"></picture></div>
     </div>
     <div class="ov-stats">
       <div class="rv"><img class="ov-ic" src="assets/ov-ic-cards-stack.svg" alt="" width="100" height="100"><h3 class="ov-t">동종 업계 최대규모의 <br>프리미엄 카드 파트너십</h3><p class="ov-d">국내 메이저 카드사들과 동종 업계 최대 규모의 프리미엄 카드 마케팅 운영 대행을 <span class="yrs" id="yrs">16</span>년 이상 유지하고 있습니다.</p></div>
@@ -241,31 +246,31 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
     <h2 class="tl">PCMK가 제공하는<br>프리미엄 마케팅 서비스</h2>
     <ul class="ov-list" id="svcTrack">
       <li class="ov-row">
-        <img src="assets/ov-hotel.jpg?v=3" alt="야경이 보이는 호텔 객실" width="960" height="400" loading="lazy">
+        <picture><source media="(max-width:640px)" srcset="assets/mo-ov-hotel.webp"><img src="assets/ov-hotel.jpg?v=3" alt="야경이 보이는 호텔 객실" width="960" height="400" loading="lazy"></picture>
         <div><h3 class="ov-t">Hotel</h3><ul class="chips"><li>특급 호텔 발레파킹</li><li>호텔 라운지 무료 음료 서비스</li><li>호텔 스파 및 사우나 바우처</li><li>호텔 클럽라운지 업그레이드</li></ul></div>
       </li>
       <li class="ov-row">
-        <img src="assets/ov-dining.jpg" alt="호텔 레스토랑의 파인다이닝 테이블" width="960" height="400" loading="lazy">
+        <picture><source media="(max-width:640px)" srcset="assets/mo-ov-dining.webp"><img src="assets/ov-dining.jpg" alt="호텔 레스토랑의 파인다이닝 테이블" width="960" height="400" loading="lazy"></picture>
         <div><h3 class="ov-t">Dining</h3><ul class="chips"><li>호텔 뷔페 식사권</li><li>브랜드 커피 1+1</li><li>BE MY GUEST 서비스</li><li>호텔 브런치 및 애프터눈티 이용권</li></ul></div>
       </li>
       <li class="ov-row">
-        <img src="assets/ov-airport.jpg" alt="활주로가 보이는 공항 라운지" width="960" height="400" loading="lazy">
+        <picture><source media="(max-width:640px)" srcset="assets/mo-ov-airport.webp"><img src="assets/ov-airport.jpg" alt="활주로가 보이는 공항 라운지" width="960" height="400" loading="lazy"></picture>
         <div><h3 class="ov-t">Airport</h3><ul class="chips"><li>공항 라운지</li><li>공항 발레파킹</li><li>코트룸 서비스</li><li>공항 내 무료 커피 서비스</li></ul></div>
       </li>
       <li class="ov-row">
-        <img src="assets/ov-mobility.jpg" alt="호텔 입구에 세워진 세단" width="960" height="400" loading="lazy">
+        <picture><source media="(max-width:640px)" srcset="assets/mo-ov-mobility.webp"><img src="assets/ov-mobility.jpg" alt="호텔 입구에 세워진 세단" width="960" height="400" loading="lazy"></picture>
         <div><h3 class="ov-t">Mobility</h3><ul class="chips"><li>주차 서비스</li><li>프리미엄 방문 세차 서비스</li><li>렌터카 할인 서비스</li><li>차량 관리 서비스</li></ul></div>
       </li>
       <li class="ov-row">
-        <img src="assets/ov-culture.jpg" alt="붉은 좌석이 있는 공연장" width="960" height="400" loading="lazy">
+        <picture><source media="(max-width:640px)" srcset="assets/mo-ov-culture.webp"><img src="assets/ov-culture.jpg" alt="붉은 좌석이 있는 공연장" width="960" height="400" loading="lazy"></picture>
         <div><h3 class="ov-t">Culture</h3><ul class="chips"><li>공연 바우처 제공</li><li>CGV 시네드쉐프 패키지 이용권</li><li>AI 홈트레이닝 바우처</li><li>온라인 교육 &amp; 자기 개발 할인권</li></ul></div>
       </li>
       <li class="ov-row">
-        <img src="assets/ov-shopping.jpg" alt="가방과 화장품이 진열된 부티크" width="960" height="400" loading="lazy">
+        <picture><source media="(max-width:640px)" srcset="assets/mo-ov-shopping.webp"><img src="assets/ov-shopping.jpg" alt="가방과 화장품이 진열된 부티크" width="960" height="400" loading="lazy"></picture>
         <div><h3 class="ov-t">Shopping</h3><ul class="chips"><li>면세점 바우처</li><li>쇼핑몰 무료 음료 서비스</li><li>화장품 브랜드 바우처</li><li>명품 브랜드 바우처</li><li>프리미엄 아울렛 할인 쿠폰 서비스</li></ul></div>
       </li>
       <li class="ov-row">
-        <img src="assets/ov-golf.jpg" alt="맑은 하늘 아래 연못이 있는 골프장" width="960" height="400" loading="lazy">
+        <picture><source media="(max-width:640px)" srcset="assets/mo-ov-golf.webp"><img src="assets/ov-golf.jpg" alt="맑은 하늘 아래 연못이 있는 골프장" width="960" height="400" loading="lazy"></picture>
         <div><h3 class="ov-t">Golf</h3><ul class="chips"><li>골프 부킹 서비스</li><li>스크린 골프 멤버십 이용권</li><li>클럽라운지 무료 커피 서비스</li><li>골프공 제공 서비스</li></ul></div>
       </li>
     </ul>
@@ -304,11 +309,11 @@ html.dark main{--ink:var(--ink-w);--sub:var(--sub-w)}
 {
 const MENU=[
   ['회사 소개',['사업 개요','연혁','주요 고객사','제휴 협력사','오시는 길']],
-  ['마케팅',['운영 사례','제휴처 카테고리']],
+  ['마케팅',['대표 운영사례','제휴처 카테고리']],
   ['IT 솔루션',['인증 서비스','쿠폰 및 바우처','프리미아']],
   ['컨시어지',['VVIP 컨시어지']]
 ];
-const LINKS={'사업 개요':'overview2.html','연혁':'history2.html','주요 고객사':'partners2.html#clients','제휴 협력사':'partners2.html#partners','오시는 길':'location2.html','제휴처 카테고리':'category2.html','운영 사례':'cases2.html','쿠폰 및 바우처':'coupon2.html','인증 서비스':'auth2.html','프리미아':'primia2.html','VVIP 컨시어지':'concierge2.html'};
+const LINKS={'사업 개요':'overview2.html','연혁':'history2.html','주요 고객사':'partners2.html#clients','제휴 협력사':'partners2.html#partners','오시는 길':'location2.html','제휴처 카테고리':'category2.html','대표 운영사례':'cases2.html','쿠폰 및 바우처':'coupon2.html','인증 서비스':'auth2.html','프리미아':'primia2.html','VVIP 컨시어지':'concierge2.html'};
 const href=s=>LINKS[s]||'#';
 const FAMILY=[
   ['프리미엄 호텔 통합 상품권','https://hoteldining.co.kr/'],
@@ -342,12 +347,17 @@ document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e
 $('smGrid').innerHTML=MENU.map(m=>`<div><h3>${m[0]}</h3><ul>${m[1].map(s=>`<li><a href="${href(s)}">${s}</a></li>`).join('')}</ul></div>`).join('');
 const sm=$('sm');
 $('smOpen').onclick=()=>{close();sm.classList.add('on');sm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
-const smClose=()=>{sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+const smFam=$('smFam'),smFamSet=on=>{smFam.classList.toggle('on',on);$('smFamBtn').setAttribute('aria-expanded',on)};
+const smClose=()=>{smFamSet(false);sm.classList.remove('on');sm.setAttribute('aria-hidden','true');document.body.style.overflow=''};
 $('smClose').onclick=smClose;
 sm.querySelectorAll('.sm-grid a').forEach(a=>a.addEventListener('click',e=>{if(a.getAttribute('href')==='#')e.preventDefault();smClose()}));
 
 // family site
 $('famList').innerHTML=FAMILY.map(f=>`<a href="${f[1]}" target="_blank" rel="noopener">${f[0]}</a>`).join('');
+// same list inside the sitemap, for screens where the side button is hidden
+$('smFamList').innerHTML=$('famList').innerHTML;
+$('smFamBtn').onclick=()=>smFamSet(!smFam.classList.contains('on'));
+sm.addEventListener('click',e=>{if(!smFam.contains(e.target))smFamSet(false)});
 const fam=$('fam');
 $('famBtn').onclick=()=>{const on=fam.classList.toggle('on');$('famBtn').setAttribute('aria-expanded',on)};
 document.addEventListener('click',e=>{if(!fam.contains(e.target))fam.classList.remove('on')});

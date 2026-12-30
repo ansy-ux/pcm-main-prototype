@@ -2,7 +2,7 @@
    Titles scale down only on screens narrower than 375. --bh: banner height, 335x160 in the design */
 .nb{white-space:nowrap}
 /* phones get their own crops (assets/mo-*.webp), taken from the mobile screens */
-picture{display:contents}
+picture{display:contents}picture source{display:none}
 .hist-img picture:first-child img{opacity:1}
 
 /* family site button in the sitemap, on the widths where the side button is hidden. The box opens upwards over the menu */
@@ -53,7 +53,7 @@ main p,main li,.case-hd h2{text-wrap:pretty}
 
 /* main */
 body:has(.hero) .hd{margin-bottom:-60px}
-main:has(.hero){--ip:80px}
+main:has(.hero){--ip:100px}
 .hero-tx{gap:20px}
 .hero-tx .h{font-size:var(--t28)}
 .hero-tx .lead{font-size:min(14px,3.73vw);font-weight:500}
@@ -62,7 +62,7 @@ main:has(.hero){--ip:80px}
 .num{align-items:flex-end;line-height:1.25}
 .num i{font-size:16px;font-weight:500;line-height:1.5;padding:0 0 10px}
 .stat p{font-size:14px}
-.biz-wrap{padding-block:80px}
+.biz-wrap{padding-block:100px}
 .biz{gap:28px;padding-bottom:0}
 .biz+.biz{margin-top:72px}
 .biz-txt{gap:20px}
@@ -70,7 +70,7 @@ main:has(.hero){--ip:80px}
 .biz h2,.ptn-hd h2{font-size:24px}
 .biz h2,.biz .desc{margin-top:12px}
 .biz .desc,.ptn-hd .desc{font-size:14px}
-.ptn{padding-block:80px;gap:24px}
+.ptn{padding-block:100px;gap:24px}
 .ptn-hd{gap:12px}
 .ptn-hd .desc br{display:none}
 .ptn-rows{gap:10px}
@@ -78,7 +78,7 @@ main:has(.hero){--ip:80px}
 .ptn .card{width:118px;height:59px;padding:5px}
 
 /* overview */
-.ov{padding-block:80px;gap:100px}
+.ov{padding-block:100px;gap:100px}
 .ov-intro,.ov-head{gap:40px}
 .ov-top,.ov-pin,.ov-one{gap:32px}
 .ov h1{font-size:min(36px,9.6vw)}
@@ -96,7 +96,7 @@ main:has(.hero){--ip:80px}
 .ov-circ>div,.cg-circ>div{width:min(100%,300px);gap:12px;padding:0 20px}
 
 /* history */
-.hist{padding-block:80px}
+.hist{padding-block:100px}
 .hist-in{row-gap:56px}
 .hist-img{height:var(--bh);aspect-ratio:auto}
 .hist h1,.pt h1,.loc h1,.cat h1,.case h1,.au h1,.cp h1,.cg h1,.pr h1{font-size:var(--t28)}
@@ -106,7 +106,7 @@ main:has(.hero){--ip:80px}
 .yr li{font-size:14px}
 
 /* clients, partners */
-.pt{padding-block:80px;gap:40px}
+.pt{padding-block:100px;gap:40px}
 .tabs{gap:24px}
 .tab{font-size:20px}
 .tabs~.grid{margin-top:-8px}
@@ -115,7 +115,7 @@ main:has(.hero){--ip:80px}
 .grid .lg{width:91.1%}
 
 /* location */
-.loc{padding-block:80px;gap:32px}
+.loc{padding-block:100px;gap:32px}
 .loc-head{gap:40px}
 .loc-addr{font-size:20px}
 .loc-info dl{font-size:14px}
@@ -123,7 +123,7 @@ main:has(.hero){--ip:80px}
 .loc-map{height:calc(100vw - 40px)}
 
 /* category: landscape photos */
-.cat{padding-block:80px}
+.cat{padding-block:100px}
 .cat-in,.cat-list{row-gap:56px}
 .cat-sub,.cat-card li{font-size:14px}
 .cat-pic{aspect-ratio:335/160}
@@ -131,7 +131,7 @@ main:has(.hero){--ip:80px}
 .cat-card h2{font-size:26px;line-height:1.4}
 
 /* cases */
-.case{padding-block:80px;gap:56px}
+.case{padding-block:100px;gap:56px}
 .case-top{gap:32px}
 .case-sub,.case-note,.case-svc p{font-size:14px}
 .case-img{height:var(--bh)}
@@ -145,7 +145,7 @@ main:has(.hero){--ip:80px}
 .case-svc{row-gap:28px}
 
 /* auth */
-.au{padding-block:80px;gap:100px}
+.au{padding-block:100px;gap:100px}
 .au section{gap:32px}
 /* the title wraps as one sentence, so it fades in instead of rising line by line */
 .au h1 .ln,.au h1 .ln>span{display:inline;overflow:visible;transform:none}
@@ -166,7 +166,7 @@ main:has(.hero){--ip:80px}
 .au-steps>i{width:25px;height:24px;margin-left:0}
 
 /* coupon */
-.cp{padding-block:80px;gap:40px}
+.cp{padding-block:100px;gap:40px}
 .cp-intro{gap:32px}
 .cp-d,.cp-card p{font-size:14px}
 .cp .cp-card br{display:inline}
@@ -176,7 +176,7 @@ main:has(.hero){--ip:80px}
 .cp-card h2{font-size:var(--t28);letter-spacing:-.02em}
 
 /* concierge */
-.cg{padding-block:80px;gap:100px}
+.cg{padding-block:100px;gap:100px}
 .cg section{gap:32px}
 .cg-circ ul{font-size:14px}
 .cg-grid{gap:56px}
@@ -189,21 +189,21 @@ main:has(.hero){--ip:80px}
 .pr-hero{--u:.6px}
 .pr-copy{top:64px;gap:12px}
 .pr-d,.pr-ben li p{font-size:14px}
-.pr-sec{padding-block:80px 100px;gap:32px}
+.pr-sec{padding-block:100px;gap:32px}
 .pr-sec h2,.pr-ben h2{font-size:26px;line-height:1.4}
 .pr-feat{gap:32px}
 .pr-feat li{gap:16px}
 .pr-scr{aspect-ratio:335/304}
 .pr-scr img{width:49.7cqw;margin-top:11.4cqw;border-width:1.35cqw;border-bottom:0;border-radius:9cqw 9cqw 0 0}
 .pr-feat h3,.pr-ben li h3{font-size:20px}
-.pr-ben{padding-bottom:80px;gap:32px}
+.pr-ben{padding-bottom:100px;gap:32px}
 .pr-ben li{width:280px;aspect-ratio:7/4;gap:4px;padding:24px}
-.pr-dl{padding-block:80px;gap:32px}
+.pr-dl{padding-block:100px;gap:32px}
 .pr-dl h2{font-size:var(--t28)}
 .pr-app a{height:38px;font-size:14px}
 
 /* terms, privacy, email, previous-policy popup */
-div.lg{padding-block:80px;gap:32px}
+div.lg{padding-block:100px;gap:32px}
 .lg h1{font-size:26px;line-height:1.4}
 .lg-ch,.pop-ch{font-size:20px}
 .lg-h{font-size:18px}

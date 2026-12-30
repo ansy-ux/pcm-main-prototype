@@ -83,7 +83,7 @@ main:has(.hero){--ip:100px}
 .ov-intro,.ov-head{gap:40px}
 .ov-top,.ov-pin,.ov-one{gap:32px}
 .ov h1{font-size:min(36px,9.6vw)}
-.ov h2,.ov-lead{font-size:26px;line-height:1.4}
+.ov h2,.ov-lead{font-size:24px;line-height:1.5}
 .ov-t{font-size:20px}
 .ov-d,.chips li{font-size:14px}
 .ov .ov-t br,.ov .ov-circ br{display:inline}
@@ -129,7 +129,7 @@ main:has(.hero){--ip:100px}
 .cat-sub,.cat-card li{font-size:14px}
 .cat-pic{aspect-ratio:335/160}
 .cat-pic img{top:0;height:100%}
-.cat-card h2{font-size:26px;line-height:1.4}
+.cat-card h2{font-size:24px;line-height:1.5}
 
 /* cases */
 .case{padding-block:100px;gap:56px}
@@ -141,7 +141,8 @@ main:has(.hero){--ip:100px}
 .case-hd{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:24px}
 .case-hd img{width:50px}
 .case-co,.case-svc h3{font-size:20px}
-.case-hd h2{font-size:26px;line-height:1.4}
+.case-hd h2{font-size:24px;line-height:1.5}
+.case-hd h2 .nb{display:block}
 .case-note{padding-left:12px;text-indent:-12px}
 .case-svc{row-gap:28px}
 
@@ -152,8 +153,8 @@ main:has(.hero){--ip:100px}
 .au h1 .ln,.au h1 .ln>span{display:inline;overflow:visible;transform:none}
 .au h1.tl{opacity:0;transition:opacity .9s var(--ease-out)}
 .au h1.tl.in{opacity:1}
-.au h2,.cg h2{font-size:26px;line-height:1.4}
-.au-kw,.cp-kw{font-size:min(26px,6.93vw);font-weight:600;line-height:1.4;gap:4px 10px}
+.au h2,.cg h2{font-size:24px;line-height:1.5}
+.au-kw,.cp-kw{font-size:min(24px,6.4vw);font-weight:600;line-height:1.5;gap:4px 10px}
 .au-kw i,.cp-kw i{width:4px;height:4px}
 .au-d,.au-no,.cg-d{font-size:14px}
 .au-ban,.cg-ban{height:var(--bh)}
@@ -195,7 +196,7 @@ main:has(.hero){--ip:100px}
 .pr-copy{top:64px;gap:12px}
 .pr-d,.pr-ben li p{font-size:14px}
 .pr-sec{padding-block:100px;gap:32px}
-.pr-sec h2,.pr-ben h2{font-size:26px;line-height:1.4}
+.pr-sec h2,.pr-ben h2{font-size:24px;line-height:1.5}
 .pr-feat{gap:32px}
 .pr-feat li{gap:16px}
 .pr-scr{aspect-ratio:335/304}
@@ -209,7 +210,7 @@ main:has(.hero){--ip:100px}
 
 /* terms, privacy, email, previous-policy popup */
 div.lg{padding-block:100px;gap:32px}
-.lg h1{font-size:26px;line-height:1.4}
+.lg h1{font-size:24px;line-height:1.5}
 .lg-ch,.pop-ch{font-size:20px}
 .lg-h{font-size:18px}
 .lg-lead{font-size:14px}
